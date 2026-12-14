@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 528b8: Doku: Übergabe in .dev/stand.md (lokaler Webserver für
+  den iPhone-Test, Grenzen beim Senden, Stand master/backup-dez).
+  Kein App-Code außer Versionsstring. Lokal, nicht gepusht.
+
 - Run 528b7: Doku: Namen der Einzuweisenden aus .dev/stand.md
   entfernt, sie liegen nur noch lokal in secrets/. Sicherung der
   lokalen Commits auf dem Branch backup-dez. Kein App-Code außer

@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 14.12.2026 · Run 528b7 · gepflegt von Claude Code
+Stand: 14.12.2026 · Run 528b8 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -184,6 +184,23 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   native Testbuilds, nicht die PWA.
 
 ## ▶ Verlauf (neueste oben)
+
+- 14.12. Run 528b8: Übergabe an neue Session.
+  - Lokaler master auf die Historie ohne Namen umgestellt (gleich
+    backup-dez bis Run 528b7). Push auf master weiter erst nach
+    Pacos iPhone-Test und "push".
+  - iPhone-Test lokal: `flutter build web --release
+    --no-web-resources-cdn --base-href /`, dann in build/web
+    `/usr/bin/python3 -m http.server 8080 --bind 0.0.0.0`. Adresse
+    http://MacBook-Pro-von-Paco.local:8080 (Handy im selben Netz).
+    `flutter clean` löscht build/web, danach neu bauen und starten.
+  - Grenzen dort: Sandbox lässt nur pacodemant.github.io zu (CORS,
+    am 14.12. geprüft), Senden schlägt also immer fehl. Daten je
+    Adresse getrennt: PIN (Start-PIN 1234), Key, TIDs neu eintragen.
+  - Testbar: 528 ganz, 526 nur die Sperre, 525 erst am Folgetag mit
+    ungesendeter Abrechnung, 527 nicht.
+  - Anleitung: Paco gestaltet Fassung A in Canva weiter (Ordner
+    "Kassenapp"), Text-Quelle bleibt scripts/anleitung/.
 
 - 14.12. Run 528b7: Lokale Commits auf Branch backup-dez gesichert,
   Namen der Einzuweisenden aus dieser Datei entfernt (Repo ist
