@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.181 · Run 528
+Version: 0.9.182 · Run 529
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,13 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 528)
+## Laufender Entwicklungsstand (Run 529)
+
+- Run 529 (Nachtrag zu B1): _dropdownOptionenFuerUnbekannte filtert nach
+  "noch ohne Betrag" statt nach ZeilenZustand.hidden, der gewählte Name
+  bleibt immer enthalten. Geleerte Unbekannte-Zeile (0, ohne Namen)
+  zählt in der Weiter-Prüfung und in _baueZahlungsartenListe nicht.
+  Test: unbekannte_kartenart_seite_test.dart (Scan über Mock-Kanäle).
 
 - Run 528 (Audit B1): lib/domain/kartenart_abgleich.dart
   (KartenartAbgleich.passt normalisiert, summePasst). Schritt 2:

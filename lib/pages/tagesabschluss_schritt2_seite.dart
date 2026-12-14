@@ -1245,7 +1245,7 @@ class _TagesabschlussSchritt2SeiteState
           .where((ZahlungsartZeile z) =>
               z.istUnbekannt &&
               z.name.trim().isEmpty &&
-              z.betragCentWert != null)
+              (z.betragCentWert ?? 0) != 0)
           .firstOrNull;
       final int ecGesamtCent = _ecBelegeCent[i];
       final bool summeOk = KartenartAbgleich.summePasst(
@@ -2438,9 +2438,15 @@ class _TagesabschlussSchritt2SeiteState
         .removeWhere((ZahlungsartZeile z) => z.istUnbekannt);
   }
 
+  /// Kartenarten zur Auswahl für eine "Unbekannte Kartenart"-Zeile: alle
+  /// noch ohne Betrag. Run 529: vorher nur die ausgeblendeten Zeilen — die
+  /// Weiter-Prüfung und "Belegdaten bearbeiten" blenden aber alle ein,
+  /// danach war die Liste leer. Die schon gewählte Kartenart bleibt immer
+  /// enthalten (DropdownButton braucht seinen Wert in der Liste).
   List<String> _dropdownOptionenFuerUnbekannte(int zeileIndex, int belegIndex) {
     if (belegIndex >= _zahlungsartZeilen.length) return <String>[];
     final List<ZahlungsartZeile> zeilen = _zahlungsartZeilen[belegIndex];
+    final String gewaehlt = zeilen[zeileIndex].name;
     final Set<String> bereitsGewaehlt = <String>{};
     for (int i = 0; i < zeilen.length; i++) {
       if (i == zeileIndex) continue;
@@ -2452,8 +2458,10 @@ class _TagesabschlussSchritt2SeiteState
     return zeilen
         .where((ZahlungsartZeile z) =>
             !z.istUnbekannt &&
-            z.zustand == ZeilenZustand.hidden &&
-            !bereitsGewaehlt.contains(z.name))
+            (z.name == gewaehlt ||
+                ((z.betragCentWert ?? 0) == 0 &&
+                    !z.nichtPlausibel &&
+                    !bereitsGewaehlt.contains(z.name))))
         .map((ZahlungsartZeile z) => z.name)
         .toList();
   }
@@ -2555,6 +2563,13 @@ class _TagesabschlussSchritt2SeiteState
           belegIndex < _ecBelegLabels.length ? _ecBelegLabels[belegIndex] : '';
       for (final ZahlungsartZeile zeile in _zahlungsartZeilen[belegIndex]) {
         if (zeile.betragCentWert == null) continue;
+        // Run 529: geleerte "Unbekannte Kartenart"-Zeile (Betrag von Hand
+        // umgetragen) nicht mitgeben, sie hat weder Namen noch Betrag.
+        if (zeile.istUnbekannt &&
+            zeile.name.trim().isEmpty &&
+            zeile.betragCentWert == 0) {
+          continue;
+        }
         liste.add(ZahlungsartErgebnis(
           art: zeile.name,
           betragCent: zeile.betragCentWert,

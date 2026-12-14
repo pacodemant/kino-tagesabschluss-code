@@ -9,6 +9,14 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 529: Schritt 2, unbekannte Kartenart (Fund beim Vorbereiten der
+  Tests zu Run 528): Nach der Meldung "Bitte ... die Kartenart
+  auswählen" (und nach "Belegdaten bearbeiten") war die Auswahlliste
+  leer. Sie zeigt jetzt alle Kartenarten ohne Betrag. Wer den Betrag
+  stattdessen von Hand umträgt und das Feld neben "Kartenart?" leert,
+  kommt ebenfalls weiter (vorher Meldung "für 0,00 €"). Neuer
+  Seiten-Test mit nachgestelltem Scan. Lokal, nicht gepusht.
+
 - Run 528b8: Doku: Übergabe in .dev/stand.md (lokaler Webserver für
   den iPhone-Test, Grenzen beim Senden, Stand master/backup-dez).
   Kein App-Code außer Versionsstring. Lokal, nicht gepusht.

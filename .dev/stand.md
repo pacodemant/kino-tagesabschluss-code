@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 14.12.2026 · Run 528b8 · gepflegt von Claude Code
+Stand: 14.12.2026 · Run 529 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -27,7 +27,7 @@ Server (Ziel 28.12.) -> Handys umstellen. Ohne AT/CO-Handys startet
 am 4.1. nur SB, AT/CO bleiben auf Papier, bis die Handys da sind
 (Entscheidung bis ca. 30.12.; die Test-App kann nur in die Sandbox).
 
-- **bis 13.12.:** Paco testet Runs 525–528 (möglichst auch auf dem
+- **bis 13.12.:** Paco testet Runs 525–529 (möglichst auch auf dem
   SB-Android), dann "push". Paco fragt Schulungstermine AT/CO an.
   Claude: Entwurf Bedienungsanleitung (.dev/bedienungsanleitung.md).
 - **14.–20.12.:** Anleitung fertig (Screenshots per Playwright, A4,
@@ -81,6 +81,9 @@ bis 3.1.
   offenen Fragen am Ende der Datei.
 - **Schulungstermine AT/CO** (offen seit 10.12.): Dienstpläne
   besorgen, Termine in die Tabelle oben.
+- **KK-Haken am SB-Handy prüfen** (offen seit 1.11.): Einstellungen
+  > Admin > TIDs, der Haken muss bei der TID mit Endziffer VIER
+  sitzen (nicht sieben).
 
 1. **GitHub Pro abschließen** (entschieden 2.12., Paco richtet ein).
    Spätestens bevor das Repo privat wird (Phase 3, Januar); vorher
@@ -185,6 +188,14 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 14.12. Run 529 ("go 529"): Auswahlliste bei unbekannter Kartenart war
+  nach der Meldung aus Run 528 leer, behoben (mit Test). Lokal, nicht
+  gepusht. Webserver für den iPhone-Test läuft mit Run 529.
+  Testweg für "älter als 7 Tage" (526) und den Hinweis auf Vortage
+  (525): Datum am iPhone vorstellen, danach wieder automatisch.
+- 14.12. KK-Terminal der SB festgelegt (Paco): TID mit Endziffer VIER.
+  Belege vom 29.10. passen dazu: nur glatte Beträge, anderes
+  Belegformat als die beiden Bistro-Terminals.
 - 14.12. Run 528b8: Übergabe an neue Session.
   - Lokaler master auf die Historie ohne Namen umgestellt (gleich
     backup-dez bis Run 528b7). Push auf master weiter erst nach
@@ -438,6 +449,8 @@ Reihenfolge und Zeitpunkte (mit Paco besprochen 3.12.):
   Weihnachten).
 - [ ]  Browser-Test ohne Handy: neue Adresse öffnen, Versand an die
   Sandbox -> prüft CORS. Erst danach Handys anfassen.
+- [ ]  SB: KK-Haken bei der TID mit Endziffer VIER setzen (Beleg mit
+  der Überschrift "Kassenschnitt", die anderen: "Tagesabschluss")
 - [ ]  SB: Handy nach Checkliste umstellen, tagsüber vor Schichtbeginn,
   nie mitten in einer Abrechnung (neue Adresse = leerer Speicher;
   Entwurf, Verlauf, Keys, TIDs, Getränke, Wechselgeld bleiben in
