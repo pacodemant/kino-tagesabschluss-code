@@ -16,7 +16,7 @@ Yannick, bevor es losgeht. Dauer: ca. 15 Minuten pro Handy.
 
 ## B. App installieren
 
-- [ ] Handy im **internen WLAN** (nicht Gäste-WLAN, das sperrt
+- [ ] Handy im WLAN **Schauburg-AP** (nicht Gäste-WLAN, das sperrt
       Flurbocash).
 - [ ] In **Chrome** die neue Adresse öffnen:
       `https://kassenabrechnung.c137-prime.de` **(Yannick)**
@@ -27,6 +27,8 @@ Yannick, bevor es losgeht. Dauer: ca. 15 Minuten pro Handy.
 ## C. Einstellungen → Admin (PIN)
 
 Startmenü → **Einstellungen** → **Admin** antippen, PIN eingeben.
+Auf jedem Handy beim ersten Mal: Start-PIN 1234 eingeben, dann die
+eigene PIN festlegen (steht in secrets/parameter_standorte.md).
 
 - [ ] **Standort**: fest auf den Standort stellen (nicht "Alle").
 - [ ] **Flurbocash-Anbindung**: an.

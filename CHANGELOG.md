@@ -9,6 +9,15 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 529b: Doku: Kassen-WLAN an allen Standorten "Schauburg-AP"
+  (fragen_yannick.md 5.3, Einrichtungs-Checkliste), dazu dort der
+  PIN-Ablauf beim ersten Mal. Zugangsdaten liegen nur noch lokal in
+  secrets/parameter_standorte.md, Verweise angepasst.
+  config/kartenzahlungsanbieter.txt entfernt (von der App nicht
+  gelesen, doppelt zu config/zahlungsarten.json), .gitignore-Zeile
+  für die längst verschobene flurbocash_anbindung.json entfernt.
+  Kein App-Code außer Versionsstring. Lokal, nicht gepusht.
+
 - Run 529a: Doku: iPhone-Tastatur erst beim zweiten Tippen in
   .dev/stand.md festgehalten. Ursache ist Flutter-Fehler #197795
   (iOS 27), nicht der App-Code. Keine Code-Änderung, Android-Test

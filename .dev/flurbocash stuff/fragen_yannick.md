@@ -157,7 +157,7 @@ gleich (laut Yannick nicht mehr einfach änderbar). Stand aller Standorte
 
 Quellen: SB/AT/BT aus der Mail vom 16.06. (Sandbox-Zugang, nur Sandbox-
 IDs; AT kann live nicht die 3 sein, die hat dort GO), GO/CO aus der Mail
-vom 08.10. Die Sandbox-Keys stehen in secrets/api_keys.txt
+vom 08.10. Die Sandbox-Keys stehen in secrets/parameter_standorte.md
 (nicht im Git).
 
 Seit Run 493 stehen die bekannten IDs im Code (kino.dart), ein Schalter
@@ -1201,6 +1201,9 @@ BT) für den Flurbocash-Zugriff vorgesehen bzw. freigegeben?
 >
 > **Antwort (Paco, 03.11.):** Das WLAN soll demnächst an allen
 > Standorten gleich heißen, vermutlich „Schauburg-AP“.
+>
+> **Festgelegt (Paco, 17.12.):** Das Kassen-WLAN heißt an allen
+> Standorten „Schauburg-AP“.
 
 [↑ zum Inhalt](#inhalt-beantwortete-fragen-35)
 

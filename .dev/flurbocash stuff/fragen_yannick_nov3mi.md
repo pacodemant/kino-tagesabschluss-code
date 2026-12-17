@@ -119,7 +119,7 @@ gleich (laut Yannick nicht mehr einfach änderbar). Stand aller Standorte
 
 Quellen: SB/AT/BT aus der Mail vom 16.06. (Sandbox-Zugang, nur Sandbox-
 IDs; AT kann live nicht die 3 sein, die hat dort GO), GO/CO aus der Mail
-vom 08.10. Die Sandbox-Keys stehen in secrets/api_keys.txt
+vom 08.10. Die Sandbox-Keys stehen in secrets/parameter_standorte.md
 (nicht im Git).
 
 Seit Run 493 stehen die bekannten IDs im Code (kino.dart), ein Schalter

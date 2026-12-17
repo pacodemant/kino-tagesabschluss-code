@@ -53,7 +53,6 @@ macos/Podfile.lock
 # Secrets (nie versionieren)
 secrets/
 secrets/*
-config/flurbocash_anbindung.json
 
 # Erzeugte Anleitungs-PDFs (aus scripts/anleitung/ neu erzeugbar)
 .dev/anleitung/*.pdf
