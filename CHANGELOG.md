@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 529c: Doku: secrets/parameter_standorte.md heißt jetzt
+  secrets/einrichtungsdaten.md, Verweise angepasst. Admin-PIN bleibt
+  bis zum privaten Repo. Lokal, nicht gepusht.
+
 - Run 529b: Doku: Kassen-WLAN an allen Standorten "Schauburg-AP"
   (fragen_yannick.md 5.3, Einrichtungs-Checkliste), dazu dort der
   PIN-Ablauf beim ersten Mal. Zugangsdaten liegen nur noch lokal in

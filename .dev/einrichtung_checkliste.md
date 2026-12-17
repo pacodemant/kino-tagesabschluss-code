@@ -28,7 +28,7 @@ Yannick, bevor es losgeht. Dauer: ca. 15 Minuten pro Handy.
 
 Startmenü → **Einstellungen** → **Admin** antippen, PIN eingeben.
 Auf jedem Handy beim ersten Mal: Start-PIN 1234 eingeben, dann die
-eigene PIN festlegen (steht in secrets/parameter_standorte.md).
+eigene PIN festlegen (steht in secrets/einrichtungsdaten.md).
 
 - [ ] **Standort**: fest auf den Standort stellen (nicht "Alle").
 - [ ] **Flurbocash-Anbindung**: an.

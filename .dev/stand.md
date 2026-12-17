@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 17.12.2026 · Run 529b · gepflegt von Claude Code
+Stand: 17.12.2026 · Run 529c · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -85,9 +85,6 @@ bis 3.1.
   offenen Fragen am Ende der Datei.
 - **Schulungstermine AT/CO** (offen seit 10.12.): Dienstpläne
   besorgen, Termine in die Tabelle oben.
-- **Admin-PIN** (neu 17.12.): 1929 ist öffentlich (Repo, seit Run
-  287). Entscheidung: bleibt bis Repo privat, oder neue PIN auf allen
-  Handys? Steht in secrets/parameter_standorte.md.
 - **KK-Haken am SB-Handy prüfen** (offen seit 1.11.): Einstellungen
   > Admin > TIDs, der Haken muss bei der TID mit Endziffer VIER
   sitzen (nicht sieben).
@@ -195,6 +192,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 17.12. Run 529c: Zugangsdaten-Datei heißt jetzt
+  secrets/einrichtungsdaten.md (Paco). Admin-PIN 1929 bleibt, bis das
+  Repo privat ist (Yannick & Co. kennen sie, Paco).
 - 17.12. Run 529b ("go Doku-Run"): WLAN "Schauburg-AP" fest in
   fragen_yannick.md + Einrichtungs-Checkliste, PIN-Ablauf (Start-PIN,
   dann eigene) in der Checkliste, Verweise auf die neue
@@ -205,7 +205,7 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   287). Entfernen nur hier wäre wirkungslos.
 - 17.12. Parameterliste geprüft (Fehler im BT-Key in Pacos Notiz:
   ein "b" zu viel). Alle Zugangsdaten und Parameter jetzt nur noch in
-  secrets/parameter_standorte.md (lokal, gitignored);
+  secrets/einrichtungsdaten.md (lokal, gitignored);
   secrets/api_keys.txt und secrets/flurbocash_anbindung.json darin
   aufgegangen und gelöscht. WLAN an allen Standorten "Schauburg-AP"
   (Paco). Keine neue Yannick-Mail, Build 4.12. grün.
