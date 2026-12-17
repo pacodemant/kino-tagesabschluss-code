@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 14.12.2026 · Run 529 · gepflegt von Claude Code
+Stand: 17.12.2026 · Run 529a · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -76,6 +76,10 @@ bis 3.1.
 
 ## ▶ Was ich von dir brauche
 
+- **Android-Test Tastatur** (neu 17.12.): Auf dem SB-Handy in der
+  GitHub-Version ein Feld einmal antippen und "Weiter" tippen.
+  Geht die Tastatur jeweils sofort auf? (Hintergrund: Verlauf
+  17.12., iPhone-Fehler.)
 - **Bedienungsanleitung gegenlesen** (offen seit 10.12.):
   .dev/bedienungsanleitung.md. Ton, Inhalt, Lücken; dazu die
   offenen Fragen am Ende der Datei.
@@ -188,6 +192,18 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 17.12. Run 529a: iPhone öffnet die Tastatur erst beim zweiten
+  Tippen (auch nach "Weiter"); das Feld wird orange, die Tastatur
+  kommt aber nicht. Ursache ist nicht unser Code, sondern der
+  offene Flutter-Fehler flutter/flutter#197795 mit iOS 27 (Pacos
+  iPhone: iOS 27.3, Safari-Tab, Update vor einigen Wochen). Belegt:
+  Der Fehler tritt im GitHub-Build (Flutter 3.44.0), lokal (3.50.1)
+  und in einer nackten Flutter-Mini-App auf. Auch Flutter master
+  (10.12.) hat ihn noch, ein Upgrade hilft also nicht. Die Umgehung
+  ensureSemantics() hilft nur ab 3.50 und nur beim ersten Tippen,
+  daher verworfen. Zielsystem ist Android, deshalb Entscheidung:
+  keine Code-Änderung, nur Android-Test durch Paco (offen). Beim
+  nächsten Flutter-Upgrade prüfen, ob #197795 geschlossen ist.
 - 14.12. Run 529 ("go 529"): Auswahlliste bei unbekannter Kartenart war
   nach der Meldung aus Run 528 leer, behoben (mit Test). Lokal, nicht
   gepusht. Webserver für den iPhone-Test läuft mit Run 529.

@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 529a: Doku: iPhone-Tastatur erst beim zweiten Tippen in
+  .dev/stand.md festgehalten. Ursache ist Flutter-Fehler #197795
+  (iOS 27), nicht der App-Code. Keine Code-Änderung, Android-Test
+  offen. Lokal, nicht gepusht.
+
 - Run 529: Schritt 2, unbekannte Kartenart (Fund beim Vorbereiten der
   Tests zu Run 528): Nach der Meldung "Bitte ... die Kartenart
   auswählen" (und nach "Belegdaten bearbeiten") war die Auswahlliste
