@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 17.12.2026 · Run 529c · gepflegt von Claude Code
+Stand: 17.12.2026 · Run 529d · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -192,6 +192,12 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 17.12. Run 529d ("go 529d"): Aufgeräumt: .tmp/MD.md, run_template,
+  CONTRIBUTING.md, projektstruktur (Mai), audit_auftrag,
+  claudeai_startprompt, README.md, Snapshot-Skripte + lokale
+  Snapshot-Dateien gelöscht. Nicht angefasst: linux/windows/macos
+  (nach dem Go-Live), Belegfotos (erledigt sich mit privatem Repo).
+  Lokaler Test-Server: nach flutter clean neu bauen (Run 529c-Build).
 - 17.12. Run 529c: Zugangsdaten-Datei heißt jetzt
   secrets/einrichtungsdaten.md (Paco). Admin-PIN 1929 bleibt, bis das
   Repo privat ist (Yannick & Co. kennen sie, Paco).

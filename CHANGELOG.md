@@ -9,6 +9,14 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 529d: Aufräumen: veraltete oder doppelte Dateien gelöscht
+  (.tmp/MD.md, .dev/run_template.md, CONTRIBUTING.md,
+  .dev/projektstruktur_2026-05-22.md, .dev/audit_auftrag.md,
+  .dev/claudeai_startprompt.md, README.md, scripts/project_snapshot/),
+  dazu .gitignore-Zeile der Snapshot-Dateien und Snapshot-Hinweis in
+  AGENTS.md. Kein App-Code außer Versionsstring. Lokal, nicht
+  gepusht.
+
 - Run 529c: Doku: secrets/parameter_standorte.md heißt jetzt
   secrets/einrichtungsdaten.md, Verweise angepasst. Admin-PIN bleibt
   bis zum privaten Repo. Lokal, nicht gepusht.

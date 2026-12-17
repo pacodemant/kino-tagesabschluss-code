@@ -84,7 +84,7 @@ Zu Beginn einer neuen Session genügt:
 1. `.dev/run_counter.txt` lesen — einzige gültige Quelle für die Run-Nummer
 2. `git status` prüfen
 
-Das vollständige Snapshot-Skript muss nicht ausgeführt werden.
+Ein Snapshot-Skript gibt es nicht mehr (seit Run 529d entfernt).
 Paco kann die Run-Nummer auch direkt im Prompt nennen — das hat Vorrang.
 
 ## Run-Nummer-Regel
