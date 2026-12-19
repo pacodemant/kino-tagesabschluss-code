@@ -81,15 +81,14 @@ class BelegScanErgebnis {
   final int? trinkgeldCent;
   final String? hinweis;
 
-  bool get betraegePlausibel {
-    if (gesamtBetragCent == null) return false;
-    if (zahlungsarten.any((ZahlungsartErgebnis z) => z.betragCent == null)) {
-      return false;
-    }
-    final int summe = zahlungsarten.fold(
-        0, (int s, ZahlungsartErgebnis z) => s + (z.betragCent ?? 0));
-    return summe == gesamtBetragCent;
-  }
+  int get kartenartenSummeCent => zahlungsarten.fold(
+      0, (int s, ZahlungsartErgebnis z) => s + (z.betragCent ?? 0));
 
-  bool get istPlausibel => betraegePlausibel;
+  /// true, wenn alle Beträge lesbar sind, die Kartenarten aber nicht die
+  /// gedruckte Gesamtsumme ergeben (Run 530, Hinweis im Scan-Popup). Fehlt
+  /// ein Wert, ist kein Vergleich möglich: false.
+  bool get summeWeichtAb =>
+      gesamtBetragCent != null &&
+      zahlungsarten.every((ZahlungsartErgebnis z) => z.betragCent != null) &&
+      kartenartenSummeCent != gesamtBetragCent;
 }

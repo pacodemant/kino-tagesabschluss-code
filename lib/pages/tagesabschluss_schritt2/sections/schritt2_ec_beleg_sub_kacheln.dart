@@ -24,6 +24,7 @@ class Schritt2EcBelegSubKacheln extends StatelessWidget {
     this.keineUmsaetzeAktiv,
     this.keinBelegMoeglich,
     this.onKeinBelegAufheben,
+    this.kartenSummePasst,
     required this.betraegeCent,
     required this.tidUnleserlich,
     required this.scanLaeuft,
@@ -59,6 +60,10 @@ class Schritt2EcBelegSubKacheln extends StatelessWidget {
   /// "Kein Beleg möglich" markiert (Run 498) + Aufheben.
   final bool Function(int belegIndex)? keinBelegMoeglich;
   final void Function(int belegIndex)? onKeinBelegAufheben;
+
+  /// Kartenarten ergeben den Gesamtbetrag (Run 530), sonst kein grüner
+  /// Haken.
+  final bool Function(int belegIndex)? kartenSummePasst;
   final List<int> betraegeCent;
   final bool Function(int belegIndex) tidUnleserlich;
   final bool scanLaeuft;
@@ -94,6 +99,7 @@ class Schritt2EcBelegSubKacheln extends StatelessWidget {
               keineUmsaetzeAktiv: keineUmsaetzeAktiv?.call(i) ?? false,
               keinBelegMoeglich: keinBelegMoeglich?.call(i) ?? false,
               onKeinBelegAufheben: () => onKeinBelegAufheben?.call(i),
+              kartenSummePasst: kartenSummePasst?.call(i) ?? true,
               betragCent: betraegeCent[i],
               tidUnleserlich: tidUnleserlich(i),
               scanLaeuft: scanLaeuft,
@@ -127,6 +133,7 @@ class _Schritt2EcBelegSubKachel extends StatelessWidget {
     this.keineUmsaetzeAktiv = false,
     this.keinBelegMoeglich = false,
     this.onKeinBelegAufheben,
+    this.kartenSummePasst = true,
     required this.betragCent,
     required this.tidUnleserlich,
     required this.scanLaeuft,
@@ -153,6 +160,7 @@ class _Schritt2EcBelegSubKachel extends StatelessWidget {
   final bool keineUmsaetzeAktiv;
   final bool keinBelegMoeglich;
   final VoidCallback? onKeinBelegAufheben;
+  final bool kartenSummePasst;
   final int betragCent;
   final bool tidUnleserlich;
   final bool scanLaeuft;
@@ -174,10 +182,12 @@ class _Schritt2EcBelegSubKachel extends StatelessWidget {
   bool get _zeigeTid => _labelIstLesbarUndBefuellt && !nochLeer;
 
   /// true, wenn dieser Beleg einen Betrag UND eine lesbare Terminal-ID
-  /// hat, also vollständig und ohne offene Fehler eingelesen wurde —
-  /// steuert die dezente Erfolgs-Markierung (Häkchen + Kartenrand).
+  /// hat und die Kartenarten den Betrag ergeben (Run 530), also
+  /// vollständig und ohne offene Fehler eingelesen wurde — steuert die
+  /// dezente Erfolgs-Markierung (Häkchen + Kartenrand).
   bool get _erfolgreichGescannt =>
       (betragCent > 0 || keineUmsaetzeAktiv) &&
+      kartenSummePasst &&
       !tidUnleserlich &&
       _labelIstLesbarUndBefuellt;
 

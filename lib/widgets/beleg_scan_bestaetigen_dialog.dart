@@ -107,7 +107,9 @@ Future<bool> zeigeBelegScanBestaetigenDialog(
                 style: TextStyle(fontSize: 12, color: AppFarben.subtilerText),
               ),
             ],
-            if (ergebnis.hinweis != null) ...<Widget>[
+            // Run 530: selbst nachgerechnet statt ergebnis.hinweis der KI,
+            // die eine Abweichung übersehen oder falsch melden kann.
+            if (ergebnis.summeWeichtAb) ...<Widget>[
               const SizedBox(height: 8),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,7 +119,13 @@ Future<bool> zeigeBelegScanBestaetigenDialog(
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      ergebnis.hinweis!,
+                      'Die Kartenarten ergeben zusammen '
+                      '${TagesabschlussFormatierung.formatiereEuro(ergebnis.kartenartenSummeCent)}, '
+                      'laut Beleg sind es '
+                      '${TagesabschlussFormatierung.formatiereEuro(ergebnis.gesamtBetragCent!)}. '
+                      'Bitte mit dem Beleg vergleichen und nochmal scannen '
+                      'oder nach „übernehmen“ über „Belegdaten bearbeiten“ '
+                      'korrigieren.',
                       style: const TextStyle(fontSize: 12, color: Colors.red),
                     ),
                   ),

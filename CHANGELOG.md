@@ -9,6 +9,16 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 530: EC-Belegscan (Fund Paco 19.12.): Das Popup "Scan-Ergebnis
+  prüfen" rechnet die Kartenarten jetzt selbst nach und meldet eine
+  Abweichung von der gedruckten Gesamtsumme rot mit beiden Beträgen.
+  Seit Run 307 gab es dort nur den Hinweis der KI, der fehlen oder
+  falsch sein konnte; er wird nicht mehr angezeigt. Ist ein Betrag
+  oder die Gesamtsumme unlesbar, wird nicht verglichen. Der grüne
+  Haken der EC-Unterkachel erscheint nur noch, wenn die Kartenarten
+  den Gesamtbetrag ergeben (gleiche Regel wie bei "Weiter"). Neue
+  Tests für Popup und Schritt-2-Seite. Lokal, nicht gepusht.
+
 - Run 529d: Aufräumen: veraltete oder doppelte Dateien gelöscht
   (.tmp/MD.md, .dev/run_template.md, CONTRIBUTING.md,
   .dev/projektstruktur_2026-05-22.md, .dev/audit_auftrag.md,

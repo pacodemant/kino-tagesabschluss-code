@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.182 · Run 529
+Version: 0.9.183 · Run 530
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,14 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 529)
+## Laufender Entwicklungsstand (Run 530)
+
+- Run 530: BelegScanErgebnis.summeWeichtAb + kartenartenSummeCent
+  (ersetzen die ungenutzten betraegePlausibel/istPlausibel) steuern den
+  roten Hinweis im Scan-Popup; das KI-Feld hinweis wird nicht mehr
+  angezeigt. Schritt 2: _kartenSummePasst(i) für "Weiter" und den
+  grünen Haken (Schritt2EcBelegSubKacheln.kartenSummePasst). Tests:
+  beleg_scan_bestaetigen_dialog_test, scan_summe_seite_test.
 
 - Run 529 (Nachtrag zu B1): _dropdownOptionenFuerUnbekannte filtert nach
   "noch ohne Betrag" statt nach ZeilenZustand.hidden, der gewählte Name

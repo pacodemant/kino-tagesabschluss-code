@@ -1248,11 +1248,7 @@ class _TagesabschlussSchritt2SeiteState
               (z.betragCentWert ?? 0) != 0)
           .firstOrNull;
       final int ecGesamtCent = _ecBelegeCent[i];
-      final bool summeOk = KartenartAbgleich.summePasst(
-        ecGesamtCent: ecGesamtCent,
-        zeilenBetraegeCent:
-            zeilen.map((ZahlungsartZeile z) => z.betragCentWert),
-      );
+      final bool summeOk = _kartenSummePasst(i);
       if (ohneName == null && summeOk) continue;
 
       setState(() => _oeffneBelegZurBearbeitung(i));
@@ -1286,6 +1282,19 @@ class _TagesabschlussSchritt2SeiteState
       return false;
     }
     return true;
+  }
+
+  /// Ob die Kartenarten von Beleg [i] den Gesamtbetrag ergeben — für die
+  /// Weiter-Prüfung und den grünen Haken der Unterkachel (Run 530).
+  bool _kartenSummePasst(int i) {
+    if (i >= _zahlungsartZeilen.length || i >= _ecBelegeCent.length) {
+      return true;
+    }
+    return KartenartAbgleich.summePasst(
+      ecGesamtCent: _ecBelegeCent[i],
+      zeilenBetraegeCent: _zahlungsartZeilen[i]
+          .map((ZahlungsartZeile z) => z.betragCentWert),
+    );
   }
 
   Future<void> _zeigeTidFehlerUndFokussiere({
@@ -3092,6 +3101,7 @@ class _TagesabschlussSchritt2SeiteState
             keineUmsaetzeAktiv: _keineUmsaetzeAktiv,
             keinBelegMoeglich: _keinBelegMoeglichAktiv,
             onKeinBelegAufheben: _keinBelegAufheben,
+            kartenSummePasst: _kartenSummePasst,
             betraegeCent: _ecBelegeCent,
             tidUnleserlich: _subKachelTidUnleserlich,
             scanLaeuft: _scanLaeuft,

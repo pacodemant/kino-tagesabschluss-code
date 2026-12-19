@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 17.12.2026 · Run 529d · gepflegt von Claude Code
+Stand: 19.12.2026 · Run 530 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -27,7 +27,7 @@ Server (Ziel 28.12.) -> Handys umstellen. Ohne AT/CO-Handys startet
 am 4.1. nur SB, AT/CO bleiben auf Papier, bis die Handys da sind
 (Entscheidung bis ca. 30.12.; die Test-App kann nur in die Sandbox).
 
-- **bis 13.12.:** Paco testet Runs 525–529 (möglichst auch auf dem
+- **bis 13.12.:** Paco testet Runs 525–530 (möglichst auch auf dem
   SB-Android), dann "push". Paco fragt Schulungstermine AT/CO an.
   Claude: Entwurf Bedienungsanleitung (.dev/bedienungsanleitung.md).
 - **14.–20.12.:** Anleitung fertig (Screenshots per Playwright, A4,
@@ -192,6 +192,25 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 19.12. Run 530 ("go 530"): Scan-Popup rechnet die Kartenarten selbst
+  nach, grüner Haken nur bei stimmender Summe. Lokal, nicht gepusht.
+- 19.12. Admin-PIN in Chrome am Mac (Paco): Chrome trägt ein
+  gespeichertes Passwort ins PIN-Feld ein; ab 4 Zeichen bestätigt der
+  Dialog sofort, Korrigieren unmöglich. Umgehung: Passwort in Chrome
+  löschen. Vorschlag Run 531 (Browser-Passwörter im PIN-Feld
+  verhindern) wartet auf "go".
+- 19.12. Diagnose iPhone, Striche im 10-€-Feld (Screenshot Paco, kein
+  Code geändert): Flutters "schwebender Cursor" nach langem Drücken,
+  nur iOS (auch nativ). Im Test nachgestellt: kommt die Ziffer während
+  oder direkt nach dem langen Drücken, springt der Cursor an den
+  Anfang, aus 23 wird 32. Android-Modus im selben Test: 23. Offen:
+  warum die Striche stehen bleiben; Pacos ungewöhnliches Ergebnis
+  vom 19.12. (Zahlen fehlen noch). Vorschlag: keine Code-Änderung.
+- 19.12. Diagnose Belegscan-Summenprüfung (Paco-Frage, kein Code
+  geändert): Das Scan-Popup rechnet nicht selbst nach, nur die KI
+  meldet Abweichungen; grüner Haken der Unterkachel prüft die Summe
+  nicht. Behoben in Run 530. Yannick: keine neue Mail
+  seit 2.12., Frist 18.12. verstrichen -> Anruf Mo 21.12.
 - 17.12. Run 529d ("go 529d"): Aufgeräumt: .tmp/MD.md, run_template,
   CONTRIBUTING.md, projektstruktur (Mai), audit_auftrag,
   claudeai_startprompt, README.md, Snapshot-Skripte + lokale
