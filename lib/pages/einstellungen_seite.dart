@@ -24,6 +24,7 @@ import 'package:kino_bar_app/utils/datums_helper.dart';
 import 'package:kino_bar_app/widgets/betrag_cent_eingabefeld.dart';
 import 'package:kino_bar_app/widgets/hinweis_snackbar.dart';
 import 'package:kino_bar_app/widgets/loeschen_dialog.dart';
+import 'package:kino_bar_app/widgets/pin_eingabefeld.dart';
 import 'package:kino_bar_app/widgets/tagesabschluss_scaffold.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -1349,7 +1350,7 @@ class _PinDialog extends StatefulWidget {
 }
 
 class _PinDialogState extends State<_PinDialog> {
-  final TextEditingController _pinCtrl = TextEditingController();
+  final PinController _pinCtrl = PinController();
 
   @override
   void dispose() {
@@ -1359,20 +1360,6 @@ class _PinDialogState extends State<_PinDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final TextField feld = TextField(
-      controller: _pinCtrl,
-      obscureText: true,
-      keyboardType: TextInputType.number,
-      maxLength: AdminPin.laenge,
-      autofocus: true,
-      decoration: const InputDecoration(hintText: 'PIN', counterText: ''),
-      onChanged: (String value) {
-        if (value.length == AdminPin.laenge) {
-          Navigator.of(context).pop(value);
-        }
-      },
-      onSubmitted: (String value) => Navigator.of(context).pop(value),
-    );
     return AlertDialog(
       title: Text(widget.titel),
       content: Column(
@@ -1384,7 +1371,10 @@ class _PinDialogState extends State<_PinDialog> {
               widget.hinweis!,
               style: const TextStyle(fontSize: 13, color: Colors.grey),
             ),
-          feld,
+          PinEingabefeld(
+            controller: _pinCtrl,
+            onFertig: (String pin) => Navigator.of(context).pop(pin),
+          ),
           // Klein unter dem Feld statt als dritter Knopf (der hätte die
           // Knöpfe auf schmalen Handys untereinander gestapelt).
           if (widget.mitPinVergessen)

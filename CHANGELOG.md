@@ -9,6 +9,13 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 531: Admin-PIN (Fund Paco 19.12., Chrome am Mac): Das PIN-Feld
+  ist für Browser kein Passwortfeld mehr, die Punkte zeichnet die App
+  selbst. Vorher trug Chrome ein gespeichertes Passwort ein und der
+  Dialog bestätigte es sofort, ohne Möglichkeit zum Korrigieren. Nur
+  noch Ziffern, automatisch bestätigt wird nur einzeln Getipptes.
+  Neues Widget pin_eingabefeld.dart mit Tests. Lokal, nicht gepusht.
+
 - Run 530: EC-Belegscan (Fund Paco 19.12.): Das Popup "Scan-Ergebnis
   prüfen" rechnet die Kartenarten jetzt selbst nach und meldet eine
   Abweichung von der gedruckten Gesamtsumme rot mit beiden Beträgen.

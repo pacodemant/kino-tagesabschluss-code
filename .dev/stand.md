@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 19.12.2026 · Run 530 · gepflegt von Claude Code
+Stand: 19.12.2026 · Run 531 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -27,7 +27,7 @@ Server (Ziel 28.12.) -> Handys umstellen. Ohne AT/CO-Handys startet
 am 4.1. nur SB, AT/CO bleiben auf Papier, bis die Handys da sind
 (Entscheidung bis ca. 30.12.; die Test-App kann nur in die Sandbox).
 
-- **bis 13.12.:** Paco testet Runs 525–530 (möglichst auch auf dem
+- **bis 13.12.:** Paco testet Runs 525–531 (möglichst auch auf dem
   SB-Android), dann "push". Paco fragt Schulungstermine AT/CO an.
   Claude: Entwurf Bedienungsanleitung (.dev/bedienungsanleitung.md).
 - **14.–20.12.:** Anleitung fertig (Screenshots per Playwright, A4,
@@ -197,8 +197,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 - 19.12. Admin-PIN in Chrome am Mac (Paco): Chrome trägt ein
   gespeichertes Passwort ins PIN-Feld ein; ab 4 Zeichen bestätigt der
   Dialog sofort, Korrigieren unmöglich. Umgehung: Passwort in Chrome
-  löschen. Vorschlag Run 531 (Browser-Passwörter im PIN-Feld
-  verhindern) wartet auf "go".
+  löschen. Behoben in Run 531 ("go 531"), lokal, nicht gepusht; in
+  Chrome durchgespielt (Start-PIN, eigene PIN, Admin offen). Offen:
+  Die Key-Felder sind weiter Passwortfelder, gleiche Gefahr möglich.
 - 19.12. Diagnose iPhone, Striche im 10-€-Feld (Screenshot Paco, kein
   Code geändert): Flutters "schwebender Cursor" nach langem Drücken,
   nur iOS (auch nativ). Im Test nachgestellt: kommt die Ziffer während

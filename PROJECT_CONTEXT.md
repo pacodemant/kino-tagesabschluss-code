@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.183 · Run 530
+Version: 0.9.184 · Run 531
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,12 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 530)
+## Laufender Entwicklungsstand (Run 531)
+
+- Run 531: lib/widgets/pin_eingabefeld.dart (PinEingabefeld +
+  PinController) ersetzt das TextField mit obscureText im _PinDialog
+  der Einstellungen: im Browser type=text, autocomplete=off, Anzeige
+  über buildTextSpan verdeckt. KeyEingabefeld nutzt weiter obscureText.
 
 - Run 530: BelegScanErgebnis.summeWeichtAb + kartenartenSummeCent
   (ersetzen die ungenutzten betraegePlausibel/istPlausibel) steuern den
