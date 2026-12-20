@@ -1,6 +1,6 @@
 # Einrichtung Kassen-Handy (Go-Live)
 
-Stand: Run 516 · 2.12.2026 · für SB, AT, CO (je ein Handy pro Standort)
+Stand: Run 533 · 20.12.2026 · für SB, AT, CO (je ein Handy pro Standort)
 
 Zum Abhaken vor Ort. Was mit **(Yannick)** markiert ist, kommt von
 Yannick, bevor es losgeht. Dauer: ca. 15 Minuten pro Handy.
@@ -30,6 +30,15 @@ Startmenü → **Einstellungen** → **Admin** antippen, PIN eingeben.
 Auf jedem Handy beim ersten Mal: Start-PIN 1234 eingeben, dann die
 eigene PIN festlegen (steht in secrets/einrichtungsdaten.md).
 
+- [ ] **Einrichtung einfügen** (seit Run 533): Am Mac
+      `python3 scripts/einrichtungstexte.py` starten, den QR-Code des
+      Standorts aus `secrets/einrichtung/` mit dem Handy scannen, Text
+      kopieren, hier einfügen, Werte kontrollieren, **Übernehmen**.
+      Füllt Livesystem, Upload-URL, location_id, API-Key, Anthropic-Key,
+      TIDs und Wechselgeldbestand. Diese Punkte unten dann nur noch
+      nachsehen. Nicht per WhatsApp oder Mail verschicken (Zugangsdaten).
+      Beim Scannen nur **Kopieren** antippen, nie die Websuche: Sonst
+      gehen die Keys an die Suchmaschine.
 - [ ] **Standort**: fest auf den Standort stellen (nicht "Alle").
 - [ ] **Flurbocash-Anbindung**: an.
 - [ ] **Livesystem (SB/AT/CO)**: an. Unterzeile muss lauten: "Abrechnungen

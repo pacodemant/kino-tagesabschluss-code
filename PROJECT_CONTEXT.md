@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.184 · Run 531
+Version: 0.9.185 · Run 533
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,15 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 531)
+## Laufender Entwicklungsstand (Run 533)
+
+- Run 533: lib/services/einrichtung_import.dart (EinrichtungImport:
+  lese() prüft den Textblock, neueTerminals() führt Nr./KK mit dem
+  Gerät zusammen, uebernehmen() schreibt unter den vorhandenen
+  Pref-Keys, Live-Schalter zuletzt). Dialog:
+  pages/einstellungen/ui/einrichtung_einfuegen_dialog.dart. Textformat
+  steht im Klassenkommentar; scripts/einrichtungstexte.py schreibt es
+  und muss bei Änderungen mitgezogen werden.
 
 - Run 531: lib/widgets/pin_eingabefeld.dart (PinEingabefeld +
   PinController) ersetzt das TextField mit obscureText im _PinDialog

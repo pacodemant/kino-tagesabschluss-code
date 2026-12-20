@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 19.12.2026 · Run 531 · gepflegt von Claude Code
+Stand: 20.12.2026 · Run 533 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -27,7 +27,7 @@ Server (Ziel 28.12.) -> Handys umstellen. Ohne AT/CO-Handys startet
 am 4.1. nur SB, AT/CO bleiben auf Papier, bis die Handys da sind
 (Entscheidung bis ca. 30.12.; die Test-App kann nur in die Sandbox).
 
-- **bis 13.12.:** Paco testet Runs 525–531 (möglichst auch auf dem
+- **bis 13.12.:** Paco testet Runs 525–533 (möglichst auch auf dem
   SB-Android), dann "push". Paco fragt Schulungstermine AT/CO an.
   Claude: Entwurf Bedienungsanleitung (.dev/bedienungsanleitung.md).
 - **14.–20.12.:** Anleitung fertig (Screenshots per Playwright, A4,
@@ -192,6 +192,36 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 20.12. Run 533 ("go 533"): Admin > "Einrichtung einfügen". Textblock
+  je Standort, erzeugt von scripts/einrichtungstexte.py nach
+  secrets/einrichtung/ (Text + QR-Code, gitignored). Sandbox SB/AT/CO
+  erzeugt; Live folgt, sobald Yannicks Werte in
+  secrets/einrichtungsdaten.md stehen (Skript neu starten). In Chrome
+  mit erfundenen Daten durchgespielt. Offen: QR-Weg auf einem echten
+  Android, KK-Haken AT/CO (steht nicht in den Daten). Run 532 bleibt
+  reserviert (Key-Felder keine Browser-Passwortfelder, wartet auf
+  "go 532"). Lokaler Testserver zeigt jetzt r533.
+- 20.12. Paco (iOS-Safari, lokaler Server): Handschrift Caveat in
+  Schritt 3 fehlt evtl. In WebKit 26.6 und Chrome mit demselben Build
+  da. Laut Server-Log hat das iPhone die Caveat-Dateien nie
+  angefragt, wohl weil es zeitweise in einem anderen WLAN war (Paco). Nach
+  WLAN-Wechsel und Neuladen war sie da, keine Code-Änderung.
+- 20.12. Lokaler Web-Build (Run 531) von Claude in Chrome am Mac
+  durchgespielt, mit nachgemachter KI-Antwort und vorgestellter Uhr im
+  Testbrowser: 530 (Summe weicht ab), 528/529 (Amex auswählen), 525
+  (Hinweis am Folgetag -> Verlaufsseite) und 526 (Sperre nach 8 Tagen)
+  in Ordnung. Offen: echter Scan durch Paco am Abend (iOS-Safari),
+  danach "push".
+- 20.12. Übergabe an neue Session. Paco: native App (Run 531) auf dem
+  iPhone lief offenbar perfekt; das ungewöhnliche Ergebnis vom 19.12.
+  ist geklärt. Offen: Pacos "push" (Runs 525–531 nur lokal), "go 532"
+  (Key-Felder keine Passwortfelder mehr), Commit der ios-Dateien
+  (iOS 13 -> 15), Anruf Yannick Mo 21.12.
+- 19.12. Native Release-App (Run 531) auf Pacos iPhone installiert,
+  dafür "Schrauben" gelöscht (Paco-OK; Gratis-Konto: max. 3 Apps).
+  Mit devicectl, nicht "flutter install" (das löscht die alte App
+  samt Daten). Der Build hat ios/ geändert (Podfile, Podfile.lock,
+  project.pbxproj: iOS 13 -> 15), nicht committet.
 - 19.12. Run 530 ("go 530"): Scan-Popup rechnet die Kartenarten selbst
   nach, grüner Haken nur bei stimmender Summe. Lokal, nicht gepusht.
 - 19.12. Admin-PIN in Chrome am Mac (Paco): Chrome trägt ein
@@ -206,7 +236,7 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   oder direkt nach dem langen Drücken, springt der Cursor an den
   Anfang, aus 23 wird 32. Android-Modus im selben Test: 23. Offen:
   warum die Striche stehen bleiben; Pacos ungewöhnliches Ergebnis
-  vom 19.12. (Zahlen fehlen noch). Vorschlag: keine Code-Änderung.
+  vom 19.12. (am 20.12. geklärt). Vorschlag: keine Code-Änderung.
 - 19.12. Diagnose Belegscan-Summenprüfung (Paco-Frage, kein Code
   geändert): Das Scan-Popup rechnet nicht selbst nach, nur die KI
   meldet Abweichungen; grüner Haken der Unterkachel prüft die Summe

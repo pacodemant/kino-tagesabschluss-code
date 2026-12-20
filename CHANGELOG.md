@@ -9,6 +9,17 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 533: Einstellungen > Admin > "Einrichtung einfügen": Adresse,
+  Flurbocash-Key, location_id, System (Sandbox/Live), TIDs mit
+  KK-Haken, Wechselgeldbestand und Anthropic-Key eines Standorts aus
+  einem Textblock übernehmen, statt sie abzutippen. Der Text wird
+  vollständig geprüft, dann zeigt die App alle Werte (Keys gekürzt)
+  und speichert erst nach Bestätigung. Warnung bei anderem Standort
+  und beim Livesystem. Nicht genannte Werte bleiben, die Admin-PIN
+  ist nie enthalten. scripts/einrichtungstexte.py erzeugt die Texte
+  samt QR-Code lokal nach secrets/einrichtung/ (gitignored). Unit- und
+  Widget-Tests. Run 532 bleibt reserviert. Lokal, nicht gepusht.
+
 - Run 531: Admin-PIN (Fund Paco 19.12., Chrome am Mac): Das PIN-Feld
   ist für Browser kein Passwortfeld mehr, die Punkte zeichnet die App
   selbst. Vorher trug Chrome ein gespeichertes Passwort ein und der

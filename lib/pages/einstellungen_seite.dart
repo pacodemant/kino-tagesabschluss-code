@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:kino_bar_app/config/feature_flags.dart';
 import 'package:kino_bar_app/domain/tagesabschluss_berechnung.dart';
 import 'package:kino_bar_app/domain/usecases/stueckelung_konfiguration.dart';
+import 'package:kino_bar_app/pages/einstellungen/ui/einrichtung_einfuegen_dialog.dart';
 import 'package:kino_bar_app/pages/einstellungen/ui/einstellungen_gruppen_orchestrierung.dart';
 import 'package:kino_bar_app/pages/einstellungen/ui/einstellungen_gruppen_titel.dart';
 import 'package:kino_bar_app/theme/app_farben.dart';
@@ -12,6 +13,8 @@ import 'package:kino_bar_app/services/abrechnung_speicher.dart';
 import 'package:kino_bar_app/services/admin_pin.dart';
 import 'package:kino_bar_app/services/admin_session.dart';
 import 'package:kino_bar_app/services/dev_modus.dart';
+import 'package:kino_bar_app/services/einrichtung_import.dart';
+import 'package:kino_bar_app/services/geraete_einrichtung.dart';
 import 'package:kino_bar_app/services/getraenke_config_service.dart';
 import 'package:kino_bar_app/services/api_upload_service.dart';
 import 'package:kino_bar_app/services/pwa_install_service.dart';
@@ -100,6 +103,10 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
   bool _devModusAktiv = true;
   bool _testwertAufgeklappt = false;
   bool _pwaInstallVerfuegbar = false;
+
+  // Erhöht sich mit jeder eingefügten Einrichtung (Run 533), damit die
+  // Kachel "TIDs" ihre Werte neu lädt.
+  int _einrichtungStand = 0;
 
   String? _standortModusKinoId;
   bool _adminStatusHaltenAktiv = false;
@@ -503,6 +510,33 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
       _flurbocashApiKeyCtrl.clear();
     });
     zeigeHinweisSnackBar(context, 'PIN und Keys gelöscht');
+  }
+
+  /// Run 533: alle Einrichtungswerte eines Standorts auf einmal einfügen.
+  Future<void> _fuegeEinrichtungEin() async {
+    final EinrichtungImport? einrichtung =
+        await zeigeEinrichtungEinfuegenDialog(
+          context,
+          aktiveKinoId: _aktiveKinoId,
+          aktiveKinoName: _aktiveKinoName,
+        );
+    if (einrichtung == null) return;
+    await einrichtung.uebernehmen();
+    final List<String> offen = await GeraeteEinrichtung.fehlendePunkte(
+      einrichtung.kino.id,
+    );
+    await _ladeWerte();
+    if (!mounted) return;
+    setState(() => _einrichtungStand++);
+    final String name = einrichtung.kino.name;
+    zeigeHinweisSnackBar(
+      context,
+      offen.isEmpty
+          ? 'Einrichtung für $name übernommen.'
+          : 'Einrichtung für $name übernommen. Noch offen: '
+                '${offen.join(', ')}',
+      duration: const Duration(seconds: 8),
+    );
   }
 
   void _onWgChanged(String text) {
@@ -1194,10 +1228,20 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
                     'Einrichtung',
                     mitTrennlinie: false,
                   ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton(
+                        onPressed: _fuegeEinrichtungEin,
+                        child: const Text('Einrichtung einfügen'),
+                      ),
+                    ),
+                  ),
                   einstellungenSections.standortAdmin,
                   einstellungenSections.wechselgeld,
                   EinstellungenTidsSection(
-                    key: ValueKey<String>(_aktiveKinoId),
+                    key: ValueKey<String>('$_aktiveKinoId-$_einrichtungStand'),
                     kinoId: _aktiveKinoId,
                   ),
                   einstellungenSections.belegscan,
