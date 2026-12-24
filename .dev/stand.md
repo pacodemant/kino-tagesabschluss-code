@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 20.12.2026 · Run 533 · gepflegt von Claude Code
+Stand: 24.12.2026 · Run 533a · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -192,6 +192,11 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 24.12. Run 533a: native App als "Kasse native" (0.9.185, r533a) auf
+  Pacos iPhone installiert (über die alte, Daten bleiben). Code-Review
+  21.–23.12.: keine harten Verstöße; Fix-Run 534 vorgeschlagen
+  (Warnung Live->Sandbox, grüner Haken, Speicherfehler, http-Angabe),
+  QR in der App lesen als Run 535 vorgeschlagen. Push weiter offen.
 - 20.12. Run 533 ("go 533"): Admin > "Einrichtung einfügen". Textblock
   je Standort, erzeugt von scripts/einrichtungstexte.py nach
   secrets/einrichtung/ (Text + QR-Code, gitignored). Sandbox SB/AT/CO

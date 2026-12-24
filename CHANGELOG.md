@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 533a: Native iPhone-App heißt auf dem Homescreen "Kasse native"
+  (ios/Runner/Info.plist, CFBundleDisplayName), damit Paco sie von der
+  Web-App unterscheiden kann. Web-App unverändert. Lokal, nicht gepusht.
+
 - Run 533: Einstellungen > Admin > "Einrichtung einfügen": Adresse,
   Flurbocash-Key, location_id, System (Sandbox/Live), TIDs mit
   KK-Haken, Wechselgeldbestand und Anthropic-Key eines Standorts aus
