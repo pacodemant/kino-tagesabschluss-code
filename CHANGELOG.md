@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 537a: Die Test-App hat ein oranges App-Symbol (auch Favicon und
+  Startbild), damit man sie auf dem Startbildschirm von der roten
+  Live-App unterscheidet. Orange Fassungen in scripts/test_app_icons/,
+  test_app_kennzeichnen.py kopiert sie beim Build in die Test-App.
+
 - Run 537: Einstellungen > Admin > Flurbocash zeigt Test- und
   Live-Daten (Upload-URL, location_id, API-Key) gleichzeitig; ein
   Umschalter Test/Live je Kino wählt, was benutzt wird. Der API-Key ist

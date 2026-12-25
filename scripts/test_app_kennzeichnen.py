@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Macht aus einem fertigen Web-Build sichtbar die Test-App (Run 536).
 
-Name "Kasse Test" und orange Startbild statt Rot, damit sie auf dem
-Handy nicht mit der Live-App verwechselt wird. Läuft in deploy.yml.
+Name "Kasse Test", orange App-Symbol (Run 537a) und orange Startbild
+statt Rot, damit sie auf dem Handy nicht mit der Live-App verwechselt
+wird. Läuft in deploy.yml.
 
 Aufruf:  python3 scripts/test_app_kennzeichnen.py build/web
 """
 
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -39,4 +41,12 @@ html = ersetze(html, f"background: {ROT};", f"background: {ORANGE};")
 html = ersetze(html, "background: #FF9800;\n      border-radius",
                f"background: {ROT};\n      border-radius")
 index.write_text(html, encoding="utf-8")
+
+# Orange Fassungen der Symbole aus web/ (gleiche Namen und Größen).
+symbole = Path(__file__).resolve().parent / "test_app_icons"
+for symbol in sorted(symbole.rglob("*.png")):
+    ziel = web / symbol.relative_to(symbole)
+    if not ziel.exists():
+        sys.exit(f"Nicht gefunden: {ziel}")
+    shutil.copyfile(symbol, ziel)
 print("Test-App gekennzeichnet.")
