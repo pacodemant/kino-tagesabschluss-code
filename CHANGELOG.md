@@ -9,6 +9,12 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 538: Release-Bau für den Kino-Server vorbereitet
+  (.github/workflows/release.yml): baut kassenabrechnung-web.zip mit
+  base-href / und legt auf Wunsch ein GitHub-Release an. Startet nie von
+  selbst, veröffentlicht nur aus dem Branch "live". Noch kein Release
+  veröffentlicht, das folgt nach Pacos Test.
+
 - Run 537b: QR-Code auf Startmenü und Kinoauswahl entfernt (Paco: wird
   nicht gebraucht), Bild assets/images/qr_webapp_github.png gelöscht.
   "Einrichtung einfügen" per QR-Foto bleibt.

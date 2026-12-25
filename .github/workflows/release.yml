@@ -1,0 +1,94 @@
+name: Release für den Kino-Server bauen
+
+# Run 538: Baut kassenabrechnung-web.zip für
+# https://kassenabrechnung.c137-prime.de/ (App liegt dort im
+# Hauptverzeichnis, daher base-href /). Startet nie von selbst.
+#
+# Probelauf (nichts wird veröffentlicht, ZIP liegt nur als Artefakt am Lauf):
+#   gh workflow run release.yml -f quelle=master
+# Release veröffentlichen (Yannicks Server holt es ab, geht nach außen;
+# nur aus dem Branch "live", nur nach Pacos "go"):
+#   gh workflow run release.yml -f quelle=live -f veroeffentlichen=true
+
+on:
+  workflow_dispatch:
+    inputs:
+      quelle:
+        description: 'Branch: live, für einen Probelauf auch master'
+        type: choice
+        options: [live, master]
+        default: live
+      veroeffentlichen:
+        description: 'Als GitHub-Release veröffentlichen (nur aus live)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      sha: ${{ steps.version.outputs.sha }}
+    steps:
+      - name: Nur aus live veröffentlichen
+        if: ${{ inputs.veroeffentlichen && inputs.quelle != 'live' }}
+        run: |
+          echo "Veröffentlicht wird nur aus dem Branch live."
+          exit 1
+
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.quelle }}
+
+      - name: Version lesen
+        id: version
+        # 'Web App 0.9.191 · r538' -> v0.9.191-r538
+        run: |
+          TAG=$(sed -nE "s/.*'Web App ([0-9.]+) · (r[0-9a-z]+)'.*/v\1-\2/p" lib/config/app_version.dart)
+          test -n "$TAG"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.0'
+          channel: 'stable'
+
+      - name: Bauen
+        run: |
+          flutter pub get
+          flutter build web --release --no-web-resources-cdn --base-href /
+
+      - name: Prüfen und packen
+        run: |
+          grep -q '<base href="/">' build/web/index.html
+          grep -q '<title>Kassenabrechnung</title>' build/web/index.html
+          cd build/web
+          zip -qr ../../kassenabrechnung-web.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kassenabrechnung-web
+          path: kassenabrechnung-web.zip
+          retention-days: 7
+
+  veroeffentlichen:
+    if: ${{ inputs.veroeffentlichen }}
+    needs: bauen
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: kassenabrechnung-web
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.bauen.outputs.tag }}
+          SHA: ${{ needs.bauen.outputs.sha }}
+        run: |
+          gh release create "$TAG" kassenabrechnung-web.zip --repo "$GITHUB_REPOSITORY" --target "$SHA" --title "Kassenabrechnung $TAG" --notes "Fertiger Webordner für https://kassenabrechnung.c137-prime.de/ (index.html liegt oben im ZIP)."
