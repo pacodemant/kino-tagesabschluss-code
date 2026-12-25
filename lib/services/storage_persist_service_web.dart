@@ -1,6 +1,7 @@
 import 'dart:js_interop';
 
 import 'package:hive_ce/hive.dart';
+import 'package:kino_bar_app/config/app_variante.dart';
 
 extension type _StorageManager._(JSObject _) implements JSObject {
   external JSPromise<JSBoolean> persist();
@@ -20,7 +21,7 @@ class StoragePersistService {
       final _StorageManager? storage = _jsNavigator.storage;
       if (storage == null) return;
 
-      final Box<dynamic> box = Hive.box('box_einstellungen');
+      final Box<dynamic> box = Hive.box(AppVariante.box('box_einstellungen'));
       final bool alreadyGranted =
           box.get('storage_persist_granted', defaultValue: false) as bool;
       if (alreadyGranted) return;

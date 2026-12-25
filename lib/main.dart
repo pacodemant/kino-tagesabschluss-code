@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/models/kino.dart';
 import 'package:kino_bar_app/services/getraenke_config_service.dart';
 import 'package:kino_bar_app/services/wechselgeld_config_service.dart';
@@ -30,9 +31,15 @@ import 'package:kino_bar_app/services/update_reload_guard.dart';
 import 'package:kino_bar_app/storage/lokaler_speicher.dart';
 import 'package:kino_bar_app/theme/app_farben.dart';
 import 'package:kino_bar_app/utils/route_observer.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Run 536: vor dem ersten Speicherzugriff, sonst wirkt es nicht.
+  if (AppVariante.istTestApp) {
+    SharedPreferences.setPrefix(AppVariante.prefsPraefix);
+  }
 
   // Run 518: Schrift Caveat nur aus den App-Dateien (assets/fonts/caveat/),
   // nie zur Laufzeit von Google laden. Die App soll im Kino-WLAN nur
@@ -58,14 +65,14 @@ Future<void> main() async {
 
   await Hive.initFlutter();
   await Future.wait(<Future<Box<dynamic>>>[
-    Hive.openBox('box_tagesabschluesse'),
-    Hive.openBox('box_abrechnung_entwuerfe'),
-    Hive.openBox('box_schritt2_entwuerfe'),
-    Hive.openBox('box_schritt3_entwuerfe'),
-    Hive.openBox('box_getraenke_mengen'),
-    Hive.openBox('box_wechselgeld_entwuerfe'),
-    Hive.openBox('box_getraenkeliste'),
-    Hive.openBox('box_einstellungen'),
+    Hive.openBox(AppVariante.box('box_tagesabschluesse')),
+    Hive.openBox(AppVariante.box('box_abrechnung_entwuerfe')),
+    Hive.openBox(AppVariante.box('box_schritt2_entwuerfe')),
+    Hive.openBox(AppVariante.box('box_schritt3_entwuerfe')),
+    Hive.openBox(AppVariante.box('box_getraenke_mengen')),
+    Hive.openBox(AppVariante.box('box_wechselgeld_entwuerfe')),
+    Hive.openBox(AppVariante.box('box_getraenkeliste')),
+    Hive.openBox(AppVariante.box('box_einstellungen')),
   ]);
 
   for (final Kino kino in KinoRepository.kinos) {
@@ -86,7 +93,7 @@ class MeineApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Kassenabrechnung',
+      title: AppVariante.istTestApp ? 'Kasse Test' : 'Kassenabrechnung',
       navigatorObservers: <NavigatorObserver>[routeObserver, UpdateReloadGuard()],
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),

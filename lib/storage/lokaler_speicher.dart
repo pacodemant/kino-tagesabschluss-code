@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:hive_ce/hive.dart';
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/models/tagesabschluss_final.dart';
 import 'package:kino_bar_app/services/storage_persist_service.dart';
 import 'package:kino_bar_app/storage/sende_protokoll.dart';
@@ -60,7 +61,7 @@ class LokalerSpeicher {
     String key,
     T Function(dynamic rohJson) parse,
   ) async {
-    final Box<dynamic> box = Hive.box(boxName);
+    final Box<dynamic> box = Hive.box(AppVariante.box(boxName));
     final String? rohwert = box.get(key) as String?;
     if (rohwert == null) {
       return null;
@@ -79,7 +80,7 @@ class LokalerSpeicher {
     String key,
     Object daten,
   ) async {
-    final Box<dynamic> box = Hive.box(boxName);
+    final Box<dynamic> box = Hive.box(AppVariante.box(boxName));
     await box.put(key, jsonEncode(daten));
   }
 
@@ -129,7 +130,7 @@ class LokalerSpeicher {
   static Future<void> speichereFinalenTagesabschluss(
     TagesabschlussFinal abschluss,
   ) async {
-    final Box<dynamic> box = Hive.box('box_tagesabschluesse');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_tagesabschluesse'));
     final String key = finaleTagesabschluesseKey(abschluss.kinoId);
     final String? rohwert = box.get(key) as String?;
 
@@ -225,7 +226,7 @@ class LokalerSpeicher {
   static Future<void> ersetzeFinalenTagesabschluss(
     TagesabschlussFinal abschluss,
   ) async {
-    final Box<dynamic> box = Hive.box('box_tagesabschluesse');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_tagesabschluesse'));
     final String key = finaleTagesabschluesseKey(abschluss.kinoId);
     final String? rohwert = box.get(key) as String?;
 
@@ -290,7 +291,7 @@ class LokalerSpeicher {
   static Future<List<TagesabschlussFinal>> ladeFinaleTagesabschluesse(
     String kinoId,
   ) async {
-    final Box<dynamic> box = Hive.box('box_tagesabschluesse');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_tagesabschluesse'));
     final String key = finaleTagesabschluesseKey(kinoId);
     final String? rohwert = box.get(key) as String?;
     if (rohwert == null) {
@@ -462,7 +463,7 @@ class LokalerSpeicher {
 
   /// Löscht den Schritt-2-Entwurf für ein Kino (inkl. Fotos).
   static Future<void> loescheSchritt2Entwurf(String kinoId) async {
-    final Box<dynamic> box = Hive.box('box_schritt2_entwuerfe');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_schritt2_entwuerfe'));
     await box.delete(schritt2EntwurfKey(kinoId));
     await box.delete(schritt2FotosKey(kinoId));
     _schritt2FotosGeschrieben.remove(kinoId);
@@ -498,7 +499,7 @@ class LokalerSpeicher {
 
   /// Löscht den Schritt-3-Entwurf für ein Kino.
   static Future<void> loescheSchritt3Entwurf(String kinoId) async {
-    final Box<dynamic> box = Hive.box('box_schritt3_entwuerfe');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_schritt3_entwuerfe'));
     await box.delete(schritt3EntwurfKey(kinoId));
   }
 
@@ -867,7 +868,7 @@ class LokalerSpeicher {
   }
 
   static Future<void> loescheWechselgeldZaehlEntwurf(String kinoId) async {
-    final Box<dynamic> box = Hive.box('box_wechselgeld_entwuerfe');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_wechselgeld_entwuerfe'));
     await box.delete(_wechselgeldZaehlEntwurfKey(kinoId));
   }
 
@@ -884,7 +885,7 @@ class LokalerSpeicher {
     DateTime createdAt,
     DateTime zeitpunkt,
   ) async {
-    final Box<dynamic> box = Hive.box('box_tagesabschluesse');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_tagesabschluesse'));
     final String key = finaleTagesabschluesseKey(kinoId);
     final String? rohwert = box.get(key) as String?;
     if (rohwert == null) {
@@ -942,7 +943,7 @@ class LokalerSpeicher {
     String kinoId,
     DateTime datum,
   ) async {
-    final Box<dynamic> box = Hive.box('box_tagesabschluesse');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_tagesabschluesse'));
     final String key = finaleTagesabschluesseKey(kinoId);
     final String? rohwert = box.get(key) as String?;
     if (rohwert == null) {
@@ -979,7 +980,7 @@ class LokalerSpeicher {
     String kinoId, {
     int maxAlterTage = 30,
   }) async {
-    final Box<dynamic> box = Hive.box('box_tagesabschluesse');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_tagesabschluesse'));
     final String key = finaleTagesabschluesseKey(kinoId);
     final String? rohwert = box.get(key) as String?;
     if (rohwert == null) {
@@ -1027,12 +1028,12 @@ class LokalerSpeicher {
   }
 
   static Future<String?> ladeMitarbeiterName() async {
-    final Box<dynamic> box = Hive.box('box_einstellungen');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_einstellungen'));
     return box.get('mitarbeiter_name') as String?;
   }
 
   static Future<void> speichereMitarbeiterName(String name) async {
-    final Box<dynamic> box = Hive.box('box_einstellungen');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_einstellungen'));
     await box.put('mitarbeiter_name', name);
   }
 }

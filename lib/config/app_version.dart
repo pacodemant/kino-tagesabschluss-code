@@ -1,3 +1,5 @@
+import 'package:kino_bar_app/config/app_variante.dart';
+
 // Zweck: Einzige Quelle für den Versionsstring, der auf Kinoauswahl- und
 // Startmenü-Seite angezeigt wird. Vorher an beiden Stellen als
 // String-Literal dupliziert (Risiko: eine Stelle wird bei einem Run
@@ -5,5 +7,10 @@
 class AppVersion {
   const AppVersion._();
 
-  static const String text = 'Web App 0.9.187 · r535';
+  static const String text = 'Web App 0.9.188 · r536';
+
+  /// Anzeige auf Startmenü und Kinoauswahl; die Test-App nennt sich so.
+  static String get anzeige => AppVariante.istTestApp
+      ? text.replaceFirst('Web App', 'Test-App')
+      : text;
 }

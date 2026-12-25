@@ -115,9 +115,12 @@ bis 3.1.
 
 ## ▶ Wir warten auf
 
-- Yannick: Live-URL, Live-API-Keys SB/AT/CO, location_id SB + AT,
+- Yannick: Live-URL, Bestätigung location_id AT/GO (Widerspruch,
+  siehe Verlauf 25.12.), Antwort auf Pacos Wunsch, den Start um eine
+  Woche zu verschieben (stand in der gesendeten Mail vom 4.12.),
   Server kassenabrechnung.c137-prime.de, CORS-Freigabe, WLAN-Antwort,
-  Handy-Modelle, Termin 5.1. (Mail am 4.12. gesendet, bis ca. 18.12.)
+  Handy-Modelle, Termin 5.1. (Yannick hat die Mail vom 4.12. verlegt,
+  Paco muss sie neu schicken)
 - Smartphones für AT und CO: Modell und Termin unbekannt.
 - Mail an Yannick vom 4.12. im Wortlaut: .dev/flurbocash stuff/
   mail_yannick_2026-12-04.md
@@ -192,6 +195,23 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 25.12. Mail von Yannick (23.12.): Live-API-Keys und Live-IDs für alle
+  fünf Standorte + Anthropic-Key des Kinos, eingetragen in
+  secrets/einrichtungsdaten.md. Keine Tests im Livesystem, nur echte
+  Abrechnungen. Widerspruch: am 8.10. nannte er GO = Live 3, jetzt
+  AT = 3 und GO = 2; kino.dart hat für GO noch 3. Er bittet um die
+  letzte Mail (4.12.), hat sie verlegt. Live-URL fehlt weiter.
+- 25.12. Paco: Pushes gehen künftig zuerst in eine Test-Version mit
+  eigenem Link, der bisherige Link bleibt vorerst Live. Orange
+  AppBar im Testbetrieb gewünscht. Vorschlag Runs 536/537, wartet auf "go".
+- 25.12. Paco fragt nach Test/Live-Trennung. Empfehlung Claude
+  (Entscheidung offen): keine Ordner. Bis Go-Live Arbeitsversion lokal
+  (Mac-Server/Chrome, native iPhone nur Zusatz), master erst nach
+  Test pushen, weil die Standorte die GitHub-Pages-App nutzen. Ab
+  Go-Live: master -> GitHub Pages = Test (Sandbox), GitHub-Release ->
+  Yannicks Server = Live (wie 25.11. entschieden). backup-dez wird
+  nicht mehr aktualisiert: Paco macht regelmäßige Mac-Backups (25.12.),
+  löschen, sobald master wieder gepusht ist.
 - 25.12. Run 535: Admin > "Einrichtung einfügen" > "QR-Code
   fotografieren" (BarcodeDetector, nur wo der Browser es kann: Chrome
   Android/Mac; iPhone + native App weiter nur Einfügen). Im echten

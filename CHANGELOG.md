@@ -9,6 +9,15 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 536: Test-App mit eigenem Link
+  (pacodemant.github.io/kino-tagesabschluss/test/). Jeder Push auf
+  master ändert nur noch sie. Der bisherige Link ist die Live-App und
+  wird aus dem Branch "live" gebaut (Start: Stand Run 524f2); wie man
+  freigibt, steht in deploy.yml. Die Test-App hat einen eigenen
+  Speicher (beide liegen auf derselben Domain), heißt "Kasse Test",
+  startet orange und zeigt den QR-Code zur Live-App nicht. Neu:
+  lib/config/app_variante.dart, scripts/test_app_kennzeichnen.py, Tests.
+
 - Run 535: "Einrichtung einfügen" hat den Knopf "QR-Code fotografieren":
   Kamera öffnet, die App liest den QR-Code selbst (BarcodeDetector des
   Browsers, auf dem Gerät, kein neues Paket) und prüft den Text wie

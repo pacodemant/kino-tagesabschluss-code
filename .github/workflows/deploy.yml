@@ -1,9 +1,17 @@
 name: Deploy Flutter Web to GitHub Pages
 
+# Run 536: Eine Pages-Seite, zwei Apps:
+#   /kino-tagesabschluss/       Live-App, gebaut aus dem Branch "live"
+#   /kino-tagesabschluss/test/  Test-App, gebaut aus master
+# Ein Push auf master ändert nur die Test-App. Live freigeben: Branch
+# "live" auf den getesteten Commit vorrücken und pushen, danach diesen
+# Workflow auf master von Hand starten (gh workflow run deploy.yml).
+
 on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,8 +32,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout Test-App (master)
         uses: actions/checkout@v6
+        with:
+          ref: master
+          path: test-app
+
+      - name: Checkout Live-App (live)
+        uses: actions/checkout@v6
+        with:
+          ref: live
+          path: live-app
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -33,13 +50,25 @@ jobs:
           flutter-version: '3.44.0'
           channel: 'stable'
 
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Build web
+      - name: Build Live-App
+        working-directory: live-app
         # --no-web-resources-cdn: Grafik-Engine (CanvasKit) in den Build
         # packen statt von www.gstatic.com (Google) zu laden (Run 518).
-        run: flutter build web --release --no-web-resources-cdn --base-href /kino-tagesabschluss/
+        run: |
+          flutter pub get
+          flutter build web --release --no-web-resources-cdn --base-href /kino-tagesabschluss/
+
+      - name: Build Test-App
+        working-directory: test-app
+        run: |
+          flutter pub get
+          flutter build web --release --no-web-resources-cdn --base-href /kino-tagesabschluss/test/ --dart-define=TEST_APP=true
+          python3 scripts/test_app_kennzeichnen.py build/web
+
+      - name: Zusammenführen
+        run: |
+          test ! -e live-app/build/web/test
+          cp -R test-app/build/web live-app/build/web/test
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
@@ -47,7 +76,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: build/web
+          path: live-app/build/web
 
   deploy:
     needs: build

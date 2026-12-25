@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/config/app_version.dart';
 import 'package:kino_bar_app/config/feature_flags.dart';
 import 'package:kino_bar_app/domain/ungesendete_abrechnungen.dart';
@@ -478,19 +479,21 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
                   ),
                 ),
                 const Spacer(),
-                const Center(
+                Center(
                   child: Text(
-                    AppVersion.text,
-                    style: TextStyle(fontSize: 13, color: AppFarben.subtilerText),
+                    AppVersion.anzeige,
+                    style: const TextStyle(fontSize: 13, color: AppFarben.subtilerText),
                   ),
                 ),
                 const SizedBox(height: 4),
-                Center(
-                  child: Image.asset(
-                    'assets/images/qr_webapp_github.png',
-                    width: 100,
+                // Der QR-Code führt zur Live-App, in der Test-App also weg.
+                if (!AppVariante.istTestApp)
+                  Center(
+                    child: Image.asset(
+                      'assets/images/qr_webapp_github.png',
+                      width: 100,
+                    ),
                   ),
-                ),
                 const SizedBox(height: 8),
               ],
             ),

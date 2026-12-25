@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/config/app_version.dart';
 import 'package:kino_bar_app/models/kino.dart';
 import 'package:kino_bar_app/pages/startmenue_seite.dart';
@@ -63,18 +64,20 @@ class _KinoauswahlSeiteState extends State<KinoauswahlSeite> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
-                  const Text(
-                    AppVersion.text,
-                    style: TextStyle(
+                  Text(
+                    AppVersion.anzeige,
+                    style: const TextStyle(
                       fontSize: 13,
                       color: AppFarben.subtilerText,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Image.asset(
-                    'assets/images/qr_webapp_github.png',
-                    width: 100,
-                  ),
+                  // Der QR-Code führt zur Live-App, in der Test-App also weg.
+                  if (!AppVariante.istTestApp)
+                    Image.asset(
+                      'assets/images/qr_webapp_github.png',
+                      width: 100,
+                    ),
                   const SizedBox(height: 12),
                   GestureDetector(
                     onTap: () => Navigator.of(context)

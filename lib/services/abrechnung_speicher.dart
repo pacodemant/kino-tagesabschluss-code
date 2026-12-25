@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:hive_ce/hive.dart';
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/utils/datums_helper.dart';
 
 /// Speichert und lädt die Eingabewerte von Schritt 1 je Kino und Abrechnungsdatum.
@@ -18,12 +19,12 @@ class AbrechnungSpeicher {
     String kinoId,
     Map<String, dynamic> daten,
   ) async {
-    final Box<dynamic> box = Hive.box('box_abrechnung_entwuerfe');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_abrechnung_entwuerfe'));
     await box.put(abrechnungsDatumKey(kinoId), jsonEncode(daten));
   }
 
   static Future<Map<String, dynamic>?> laden(String kinoId) async {
-    final Box<dynamic> box = Hive.box('box_abrechnung_entwuerfe');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_abrechnung_entwuerfe'));
     final String? rohwert = box.get(abrechnungsDatumKey(kinoId)) as String?;
     if (rohwert == null) {
       return null;
@@ -36,7 +37,7 @@ class AbrechnungSpeicher {
   }
 
   static Future<void> loesche(String kinoId) async {
-    final Box<dynamic> box = Hive.box('box_abrechnung_entwuerfe');
+    final Box<dynamic> box = Hive.box(AppVariante.box('box_abrechnung_entwuerfe'));
     await box.delete(abrechnungsDatumKey(kinoId));
   }
 }
