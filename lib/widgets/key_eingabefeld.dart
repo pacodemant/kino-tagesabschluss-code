@@ -4,7 +4,12 @@ import 'package:flutter/material.dart';
 /// (seit Run 517). Standardmäßig verdeckt wie ein Passwort; das
 /// Augen-Symbol rechts schaltet zwischen verdeckt und lesbar um.
 /// Beim Verlassen der Einstellungen ist der Key wieder verdeckt, weil
-/// der Zustand nur im Widget lebt.
+/// der Zustand nur im Controller der Seite lebt.
+///
+/// Run 532: Bewusst OHNE obscureText (wie PinEingabefeld): Sonst ist es für
+/// den Browser ein Passwortfeld, in das er ein gespeichertes Passwort
+/// eintragen kann. Der Key wäre dann sofort überschrieben. Verdeckt wird
+/// nur die Anzeige, siehe [KeyController].
 class KeyEingabefeld extends StatefulWidget {
   const KeyEingabefeld({
     super.key,
@@ -17,7 +22,7 @@ class KeyEingabefeld extends StatefulWidget {
     this.onEditingComplete,
   });
 
-  final TextEditingController controller;
+  final KeyController controller;
   final String labelText;
   final VoidCallback onChanged;
   final FocusNode? focusNode;
@@ -30,14 +35,14 @@ class KeyEingabefeld extends StatefulWidget {
 }
 
 class _KeyEingabefeldState extends State<KeyEingabefeld> {
-  bool _lesbar = false;
-
   @override
   Widget build(BuildContext context) {
+    final bool lesbar = widget.controller.lesbar;
     return TextField(
       controller: widget.controller,
       focusNode: widget.focusNode,
-      obscureText: !_lesbar,
+      // null = im Browser autocomplete="off".
+      autofillHints: null,
       autocorrect: false,
       enableSuggestions: false,
       decoration: InputDecoration(
@@ -45,13 +50,42 @@ class _KeyEingabefeldState extends State<KeyEingabefeld> {
         helperText: widget.helperText,
         isDense: widget.isDense,
         suffixIcon: IconButton(
-          tooltip: _lesbar ? 'Key verdecken' : 'Key anzeigen',
-          icon: Icon(_lesbar ? Icons.visibility_off : Icons.visibility),
-          onPressed: () => setState(() => _lesbar = !_lesbar),
+          tooltip: lesbar ? 'Key verdecken' : 'Key anzeigen',
+          icon: Icon(lesbar ? Icons.visibility_off : Icons.visibility),
+          onPressed: () => setState(
+            () => widget.controller.lesbar = !lesbar,
+          ),
         ),
       ),
       onChanged: (_) => widget.onChanged(),
       onEditingComplete: widget.onEditingComplete,
     );
   }
+}
+
+/// Zeigt statt des Keys Punkte an, solange [lesbar] false ist; [text]
+/// bleibt immer die echte Eingabe.
+class KeyController extends TextEditingController {
+  KeyController({super.text});
+
+  bool _lesbar = false;
+  bool get lesbar => _lesbar;
+  set lesbar(bool wert) {
+    if (wert == _lesbar) return;
+    _lesbar = wert;
+    notifyListeners();
+  }
+
+  @override
+  TextSpan buildTextSpan({
+    required BuildContext context,
+    TextStyle? style,
+    required bool withComposing,
+  }) => _lesbar
+      ? super.buildTextSpan(
+          context: context,
+          style: style,
+          withComposing: withComposing,
+        )
+      : TextSpan(style: style, text: '•' * text.length);
 }

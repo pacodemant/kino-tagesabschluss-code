@@ -4,14 +4,21 @@ import 'package:kino_bar_app/widgets/key_eingabefeld.dart';
 
 // Run 517: Key-Felder in den Einstellungen per Augen-Symbol lesbar.
 void main() {
-  bool istVerdeckt(WidgetTester tester) =>
-      tester.widget<EditableText>(find.byType(EditableText)).obscureText;
+  String angezeigt(WidgetTester tester) {
+    final EditableTextState feld =
+        tester.state<EditableTextState>(find.byType(EditableText));
+    // Run 532: nie ein Passwortfeld, sonst trägt der Browser Passwörter ein.
+    expect(feld.widget.obscureText, isFalse);
+    expect(feld.widget.autofillHints, isNull);
+    return feld.renderEditable.text!.toPlainText();
+  }
+
+  bool istVerdeckt(WidgetTester tester) => angezeigt(tester) == '•' * 10;
 
   testWidgets(
       'Key ist zuerst verdeckt, Auge zeigt ihn, zweites Tippen verdeckt '
       'ihn wieder', (WidgetTester tester) async {
-    final TextEditingController controller =
-        TextEditingController(text: 'geheim-123');
+    final KeyController controller = KeyController(text: 'geheim-123');
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
         body: KeyEingabefeld(
@@ -27,7 +34,8 @@ void main() {
     await tester.tap(find.byIcon(Icons.visibility));
     await tester.pump();
     expect(istVerdeckt(tester), isFalse);
-    expect(find.text('geheim-123'), findsOneWidget);
+    expect(angezeigt(tester), 'geheim-123');
+    expect(controller.text, 'geheim-123');
 
     await tester.tap(find.byIcon(Icons.visibility_off));
     await tester.pump();
@@ -40,7 +48,7 @@ void main() {
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
         body: KeyEingabefeld(
-          controller: TextEditingController(),
+          controller: KeyController(),
           labelText: 'API-Key',
           onChanged: () => aufrufe++,
         ),

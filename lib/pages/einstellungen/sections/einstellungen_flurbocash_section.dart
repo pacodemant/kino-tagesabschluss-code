@@ -40,7 +40,7 @@ class EinstellungenFlurbocashSection extends StatelessWidget {
   final TextEditingController locationIdController;
   final FocusNode locationIdFocusNode;
   final VoidCallback onLocationIdGeaendert;
-  final TextEditingController flurbocashApiKeyController;
+  final KeyController flurbocashApiKeyController;
   final FocusNode flurbocashApiKeyFocusNode;
   final VoidCallback onFlurbocashApiKeyGeaendert;
 

@@ -8,7 +8,7 @@ class EinstellungenBelegscanSection extends StatelessWidget {
     required this.onAnthropicApiKeyGeaendert,
   });
 
-  final TextEditingController anthropicApiKeyController;
+  final KeyController anthropicApiKeyController;
   final VoidCallback onAnthropicApiKeyGeaendert;
 
   @override

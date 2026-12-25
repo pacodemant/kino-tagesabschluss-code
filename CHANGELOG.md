@@ -9,6 +9,12 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 532 (reservierte Nummer, umgesetzt nach 536): Die Key-Felder
+  (Flurbocash, Belegscan) sind für den Browser keine Passwortfelder
+  mehr. Er kann dort kein gespeichertes Passwort mehr eintragen, das
+  den Key sofort überschrieben hätte. Punkte und Augen-Symbol wie
+  bisher (KeyController zeichnet die Punkte). Tests angepasst.
+
 - Run 536: Test-App mit eigenem Link
   (pacodemant.github.io/kino-tagesabschluss/test/). Jeder Push auf
   master ändert nur noch sie. Der bisherige Link ist die Live-App und

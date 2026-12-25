@@ -6,6 +6,7 @@ import 'package:kino_bar_app/pages/einstellungen/sections/einstellungen_getraenk
 import 'package:kino_bar_app/pages/einstellungen/sections/einstellungen_pwa_install_section.dart';
 import 'package:kino_bar_app/pages/einstellungen/sections/einstellungen_standort_admin_section.dart';
 import 'package:kino_bar_app/pages/einstellungen/sections/einstellungen_wechselgeld_section.dart';
+import 'package:kino_bar_app/widgets/key_eingabefeld.dart';
 
 // Zweck: Kapselt den Gruppen-/Wrapper-Aufbau fuer die Einstellungen-Seite,
 // analog zu schritt2_gruppen_orchestrierung.dart. Wird in den naechsten
@@ -21,7 +22,7 @@ class EinstellungenGruppenOrchestrierung {
     required Widget getraenkelisteInhalt,
     required bool pwaInstallVerfuegbar,
     required VoidCallback onPwaInstall,
-    required TextEditingController anthropicApiKeyController,
+    required KeyController anthropicApiKeyController,
     required VoidCallback onAnthropicApiKeyGeaendert,
     required String? standortModusKinoId,
     required ValueChanged<String?> onStandortModusGeaendert,
@@ -43,7 +44,7 @@ class EinstellungenGruppenOrchestrierung {
     required TextEditingController locationIdController,
     required FocusNode locationIdFocusNode,
     required VoidCallback onLocationIdGeaendert,
-    required TextEditingController flurbocashApiKeyController,
+    required KeyController flurbocashApiKeyController,
     required FocusNode flurbocashApiKeyFocusNode,
     required VoidCallback onFlurbocashApiKeyGeaendert,
     required bool devModusAktiv,
