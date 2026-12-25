@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 537b: QR-Code auf Startmenü und Kinoauswahl entfernt (Paco: wird
+  nicht gebraucht), Bild assets/images/qr_webapp_github.png gelöscht.
+  "Einrichtung einfügen" per QR-Foto bleibt.
+
 - Run 537a: Die Test-App hat ein oranges App-Symbol (auch Favicon und
   Startbild), damit man sie auf dem Startbildschirm von der roten
   Live-App unterscheidet. Orange Fassungen in scripts/test_app_icons/,

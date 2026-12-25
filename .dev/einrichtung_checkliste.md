@@ -1,6 +1,6 @@
 # Einrichtung Kassen-Handy (Go-Live)
 
-Stand: Run 533 · 20.12.2026 · für SB, AT, CO (je ein Handy pro Standort)
+Stand: Run 537b · 25.12.2026 · für SB, AT, CO (je ein Handy pro Standort)
 
 Zum Abhaken vor Ort. Was mit **(Yannick)** markiert ist, kommt von
 Yannick, bevor es losgeht. Dauer: ca. 15 Minuten pro Handy.

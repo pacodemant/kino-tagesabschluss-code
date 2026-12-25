@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 25.12.2026 · Run 537 · gepflegt von Claude Code
+Stand: 25.12.2026 · Run 537b · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -146,9 +146,7 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 - **V2 Belegscan-Key + Admin-PIN aufs Handy** – ERLEDIGT Runs 516–524
   (Details: CHANGELOG).
 - **V3 Umzug** (= Phase 3 unten): Release für die neue Adresse.
-  NEU gefunden: Der QR-Code unten im Startmenü und in der Kinoauswahl
-  (assets/images/qr_webapp_github.png) zeigt auf die GitHub-Adresse,
-  muss auf die neue Adresse umgestellt werden.
+  Der QR-Code in der App ist seit Run 537b ganz entfernt.
 
 - **V4 Audit-Fixes ohne Yannick** (Audit 4./5.12., Liste in
   .dev/audit_2026-12.md; Reihenfolge mit Paco 10.12. festgelegt):
@@ -197,6 +195,15 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 25.12. abends: Runs 537a (oranges App-Symbol der Test-App) und 537b
+  (QR-Code aus der App entfernt). Einrichtungstexte + QR-Codes
+  SB/AT/CO Sandbox mit dem Kino-Anthropic-Key neu erzeugt (vorher noch
+  Pacos Key); Live-Texte erst möglich, wenn die Live-URL da ist.
+  Funde: (1) Sandbox gibt kassenabrechnung.c137-prime.de per CORS noch
+  nicht frei (geprüft per OPTIONS), Port 443 dort antwortet nicht.
+  (2) Verlaufseinträge merken sich nicht, ob sie in der Sandbox oder
+  live entstanden sind: Test-Einträge der letzten 7 Tage lassen sich
+  nach dem Umschalten live senden. Als Run 539 vorgeschlagen.
 - 25.12. Runs 536, 532, 537 ("go"): eigener Test-Link, Key-Felder keine
   Passwortfelder, Umschalter Test/Live mit getrennten Daten, orange im
   Testbetrieb. 467 Tests grün, in Chrome geprüft. Gepusht (mit 525-535),
