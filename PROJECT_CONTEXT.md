@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.191 · Run 538
+Version: 0.9.192 · Run 539
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,18 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 535)
+## Laufender Entwicklungsstand (Run 539)
+
+- Run 539: TagesabschlussFinal.fcSystem ('sandbox'/'live', null = alt,
+  zählt als Test), gesetzt im LokalerSpeicher beim Speichern und beim
+  Markieren als gesendet. verlauf_detail_seite.dart sperrt das Senden,
+  wenn Eintrag und aktuelles System nicht passen (Ausnahme: Admin darf
+  Test -> Live nach Warnung). Sende-Bestätigung und "nicht bestätigt"
+  je System (Zusatz live_ im Pref-Key). GeraeteEinrichtung meldet die
+  Sandbox in der Live-App als Mangel.
+
+- Run 538: .github/workflows/release.yml (nur von Hand) baut
+  kassenabrechnung-web.zip für den Kino-Server, base-href /.
 
 - Run 535: lib/services/qr_leser_service.dart (bedingter Export,
   _web: BarcodeDetector über dart:js_interop, _stub: kein Leser).

@@ -14,6 +14,7 @@ import 'package:kino_bar_app/widgets/korrigiert_badge.dart';
 import 'package:kino_bar_app/widgets/loeschen_dialog.dart';
 import 'package:kino_bar_app/widgets/nicht_gesendet_badge.dart';
 import 'package:kino_bar_app/widgets/tagesabschluss_scaffold.dart';
+import 'package:kino_bar_app/widgets/test_badge.dart';
 
 class VerlaufSeite extends StatefulWidget {
   const VerlaufSeite({super.key, required this.kinoId});
@@ -32,6 +33,8 @@ class _VerlaufSeiteState extends State<VerlaufSeite> {
   // gesendet wurde (Run 479, "Korrigiert"-Badge).
   Set<String> _korrigierteTage = <String>{};
   bool _geladen = false;
+  // Kino sendet ans Livesystem: Test-Einträge kennzeichnen (Run 539).
+  bool _live = false;
 
   String get _kinoName {
     final Kino? kino = KinoRepository.kinos.cast<Kino?>().firstWhere(
@@ -52,6 +55,7 @@ class _VerlaufSeiteState extends State<VerlaufSeite> {
         await LokalerSpeicher.ladeFinaleTagesabschluesseNeuesteProTag(
       widget.kinoId,
     );
+    final bool live = await ApiUploadService.ladeLiveModus(widget.kinoId);
     final Set<String> korrigierteTage = <String>{};
     for (final TagesabschlussFinal a in abschluesse) {
       if (await ApiUploadService.tagWurdeKorrigiert(a.kinoId, a.datum)) {
@@ -64,6 +68,7 @@ class _VerlaufSeiteState extends State<VerlaufSeite> {
     setState(() {
       _abschluesse = abschluesse;
       _korrigierteTage = korrigierteTage;
+      _live = live;
       _geladen = true;
     });
   }
@@ -132,7 +137,9 @@ class _VerlaufSeiteState extends State<VerlaufSeite> {
                         children: <Widget>[
                           Text(_deutschesDatum(eintrag.datum)),
                           if (istHeute) const HeuteBadge(),
-                          if (eintrag.gesendetAm == null)
+                          if (_live && eintrag.istTest)
+                            const TestBadge()
+                          else if (eintrag.gesendetAm == null)
                             const NichtGesendetBadge()
                           else
                             const GesendetBadge(),

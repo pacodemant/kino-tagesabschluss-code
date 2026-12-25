@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 25.12.2026 · Run 537b · gepflegt von Claude Code
+Stand: 25.12.2026 · Run 539 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -42,7 +42,7 @@ am 4.1. nur SB, AT/CO bleiben auf Papier, bis die Handys da sind
   Trinkgeld per Karte: Regel für die MA (CO weist es anders aus als
   AT). Erste Schulungen möglich.
 - **21.–27.12.:** Release-Build neue Adresse + QR-Code (V3, "go"),
-  Browser-Test CORS von der neuen Adresse, D1 (Sandbox als Mangel).
+  Browser-Test CORS von der neuen Adresse (D1 erledigt, Run 539).
 - **28.12.–3.1.:** SB-Handy umstellen (tagsüber, Checkliste), AT/CO
   einrichten sobald da (vor Ort: TID, KK-Haken, Wechselgeld-Soll,
   Getränkeliste). Anleitung ausgedruckt an alle drei Kassen.
@@ -154,8 +154,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   ERLEDIGT Run 526 (Verlauf-Senden nur mit Schalter, älter als 7
   Tage nur Admin) · A1 ERLEDIGT Run 527 (Zeitlimit bricht Upload
   wirklich ab, PUT 180 s) · B1 ERLEDIGT Run 528 (Kartenart-Abgleich,
-  Summe schon bei "Weiter") · D1 Sandbox als Mangel (erst kurz vor
-  dem Go-Live). Danach die
+  Summe schon bei "Weiter") · D1 ERLEDIGT Run 539 (Sandbox als
+  Mangel). Danach die
   übrigen Funde (Paco 10.12.: "die verbleibenden danach"). C1 als
   Regel in die Kurzanleitung, Code-Fix vorher mit Paco besprechen.
   A2 wartet auf Yannick.
@@ -195,6 +195,12 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 25.12. spät: Run 538 (release.yml, Probelauf auf GitHub erfolgreich,
+  NICHTS veröffentlicht) und Run 539 (Verlauf trennt Test/Live, Warnung
+  bei Testbetrieb in der Live-App, Audit D1 erledigt). Nur in der
+  Test-App. Nächste Schritte nach Pacos Test und "live freigeben":
+  Branch live vorrücken, deploy.yml starten, dann Release mit
+  `gh workflow run release.yml -f quelle=live -f veroeffentlichen=true`.
 - 25.12. abends: Runs 537a (oranges App-Symbol der Test-App) und 537b
   (QR-Code aus der App entfernt). Einrichtungstexte + QR-Codes
   SB/AT/CO Sandbox mit dem Kino-Anthropic-Key neu erzeugt (vorher noch
@@ -203,7 +209,7 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   nicht frei (geprüft per OPTIONS), Port 443 dort antwortet nicht.
   (2) Verlaufseinträge merken sich nicht, ob sie in der Sandbox oder
   live entstanden sind: Test-Einträge der letzten 7 Tage lassen sich
-  nach dem Umschalten live senden. Als Run 539 vorgeschlagen.
+  nach dem Umschalten live senden. Behoben in Run 539.
 - 25.12. Runs 536, 532, 537 ("go"): eigener Test-Link, Key-Felder keine
   Passwortfelder, Umschalter Test/Live mit getrennten Daten, orange im
   Testbetrieb. 467 Tests grün, in Chrome geprüft. Gepusht (mit 525-535),

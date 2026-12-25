@@ -60,6 +60,8 @@ class TagesabschlussFinal {
     // Seit Run 498, für ältere gespeicherte Einträge null
     this.keinBelegMoeglichTids,
     this.sendeVermerke,
+    // Seit Run 539, für ältere gespeicherte Einträge null
+    this.fcSystem,
   });
 
   final String kinoId;
@@ -150,9 +152,20 @@ class TagesabschlussFinal {
   // noch nicht gesendet – seit Run 387.
   final DateTime? gesendetAm;
 
-  /// Liefert eine Kopie mit gesetztem [gesendetAm]. Alle anderen Felder
-  /// bleiben unverändert.
-  TagesabschlussFinal mitGesendetAm(DateTime zeitpunkt) {
+  // Flurbocash-System, mit dem der Eintrag entstanden ist bzw. zuletzt
+  // gesendet wurde – seit Run 539, gesetzt vom LokalerSpeicher.
+  final String? fcSystem;
+
+  static const String systemTest = 'sandbox';
+  static const String systemLive = 'live';
+
+  /// Test-Abrechnung (Sandbox). Ältere Einträge ohne Angabe zählen dazu:
+  /// Vor Run 539 war kein Gerät im Livesystem.
+  bool get istTest => fcSystem != systemLive;
+
+  /// Liefert eine Kopie mit gesetztem [gesendetAm] und dem System, an das
+  /// gesendet wurde. Alle anderen Felder bleiben unverändert.
+  TagesabschlussFinal mitGesendetAm(DateTime zeitpunkt, {String? system}) {
     return TagesabschlussFinal(
       kinoId: kinoId,
       kinoName: kinoName,
@@ -199,6 +212,7 @@ class TagesabschlussFinal {
       keineUmsaetzeTids: keineUmsaetzeTids,
       keinBelegMoeglichTids: keinBelegMoeglichTids,
       sendeVermerke: sendeVermerke,
+      fcSystem: system ?? fcSystem,
     );
   }
 
@@ -269,6 +283,7 @@ class TagesabschlussFinal {
         'keinBelegMoeglichTids': keinBelegMoeglichTids,
       if (sendeVermerke != null && sendeVermerke!.isNotEmpty)
         'sendeVermerke': sendeVermerke,
+      if (fcSystem != null) 'fcSystem': fcSystem,
     };
   }
 
@@ -417,6 +432,7 @@ class TagesabschlussFinal {
               .whereType<String>()
               .toList()
           : null,
+      fcSystem: json['fcSystem'] as String?,
     );
   }
 }

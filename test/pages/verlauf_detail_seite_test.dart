@@ -31,6 +31,7 @@ void main() {
     List<String>? ecBelegeFotosMediaTypen,
     List<String>? ecBelegeLabels,
     DateTime? gesendetAm,
+    String? fcSystem,
     int kassenbestandGesamtCent = 10000,
     int barBestandAbzglWechselgeldCent = 10000,
   }) {
@@ -59,6 +60,7 @@ void main() {
       ecBelegeFotosBase64: ecBelegeFotosBase64,
       ecBelegeFotosMediaTypen: ecBelegeFotosMediaTypen,
       gesendetAm: gesendetAm,
+      fcSystem: fcSystem,
     );
   }
 
@@ -293,5 +295,66 @@ void main() {
     await tippeJetztSenden(tester);
     expect(find.text('Abrechnung zu alt'), findsNothing);
     expect(find.text('Erneut senden?'), findsOneWidget);
+  });
+
+  // Run 539: Test-Abrechnungen nicht ins Livesystem und umgekehrt.
+  Future<void> sendeAus(
+    WidgetTester tester, {
+    required bool live,
+    required bool admin,
+    String? fcSystem,
+  }) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      'dev_api_upload_aktiv': true,
+      'flurbocash_live_modus_kino_01': live,
+    });
+    AdminSession.entsperrt = admin;
+    addTearDown(() => AdminSession.entsperrt = false);
+    // Heutiger Eintrag, damit die 7-Tage-Regel nicht vorher greift.
+    final Map<String, dynamic> json = abschluss(fcSystem: fcSystem).toJson();
+    json['datumIso'] = DateTime.now().toIso8601String();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VerlaufDetailSeite(abschluss: TagesabschlussFinal.fromJson(json)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Jetzt senden'), 200);
+    await tester.tap(find.text('Jetzt senden'));
+    await tester.pumpAndSettle();
+  }
+
+  for (final String? system in <String?>['sandbox', null]) {
+    testWidgets('Test-Eintrag ($system) im Livesystem: gesperrt, Badge "Test" '
+        '(Run 539)', (WidgetTester tester) async {
+      await sendeAus(tester, live: true, admin: false, fcSystem: system);
+      expect(find.text('Test-Abrechnung'), findsOneWidget);
+      expect(find.text('Erneut senden?'), findsNothing);
+      expect(find.text('Test'), findsOneWidget);
+      expect(find.text('Noch nicht gesendet'), findsNothing);
+    });
+  }
+
+  testWidgets('Test-Eintrag im Livesystem mit Admin: erst Warnung, dann '
+      'Rückfrage (Run 539)', (WidgetTester tester) async {
+    await sendeAus(tester, live: true, admin: true, fcSystem: 'sandbox');
+    expect(find.text('Test-Abrechnung wirklich senden?'), findsOneWidget);
+    await tester.tap(find.text('Ist echt, weiter'));
+    await tester.pumpAndSettle();
+    expect(find.text('Erneut senden?'), findsOneWidget);
+  });
+
+  testWidgets('Echter Eintrag, Handy auf Test: gesperrt, auch mit Admin '
+      '(Run 539)', (WidgetTester tester) async {
+    await sendeAus(tester, live: false, admin: true, fcSystem: 'live');
+    expect(find.text('Handy steht auf Test'), findsOneWidget);
+    expect(find.text('Erneut senden?'), findsNothing);
+  });
+
+  testWidgets('Echter Eintrag im Livesystem: normale Rückfrage, kein '
+      '"Test"-Badge (Run 539)', (WidgetTester tester) async {
+    await sendeAus(tester, live: true, admin: false, fcSystem: 'live');
+    expect(find.text('Erneut senden?'), findsOneWidget);
+    expect(find.text('Test'), findsNothing);
   });
 }

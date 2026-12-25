@@ -1,3 +1,4 @@
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/config/feature_flags.dart';
 import 'package:kino_bar_app/services/api_upload_service.dart';
 import 'package:kino_bar_app/services/beleg_scan_service.dart';
@@ -22,15 +23,21 @@ class GeraeteEinrichtung {
   // Run 514: Dev-Modus schreibt "testdaten" in den Kommentar an FC.
   static const String devModusAn = 'Dev-Modus (Auto-Fill) ist an';
 
+  // Run 539 (Audit D1): Sonst sendet ein beim Go-Live übersehenes Handy
+  // unbemerkt weiter in die Sandbox.
+  static const String testbetriebAn =
+      'Testbetrieb ist an, Abrechnungen gehen nicht ans echte Flurbocash';
+
   /// Was für [kinoId] auf diesem Gerät noch fehlt, in Einrichtungs-
-  /// Reihenfolge. Leere Liste = fertig eingerichtet. Ob Sandbox oder
-  /// Livesystem gewählt ist, gilt bewusst nicht als Mangel (Testphase).
+  /// Reihenfolge. Leere Liste = fertig eingerichtet. In der Live-App gilt
+  /// die Sandbox als Mangel, die Test-App sendet immer dorthin.
   static Future<List<String>> fehlendePunkte(String kinoId) async {
     final List<String> fehlend = <String>[];
     if (!await FeatureFlags.apiUploadAktiv()) fehlend.add(versandAus);
 
     final SharedPreferences speicher = await SharedPreferences.getInstance();
     final bool live = await ApiUploadService.ladeLiveModus(kinoId);
+    if (!live && !AppVariante.istTestApp) fehlend.add(testbetriebAn);
     final String url =
         speicher.getString(ApiUploadService.uploadUrlPrefKey(live: live)) ??
             '';

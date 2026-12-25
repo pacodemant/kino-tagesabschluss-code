@@ -17,6 +17,7 @@ import 'package:kino_bar_app/pages/verlauf_detail_seite.dart';
 import 'package:kino_bar_app/pages/verlauf_seite.dart';
 import 'package:kino_bar_app/pages/getraenke_auffuellen_seite.dart';
 import 'package:kino_bar_app/pages/wechselgeld_pruefen_seite.dart';
+import 'package:kino_bar_app/services/api_upload_service.dart';
 import 'package:kino_bar_app/services/geraete_einrichtung.dart';
 import 'package:kino_bar_app/services/system_anzeige.dart';
 import 'package:kino_bar_app/storage/lokaler_speicher.dart';
@@ -121,6 +122,7 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
           await LokalerSpeicher.ladeFinaleTagesabschluesseNeuesteProTag(
             kino.id,
           ),
+          live: await ApiUploadService.ladeLiveModus(kino.id),
         );
       }
     } catch (_) {

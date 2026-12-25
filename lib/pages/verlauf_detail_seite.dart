@@ -25,6 +25,7 @@ import 'package:kino_bar_app/widgets/info_zeile.dart';
 import 'package:kino_bar_app/widgets/loeschen_dialog.dart';
 import 'package:kino_bar_app/widgets/nicht_gesendet_badge.dart';
 import 'package:kino_bar_app/widgets/tagesabschluss_scaffold.dart';
+import 'package:kino_bar_app/widgets/test_badge.dart';
 import 'package:kino_bar_app/widgets/uebertrag_umschlag_inhalt.dart';
 import 'package:kino_bar_app/widgets/uebertrag_umschlag_kachel.dart';
 
@@ -48,6 +49,10 @@ class _VerlaufDetailSeiteState extends State<VerlaufDetailSeite> {
   // (Run 479, "Korrigiert"-Badge).
   bool _korrigiert = false;
 
+  // Run 539: Herkunft des Eintrags und wohin das Kino gerade sendet.
+  late bool _istTest = widget.abschluss.istTest;
+  bool _live = false;
+
   // SB: für die TID in "davon Kartenterminal" (Run 493c).
   List<TerminalEintrag> _terminals = const <TerminalEintrag>[];
 
@@ -61,6 +66,9 @@ class _VerlaufDetailSeiteState extends State<VerlaufDetailSeite> {
         if (mounted) setState(() => _terminals = terminals);
       });
     }
+    ApiUploadService.ladeLiveModus(widget.abschluss.kinoId).then((bool live) {
+      if (mounted) setState(() => _live = live);
+    });
     ApiUploadService.tagWurdeKorrigiert(
       widget.abschluss.kinoId,
       widget.abschluss.datum,
@@ -116,6 +124,50 @@ class _VerlaufDetailSeiteState extends State<VerlaufDetailSeite> {
         ),
       );
       return;
+    }
+
+    // Run 539: Test-Abrechnungen nicht ins Livesystem (Yannick: dort nur
+    // echte) und echte nicht in die Sandbox, sonst gälten sie als gesendet.
+    // Ausnahme nur für die Leitung: Das Handy stand versehentlich auf Test,
+    // die Abrechnung ist aber echt.
+    final bool live = await ApiUploadService.ladeLiveModus(
+      widget.abschluss.kinoId,
+    );
+    if (!mounted) return;
+    if (!live && !_istTest) {
+      await zeigeInfoDialog(
+        context,
+        titel: 'Handy steht auf Test',
+        inhalt: const Text(
+          'Das ist eine echte Abrechnung, das Handy sendet aber gerade nur '
+          'an das Testsystem. Bitte der Leitung Bescheid geben.',
+        ),
+      );
+      return;
+    }
+    if (live && _istTest) {
+      if (!AdminSession.entsperrt) {
+        await zeigeInfoDialog(
+          context,
+          titel: 'Test-Abrechnung',
+          inhalt: const Text(
+            'Diese Abrechnung ist im Testbetrieb entstanden und wird nicht '
+            'ans Büro gesendet. Falls sie echt ist, bitte der Leitung '
+            'Bescheid geben.',
+          ),
+        );
+        return;
+      }
+      final bool? trotzdem = await zeigeBestaetigungsDialog(
+        context,
+        titel: 'Test-Abrechnung wirklich senden?',
+        inhalt:
+            'Diese Abrechnung ist im Testbetrieb entstanden. Nur senden, '
+            'wenn sie echt ist und das Handy versehentlich auf Test stand. '
+            'Sie landet im echten Flurbocash.',
+        bestaetigenText: 'Ist echt, weiter',
+      );
+      if (trotzdem != true || !mounted) return;
     }
 
     // Run 477: Hinweis, wenn für diesen Abrechnungstag schon bestätigt
@@ -184,6 +236,7 @@ class _VerlaufDetailSeiteState extends State<VerlaufDetailSeite> {
       if (mounted) {
         setState(() {
           _gesendetAm = DateTime.now();
+          _istTest = !live;
           if (ergebnis.warKorrektur) _korrigiert = true;
         });
         // Popup mit Pflicht-Bestätigung statt SnackBar (Run 437,
@@ -533,11 +586,13 @@ class _VerlaufDetailSeiteState extends State<VerlaufDetailSeite> {
                     const SizedBox(width: 8),
                     const HeuteBadge(),
                   ],
-                  if (_gesendetAm == null) ...<Widget>[
+                  if (_live && _istTest) ...<Widget>[
+                    const SizedBox(width: 8),
+                    const TestBadge(),
+                  ] else if (_gesendetAm == null) ...<Widget>[
                     const SizedBox(width: 8),
                     const NichtGesendetBadge(),
-                  ],
-                  if (_gesendetAm != null) ...<Widget>[
+                  ] else ...<Widget>[
                     const SizedBox(width: 8),
                     const GesendetBadge(),
                   ],

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/models/terminal_eintrag.dart';
 import 'package:kino_bar_app/services/api_upload_service.dart';
 import 'package:kino_bar_app/services/beleg_scan_service.dart';
@@ -31,6 +32,7 @@ void main() {
 
     expect(fehlend, <String>[
       GeraeteEinrichtung.versandAus,
+      GeraeteEinrichtung.testbetriebAn,
       GeraeteEinrichtung.urlFehlt,
       GeraeteEinrichtung.apiKeyFehlt,
       // SB hat eine Sandbox-location_id im Kino-Modell -> fehlt nicht.
@@ -39,8 +41,35 @@ void main() {
     ]);
   });
 
-  test('vollständig eingerichtet (Sandbox): nichts fehlt', () async {
+  test('Sandbox ist in der Live-App ein Mangel, in der Test-App nicht '
+      '(Run 539)', () async {
     await vollstaendigEingerichtet('kino_01');
+
+    expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), <String>[
+      GeraeteEinrichtung.testbetriebAn,
+    ]);
+
+    AppVariante.testUeberschreibung = true;
+    addTearDown(() => AppVariante.testUeberschreibung = null);
+    expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), isEmpty);
+  });
+
+  test('vollständig im Livesystem: nichts fehlt', () async {
+    await vollstaendigEingerichtet('kino_01');
+    final SharedPreferences speicher = await SharedPreferences.getInstance();
+    await ApiUploadService.speichereLiveModus('kino_01', true);
+    await speicher.setString(
+      ApiUploadService.uploadUrlPrefKey(live: true),
+      'https://live.test',
+    );
+    await speicher.setString(
+      ApiUploadService.apiKeyPrefKey('kino_01', live: true),
+      'key',
+    );
+    await speicher.setString(
+      ApiUploadService.locationIdPrefKey('kino_01', live: true),
+      '1',
+    );
 
     expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), isEmpty);
   });
@@ -51,7 +80,9 @@ void main() {
     await speicher.remove(ApiUploadService.apiKeyPrefKey('kino_01'));
     await speicher.setString('api_upload_key', 'alt');
 
-    expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), isEmpty);
+    expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), <String>[
+      GeraeteEinrichtung.testbetriebAn,
+    ]);
   });
 
   test('Dev-Modus an zählt als Mangel (Run 514)', () async {
@@ -60,6 +91,7 @@ void main() {
     await speicher.setBool('dev_modus_aktiv', true);
 
     expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), <String>[
+      GeraeteEinrichtung.testbetriebAn,
       GeraeteEinrichtung.devModusAn,
     ]);
   });
@@ -71,11 +103,14 @@ void main() {
     await speicher.remove(BelegScanService.anthropicKeyPrefKey);
     await speicher.setString('belegscan_service_url', 'https://scan.test');
     expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), <String>[
+      GeraeteEinrichtung.testbetriebAn,
       GeraeteEinrichtung.belegScanFehlt,
     ]);
 
     await speicher.setString(BelegScanService.anthropicKeyPrefKey, 'k');
-    expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), isEmpty);
+    expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), <String>[
+      GeraeteEinrichtung.testbetriebAn,
+    ]);
   });
 
   test('SB im Livesystem ohne Live-Daten: Test-Daten zählen nicht', () async {

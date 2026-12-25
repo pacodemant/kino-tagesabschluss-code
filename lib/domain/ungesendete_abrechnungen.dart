@@ -18,8 +18,10 @@ class UngesendeteAbrechnungen {
   /// [maxTageZurueck] Tage vor dem heutigen Abrechnungstag, neueste zuerst.
   /// Der heutige Tag zählt nicht: dafür gibt es den roten/grünen Status am
   /// Kassenabrechnungs-Knopf, und die Abrechnung kann noch laufen.
+  /// Im Livesystem ([live]) zählen Test-Abrechnungen nicht (Run 539).
   static List<TagesabschlussFinal> fruehererTage(
     List<TagesabschlussFinal> verlauf, {
+    bool live = false,
     DateTime? jetzt,
   }) {
     final String heuteIso = DatumsHelper.logischesIsoDatum(jetzt: jetzt);
@@ -27,6 +29,7 @@ class UngesendeteAbrechnungen {
       TagesabschlussFinal eintrag,
     ) {
       if (eintrag.gesendetAm != null) return false;
+      if (live && eintrag.istTest) return false;
       return DatumsHelper.isoDatum(eintrag.datum).compareTo(heuteIso) < 0 &&
           imSendeZeitraum(eintrag.datum, jetzt: jetzt);
     }).toList();

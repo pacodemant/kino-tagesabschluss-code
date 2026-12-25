@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:hive_ce/hive.dart';
 import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/models/tagesabschluss_final.dart';
+import 'package:kino_bar_app/services/api_upload_service.dart';
 import 'package:kino_bar_app/services/storage_persist_service.dart';
 import 'package:kino_bar_app/storage/sende_protokoll.dart';
 import 'package:kino_bar_app/utils/beleg_foto_komprimierung.dart';
@@ -130,6 +131,7 @@ class LokalerSpeicher {
   static Future<void> speichereFinalenTagesabschluss(
     TagesabschlussFinal abschluss,
   ) async {
+    final String system = await _aktuellesSystem(abschluss.kinoId);
     final Box<dynamic> box = Hive.box(AppVariante.box('box_tagesabschluesse'));
     final String key = finaleTagesabschluesseKey(abschluss.kinoId);
     final String? rohwert = box.get(key) as String?;
@@ -149,7 +151,9 @@ class LokalerSpeicher {
       }
     }
 
-    vorhandeneAbschluesse.add(_tagesabschlussJsonFuerVerlauf(abschluss));
+    vorhandeneAbschluesse.add(
+      _tagesabschlussJsonFuerVerlauf(abschluss, system: system),
+    );
     final List<Map<String, dynamic>> bereinigt =
         _ohneAbgelaufeneBestaetigteEintraege(vorhandeneAbschluesse);
     await box.put(key, jsonEncode(bereinigt));
@@ -186,15 +190,32 @@ class LokalerSpeicher {
     }).toList();
   }
 
+  /// Flurbocash-System, an das [kinoId] gerade sendet (Run 539) — der
+  /// Verlauf merkt es sich je Eintrag, damit eine Test-Abrechnung nach dem
+  /// Umschalten nicht ins Livesystem gesendet wird. Ist die Einstellung
+  /// nicht lesbar, gilt "Test" — das Speichern der Abrechnung darf daran
+  /// nie scheitern.
+  static Future<String> _aktuellesSystem(String kinoId) async {
+    try {
+      return await ApiUploadService.ladeLiveModus(kinoId)
+          ? TagesabschlussFinal.systemLive
+          : TagesabschlussFinal.systemTest;
+    } catch (_) {
+      return TagesabschlussFinal.systemTest;
+    }
+  }
+
   /// Wie [TagesabschlussFinal.toJson], aber die Belegfotos werden für die
   /// lokale Verlaufs-Ablage komprimiert (Run 451, [BelegFotoKomprimierung])
   /// — das Original bleibt in [abschluss] selbst unverändert und wird
   /// weiterhin unkomprimiert für den Versand an Flurbocash verwendet, da
   /// diese Funktion ausschließlich beim Schreiben in den Verlauf läuft.
   static Map<String, dynamic> _tagesabschlussJsonFuerVerlauf(
-    TagesabschlussFinal abschluss,
-  ) {
+    TagesabschlussFinal abschluss, {
+    required String system,
+  }) {
     final Map<String, dynamic> json = abschluss.toJson();
+    json['fcSystem'] = system;
     final List<String>? fotos = abschluss.ecBelegeFotosBase64;
     if (fotos == null || fotos.isEmpty) {
       return json;
@@ -226,6 +247,7 @@ class LokalerSpeicher {
   static Future<void> ersetzeFinalenTagesabschluss(
     TagesabschlussFinal abschluss,
   ) async {
+    final String system = await _aktuellesSystem(abschluss.kinoId);
     final Box<dynamic> box = Hive.box(AppVariante.box('box_tagesabschluesse'));
     final String key = finaleTagesabschluesseKey(abschluss.kinoId);
     final String? rohwert = box.get(key) as String?;
@@ -270,7 +292,7 @@ class LokalerSpeicher {
         _ohneAbgelaufeneBestaetigteEintraege(<Map<String, dynamic>>[
       ...andereTage,
       ...gleicherTag,
-      _tagesabschlussJsonFuerVerlauf(abschluss),
+      _tagesabschlussJsonFuerVerlauf(abschluss, system: system),
     ]);
     await box.put(key, jsonEncode(aktualisiert));
 
@@ -522,15 +544,15 @@ class LokalerSpeicher {
     DateTime? zeitpunkt,
   }) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    await speicher.setString(_sendeBestaetigungKey(kinoId), signatur);
-    await speicher.setString(_sendeBestaetigungDatumKey(kinoId), isoDatum);
+    await speicher.setString(await _sendeBestaetigungKey(kinoId), signatur);
+    await speicher.setString(await _sendeBestaetigungDatumKey(kinoId), isoDatum);
     if (zeitpunkt != null) {
       await speicher.setString(
-        _sendeBestaetigungZeitKey(kinoId),
+        await _sendeBestaetigungZeitKey(kinoId),
         zeitpunkt.toIso8601String(),
       );
     } else {
-      await speicher.remove(_sendeBestaetigungZeitKey(kinoId));
+      await speicher.remove(await _sendeBestaetigungZeitKey(kinoId));
     }
   }
 
@@ -538,7 +560,9 @@ class LokalerSpeicher {
   /// (nie gesendet oder vor Run 465 gespeichert).
   static Future<DateTime?> ladeSendeBestaetigungZeit(String kinoId) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    final String? roh = speicher.getString(_sendeBestaetigungZeitKey(kinoId));
+    final String? roh = speicher.getString(
+      await _sendeBestaetigungZeitKey(kinoId),
+    );
     return roh == null ? null : DateTime.tryParse(roh);
   }
 
@@ -577,7 +601,7 @@ class LokalerSpeicher {
   /// noch nie erfolgreich gesendet wurde.
   static Future<String?> ladeSendeBestaetigung(String kinoId) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    return speicher.getString(_sendeBestaetigungKey(kinoId));
+    return speicher.getString(await _sendeBestaetigungKey(kinoId));
   }
 
   /// Lädt das separat gespeicherte logische Sendedatum eines Kinos, oder
@@ -585,17 +609,24 @@ class LokalerSpeicher {
   /// [speichereSendeBestaetigung]).
   static Future<String?> ladeSendeBestaetigungDatum(String kinoId) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    return speicher.getString(_sendeBestaetigungDatumKey(kinoId));
+    return speicher.getString(await _sendeBestaetigungDatumKey(kinoId));
   }
 
-  static String _sendeBestaetigungKey(String kinoId) =>
-      'sende_bestaetigung_$kinoId';
+  /// Sende-Status je System getrennt (Run 539): Sonst galt eine nur in der
+  /// Sandbox gesendete Abrechnung nach dem Umschalten am selben Tag auch
+  /// live als gesendet, und Schritt 3 sendete sie nicht mehr. Die
+  /// bisherigen Schlüssel gelten für die Sandbox.
+  static Future<String> _systemZusatz(String kinoId) async =>
+      await ApiUploadService.ladeLiveModus(kinoId) ? 'live_' : '';
 
-  static String _sendeBestaetigungDatumKey(String kinoId) =>
-      'sende_bestaetigung_datum_$kinoId';
+  static Future<String> _sendeBestaetigungKey(String kinoId) async =>
+      'sende_bestaetigung_${await _systemZusatz(kinoId)}$kinoId';
 
-  static String _sendeBestaetigungZeitKey(String kinoId) =>
-      'sende_bestaetigung_zeit_$kinoId';
+  static Future<String> _sendeBestaetigungDatumKey(String kinoId) async =>
+      'sende_bestaetigung_datum_${await _systemZusatz(kinoId)}$kinoId';
+
+  static Future<String> _sendeBestaetigungZeitKey(String kinoId) async =>
+      'sende_bestaetigung_zeit_${await _systemZusatz(kinoId)}$kinoId';
 
   /// Merkt sich, dass ein Versandversuch eines Kinos an diesem logischen
   /// Datum NICHT als erfolgreich bestätigt werden konnte (echter
@@ -610,7 +641,7 @@ class LokalerSpeicher {
   }) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
     await speicher.setString(
-      _versandNichtBestaetigtDatumKey(kinoId),
+      await _versandNichtBestaetigtDatumKey(kinoId),
       isoDatum,
     );
   }
@@ -619,7 +650,7 @@ class LokalerSpeicher {
   /// sobald ein späterer Versandversuch tatsächlich bestätigt wurde.
   static Future<void> loescheVersandNichtBestaetigt(String kinoId) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    await speicher.remove(_versandNichtBestaetigtDatumKey(kinoId));
+    await speicher.remove(await _versandNichtBestaetigtDatumKey(kinoId));
   }
 
   /// Lädt das gespeicherte Datum aus [markiereVersandNichtBestaetigt],
@@ -629,7 +660,7 @@ class LokalerSpeicher {
     String kinoId,
   ) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    return speicher.getString(_versandNichtBestaetigtDatumKey(kinoId));
+    return speicher.getString(await _versandNichtBestaetigtDatumKey(kinoId));
   }
 
   /// Run 523 (V1b): Sendestatus nach erfolgreichem "Erneut senden" aus
@@ -659,17 +690,17 @@ class LokalerSpeicher {
     }
   }
 
-  static String _versandNichtBestaetigtDatumKey(String kinoId) =>
-      'versand_nicht_bestaetigt_datum_$kinoId';
+  static Future<String> _versandNichtBestaetigtDatumKey(String kinoId) async =>
+      'versand_nicht_bestaetigt_datum_${await _systemZusatz(kinoId)}$kinoId';
 
   /// Löscht die gespeicherte Sende-Signatur eines Kinos (z. B. wenn die
   /// zugehörige Abrechnung wieder gelöscht wird — siehe
   /// [loescheFinalenTagesabschluss]).
   static Future<void> loescheSendeBestaetigung(String kinoId) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    await speicher.remove(_sendeBestaetigungKey(kinoId));
-    await speicher.remove(_sendeBestaetigungDatumKey(kinoId));
-    await speicher.remove(_sendeBestaetigungZeitKey(kinoId));
+    await speicher.remove(await _sendeBestaetigungKey(kinoId));
+    await speicher.remove(await _sendeBestaetigungDatumKey(kinoId));
+    await speicher.remove(await _sendeBestaetigungZeitKey(kinoId));
   }
 
   static Map<String, dynamic> _schritt1StandardWerte(String kinoId) {
@@ -885,6 +916,7 @@ class LokalerSpeicher {
     DateTime createdAt,
     DateTime zeitpunkt,
   ) async {
+    final String system = await _aktuellesSystem(kinoId);
     final Box<dynamic> box = Hive.box(AppVariante.box('box_tagesabschluesse'));
     final String key = finaleTagesabschluesseKey(kinoId);
     final String? rohwert = box.get(key) as String?;
@@ -908,7 +940,9 @@ class LokalerSpeicher {
           vorhandeneCreatedAt.add(bestehend.createdAt.toIso8601String());
           if (bestehend.createdAt.isAtSameMomentAs(createdAt)) {
             gefunden = true;
-            aktualisiert.add(bestehend.mitGesendetAm(zeitpunkt).toJson());
+            aktualisiert.add(
+              bestehend.mitGesendetAm(zeitpunkt, system: system).toJson(),
+            );
           } else {
             aktualisiert.add(eintrag);
           }

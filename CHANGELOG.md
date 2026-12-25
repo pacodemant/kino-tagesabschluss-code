@@ -9,6 +9,17 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 539: Test und Live im Verlauf getrennt. Jeder Eintrag merkt sich
+  sein System (neues Feld fcSystem; ältere Einträge zählen als Test).
+  Steht das Kino auf Live, tragen Test-Einträge das Badge "Test" und
+  lassen sich nicht senden; nur mit offenem Admin nach einer Warnung
+  (falls das Handy versehentlich auf Test stand). Echte Einträge gehen
+  nicht in die Sandbox. Auch der grüne Haken und die rote Warnung sind
+  je System getrennt: Bisher hätte Schritt 3 eine am selben Tag in die
+  Sandbox gesendete Abrechnung live nicht mehr gesendet. Neu in der
+  Live-App: "Handy nicht fertig eingerichtet", solange das Kino auf Test
+  steht (Audit D1). Neue Tests.
+
 - Run 538: Release-Bau für den Kino-Server vorbereitet
   (.github/workflows/release.yml): baut kassenabrechnung-web.zip mit
   base-href / und legt auf Wunsch ein GitHub-Release an. Startet nie von
