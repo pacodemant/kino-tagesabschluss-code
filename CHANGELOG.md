@@ -9,6 +9,18 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 534: Fixes aus dem Code-Review vom 21.–23.12.:
+  (A) Der grüne Haken einer EC-Unterkachel erscheint erst, wenn auch
+  jede unbekannte Kartenart ausgewählt ist. Vorher kam er schon bei
+  stimmender Summe, und "Weiter" sperrte trotzdem.
+  (B) "Einrichtung einfügen" warnt rot, wenn ein Sandbox-Text einen
+  Standort vom Livesystem zurück auf die Sandbox stellt.
+  (C) Klappt das Speichern der Einrichtung nicht, kommt eine Meldung
+  statt eines stillen Abbruchs.
+  http in pubspec.yaml ^1.2.0 -> ^1.5.0 (Upload-Abbruch braucht 1.5.0,
+  festgeschrieben bleibt 1.6.0). Widget-Tests zu A und B. Lokal,
+  nicht gepusht.
+
 - Run 533a: Native iPhone-App heißt auf dem Homescreen "Kasse native"
   (ios/Runner/Info.plist, CFBundleDisplayName), damit Paco sie von der
   Web-App unterscheiden kann. Web-App unverändert. Lokal, nicht gepusht.

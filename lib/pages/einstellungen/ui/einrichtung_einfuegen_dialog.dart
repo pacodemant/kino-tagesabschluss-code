@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kino_bar_app/domain/tagesabschluss_berechnung.dart';
 import 'package:kino_bar_app/models/terminal_eintrag.dart';
+import 'package:kino_bar_app/services/api_upload_service.dart';
 import 'package:kino_bar_app/services/einrichtung_import.dart';
 import 'package:kino_bar_app/theme/app_farben.dart';
 
@@ -45,6 +46,10 @@ class _EinrichtungEinfuegenDialogState
   EinrichtungImport? _gelesen;
   List<TerminalEintrag> _neueTerminals = const <TerminalEintrag>[];
 
+  // Ob der Standort aus dem Text bisher ans Livesystem sendet (Run 534):
+  // Ein Sandbox-Text stellt ihn sonst unbemerkt zurück auf Test.
+  bool _bisherLive = false;
+
   @override
   void dispose() {
     _textCtrl.dispose();
@@ -60,11 +65,15 @@ class _EinrichtungEinfuegenDialogState
       return;
     }
     final List<TerminalEintrag> terminals = await gelesen.neueTerminals();
+    final bool bisherLive = await ApiUploadService.ladeLiveModus(
+      gelesen.kino.id,
+    );
     if (!mounted) return;
     setState(() {
       _fehler = null;
       _gelesen = gelesen;
       _neueTerminals = terminals;
+      _bisherLive = bisherLive;
     });
   }
 
@@ -133,6 +142,12 @@ class _EinrichtungEinfuegenDialogState
         if (e.live)
           _hinweisRot(
             'Livesystem: Abrechnungen gehen danach an das echte Flurbocash.',
+          ),
+        if (!e.live && _bisherLive)
+          _hinweisRot(
+            'Achtung: ${e.kino.name} sendet bisher ans Livesystem. Danach '
+            'gehen Abrechnungen nur noch an die Sandbox (Test), nicht mehr '
+            'an das echte Flurbocash.',
           ),
         _zeile('Standort', '${e.kino.name} (${e.kino.kuerzel})'),
         _zeile('Flurbocash-System', e.live ? 'Livesystem' : 'Sandbox'),

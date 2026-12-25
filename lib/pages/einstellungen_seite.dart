@@ -521,7 +521,22 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
           aktiveKinoName: _aktiveKinoName,
         );
     if (einrichtung == null) return;
-    await einrichtung.uebernehmen();
+    try {
+      await einrichtung.uebernehmen();
+    } catch (_) {
+      // Run 534: Ohne Meldung sähe es aus, als wäre alles gespeichert.
+      // Den Fehlertext nicht anzeigen, er könnte Werte enthalten.
+      await _ladeWerte();
+      if (!mounted) return;
+      setState(() => _einrichtungStand++);
+      zeigeHinweisSnackBar(
+        context,
+        'Einrichtung konnte nicht vollständig gespeichert werden. Bitte '
+        'noch einmal einfügen und danach die Werte prüfen.',
+        duration: const Duration(seconds: 8),
+      );
+      return;
+    }
     final List<String> offen = await GeraeteEinrichtung.fehlendePunkte(
       einrichtung.kino.id,
     );

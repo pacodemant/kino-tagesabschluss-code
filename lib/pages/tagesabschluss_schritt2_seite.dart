@@ -1241,12 +1241,7 @@ class _TagesabschlussSchritt2SeiteState
     for (int i = 0; i < _zahlungsartZeilen.length; i++) {
       if (i >= _ecBelegeCent.length || _keinBelegMoeglichAktiv(i)) continue;
       final List<ZahlungsartZeile> zeilen = _zahlungsartZeilen[i];
-      final ZahlungsartZeile? ohneName = zeilen
-          .where((ZahlungsartZeile z) =>
-              z.istUnbekannt &&
-              z.name.trim().isEmpty &&
-              (z.betragCentWert ?? 0) != 0)
-          .firstOrNull;
+      final ZahlungsartZeile? ohneName = _zeileOhneKartenart(i);
       final int ecGesamtCent = _ecBelegeCent[i];
       final bool summeOk = _kartenSummePasst(i);
       if (ohneName == null && summeOk) continue;
@@ -1284,8 +1279,25 @@ class _TagesabschlussSchritt2SeiteState
     return true;
   }
 
-  /// Ob die Kartenarten von Beleg [i] den Gesamtbetrag ergeben — für die
-  /// Weiter-Prüfung und den grünen Haken der Unterkachel (Run 530).
+  /// Unbekannte Kartenart mit Betrag, für die noch keine Kartenart
+  /// ausgewählt ist (Run 528), sonst null.
+  ZahlungsartZeile? _zeileOhneKartenart(int i) {
+    if (i >= _zahlungsartZeilen.length) return null;
+    return _zahlungsartZeilen[i]
+        .where((ZahlungsartZeile z) =>
+            z.istUnbekannt &&
+            z.name.trim().isEmpty &&
+            (z.betragCentWert ?? 0) != 0)
+        .firstOrNull;
+  }
+
+  /// Grüner Haken der Unterkachel (Run 530, seit Run 534 auch erst, wenn
+  /// jede unbekannte Kartenart ausgewählt ist — sonst sperrt "Weiter"
+  /// trotz Haken).
+  bool _kartenartenVollstaendig(int i) =>
+      _zeileOhneKartenart(i) == null && _kartenSummePasst(i);
+
+  /// Ob die Kartenarten von Beleg [i] den Gesamtbetrag ergeben (Run 530).
   bool _kartenSummePasst(int i) {
     if (i >= _zahlungsartZeilen.length || i >= _ecBelegeCent.length) {
       return true;
@@ -3101,7 +3113,7 @@ class _TagesabschlussSchritt2SeiteState
             keineUmsaetzeAktiv: _keineUmsaetzeAktiv,
             keinBelegMoeglich: _keinBelegMoeglichAktiv,
             onKeinBelegAufheben: _keinBelegAufheben,
-            kartenSummePasst: _kartenSummePasst,
+            kartenartenVollstaendig: _kartenartenVollstaendig,
             betraegeCent: _ecBelegeCent,
             tidUnleserlich: _subKachelTidUnleserlich,
             scanLaeuft: _scanLaeuft,

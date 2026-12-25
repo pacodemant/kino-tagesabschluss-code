@@ -13,10 +13,12 @@ import 'package:kino_bar_app/services/zahlungsarten_config_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Run 530 auf der echten Schritt-2-Seite: Summenabweichung im Scan-Popup
-/// und grüner Haken der Unterkachel nur bei stimmender Summe.
+/// und grüner Haken der Unterkachel nur bei stimmender Summe (seit Run 534
+/// auch erst, wenn jede unbekannte Kartenart ausgewählt ist).
 void main() {
   late Directory tempDir;
   int visaCent = 0;
+  String zweiteArt = 'Visa';
 
   setUpAll(() async {
     await initializeDateFormatting('de_DE');
@@ -52,7 +54,7 @@ void main() {
                           'betrag_cent': 5000,
                         },
                         <String, dynamic>{
-                          'art': 'Visa',
+                          'art': zweiteArt,
                           'betrag_cent': visaCent,
                         },
                       ],
@@ -74,6 +76,7 @@ void main() {
   int testNr = 0;
 
   setUp(() {
+    zweiteArt = 'Visa';
     SharedPreferences.setMockInitialValues(<String, Object>{
       BelegScanService.anthropicKeyPrefKey: 'test',
     });
@@ -145,5 +148,15 @@ void main() {
 
     await uebernehmenUndZweiterBeleg(tester);
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
+  });
+
+  testWidgets('Summe stimmt, aber unbekannte Kartenart nicht ausgewählt: '
+      'kein grüner Haken (Run 534)', (WidgetTester tester) async {
+    zweiteArt = 'Amex';
+    await scanneMitVisa(tester, 2000);
+    expect(find.text('Unbekannte Kartenart „Amex“'), findsOneWidget);
+
+    await uebernehmenUndZweiterBeleg(tester);
+    expect(find.byIcon(Icons.check_circle), findsNothing);
   });
 }

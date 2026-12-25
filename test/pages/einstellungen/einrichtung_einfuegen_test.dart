@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kino_bar_app/pages/einstellungen_seite.dart';
 import 'package:kino_bar_app/services/admin_session.dart';
+import 'package:kino_bar_app/services/api_upload_service.dart';
 import 'package:kino_bar_app/services/terminal_ids_config_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -31,7 +32,10 @@ void main() {
     matching: find.byType(TextField),
   );
 
-  Future<void> oeffneDialog(WidgetTester tester) async {
+  Future<void> oeffneDialog(
+    WidgetTester tester, {
+    Map<String, Object> weitere = const <String, Object>{},
+  }) async {
     tester.view.physicalSize = const Size(1080, 6000);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
@@ -40,6 +44,7 @@ void main() {
       'admin_status_halten_aktiv': true,
       'dev_api_upload_aktiv': true,
       'terminals_kino_01': '[{"tid":"99000009"}]',
+      ...weitere,
     });
     AdminSession.entsperrt = true;
     await tester.pumpWidget(const MaterialApp(home: EinstellungenSeite()));
@@ -133,5 +138,20 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('das echte Flurbocash'), findsOneWidget);
+  });
+
+  testWidgets('Warnt, wenn ein Sandbox-Text das Livesystem abschaltet '
+      '(Run 534)', (WidgetTester tester) async {
+    await oeffneDialog(
+      tester,
+      weitere: <String, Object>{
+        ApiUploadService.liveModusPrefKey('kino_01'): true,
+      },
+    );
+    await pruefe(tester, text());
+    expect(
+      find.textContaining('Schauburg sendet bisher ans Livesystem'),
+      findsOneWidget,
+    );
   });
 }

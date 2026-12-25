@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 24.12.2026 · Run 533a · gepflegt von Claude Code
+Stand: 25.12.2026 · Run 534 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -192,11 +192,36 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 25.12. Run 534 (Paco: "mach die Runs, ohne Hochzuladen"): A, B, C und
+  http ^1.5.0 aus dem Review umgesetzt (Details unten beim 24.12.),
+  453 Tests grün. Paco will die App künftig in Live- und Arbeitsversion
+  teilen; bis das geklärt ist, nichts hochladen, auch nicht backup-dez.
 - 24.12. Run 533a: native App als "Kasse native" (0.9.185, r533a) auf
   Pacos iPhone installiert (über die alte, Daten bleiben). Code-Review
   21.–23.12.: keine harten Verstöße; Fix-Run 534 vorgeschlagen
   (Warnung Live->Sandbox, grüner Haken, Speicherfehler, http-Angabe),
   QR in der App lesen als Run 535 vorgeschlagen. Push weiter offen.
+  Details für Run 534 (A, B, C, http erledigt am 25.12.):
+  A grüner Haken: _erfolgreichGescannt
+    (schritt2_ec_beleg_sub_kacheln.dart:188) kommt, obwohl eine
+    unbekannte Kartenart noch nicht ausgewählt ist (ohneName-Sperre
+    vs. _kartenSummePasst, tagesabschluss_schritt2_seite.dart
+    ~1239–1298). Haken erst, wenn alle Kartenarten gewählt sind.
+  B Einrichtungstext stellt das System immer um, rot gewarnt wird nur
+    bei Live -> auch beim Wechsel Live->Sandbox warnen
+    (einrichtung_einfuegen_dialog.dart).
+  C uebernehmen() in _fuegeEinrichtungEin (einstellungen_seite.dart)
+    ohne try/catch -> Fehlermeldung statt stillem Abbruch.
+  http in pubspec.yaml ^1.2.0 -> ^1.5.0 (Abbruch erst ab 1.5.0).
+  Später: D _preFillZahlungsartenFromScan (~2497) nimmt je Zeile nur
+    den ersten Scan-Treffer. Pacos ausführlicher CO-Beleg ist laut
+    KI-Prompt (beleg_scan_service.dart:78) kein Fall D, aber noch
+    nicht mit echtem Scan getestet. Aufräumen: Summenlogik dreifach,
+    Meldungstext doppelt.
+  Run 535: QR-Foto in Einstellungen lesen per BarcodeDetector (kein
+    neues Paket); Unterstützung Android-Chrome/iOS-Safari erst prüfen.
+  Ungepusht: 22 Commits (Runs 525–533a). Branch backup-dez steht auf
+  Run 528b7, die letzten 10 Commits sind nur lokal gesichert.
 - 20.12. Run 533 ("go 533"): Admin > "Einrichtung einfügen". Textblock
   je Standort, erzeugt von scripts/einrichtungstexte.py nach
   secrets/einrichtung/ (Text + QR-Code, gitignored). Sandbox SB/AT/CO

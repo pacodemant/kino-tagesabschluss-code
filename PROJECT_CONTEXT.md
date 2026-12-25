@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.185 · Run 533
+Version: 0.9.186 · Run 534
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,11 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 533)
+## Laufender Entwicklungsstand (Run 534)
+
+- Run 534: Schritt 2: _kartenartenVollstaendig(i) (= keine unbekannte
+  Kartenart ohne Auswahl + Summe passt) steuert den grünen Haken der
+  Unterkachel; die Weiter-Prüfung nutzt dieselbe _zeileOhneKartenart(i).
 
 - Run 533: lib/services/einrichtung_import.dart (EinrichtungImport:
   lese() prüft den Textblock, neueTerminals() führt Nr./KK mit dem
