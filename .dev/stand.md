@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 25.12.2026 · Run 534 · gepflegt von Claude Code
+Stand: 25.12.2026 · Run 535 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -192,6 +192,11 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 25.12. Run 535: Admin > "Einrichtung einfügen" > "QR-Code
+  fotografieren" (BarcodeDetector, nur wo der Browser es kann: Chrome
+  Android/Mac; iPhone + native App weiter nur Einfügen). Im echten
+  Chrome mit erfundenem QR getestet (gerade, schief, ohne QR, fremder
+  QR). Offen: Test auf echtem Android-Handy. 457 Tests grün.
 - 25.12. Run 534 (Paco: "mach die Runs, ohne Hochzuladen"): A, B, C und
   http ^1.5.0 aus dem Review umgesetzt (Details unten beim 24.12.),
   453 Tests grün. Paco will die App künftig in Live- und Arbeitsversion

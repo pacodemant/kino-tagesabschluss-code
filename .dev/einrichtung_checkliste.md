@@ -31,14 +31,16 @@ Auf jedem Handy beim ersten Mal: Start-PIN 1234 eingeben, dann die
 eigene PIN festlegen (steht in secrets/einrichtungsdaten.md).
 
 - [ ] **Einrichtung einfügen** (seit Run 533): Am Mac
-      `python3 scripts/einrichtungstexte.py` starten, den QR-Code des
-      Standorts aus `secrets/einrichtung/` mit dem Handy scannen, Text
-      kopieren, hier einfügen, Werte kontrollieren, **Übernehmen**.
+      `python3 scripts/einrichtungstexte.py` starten und den QR-Code des
+      Standorts aus `secrets/einrichtung/` am Bildschirm öffnen. In der
+      App **QR-Code fotografieren** (seit Run 535, nur Android-Chrome),
+      Werte kontrollieren, **Übernehmen**. Ohne den Knopf (iPhone,
+      native App): QR mit der Kamera-App scannen, nur **Kopieren**
+      antippen, nie die Websuche (sonst gehen die Keys an die
+      Suchmaschine), dann in das Feld einfügen.
       Füllt Livesystem, Upload-URL, location_id, API-Key, Anthropic-Key,
       TIDs und Wechselgeldbestand. Diese Punkte unten dann nur noch
       nachsehen. Nicht per WhatsApp oder Mail verschicken (Zugangsdaten).
-      Beim Scannen nur **Kopieren** antippen, nie die Websuche: Sonst
-      gehen die Keys an die Suchmaschine.
 - [ ] **Standort**: fest auf den Standort stellen (nicht "Alle").
 - [ ] **Flurbocash-Anbindung**: an.
 - [ ] **Livesystem (SB/AT/CO)**: an. Unterzeile muss lauten: "Abrechnungen

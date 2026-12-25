@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kino_bar_app/pages/einstellungen/ui/einrichtung_einfuegen_dialog.dart';
 import 'package:kino_bar_app/pages/einstellungen_seite.dart';
 import 'package:kino_bar_app/services/admin_session.dart';
 import 'package:kino_bar_app/services/api_upload_service.dart';
@@ -25,7 +26,10 @@ Anthropic-Key: $antKey
 ENDE''';
 
 void main() {
-  tearDown(() => AdminSession.entsperrt = false);
+  tearDown(() {
+    AdminSession.entsperrt = false;
+    qrFotoUeberschreibung = null;
+  });
 
   final Finder dialogFeld = find.descendant(
     of: find.byType(AlertDialog),
@@ -153,5 +157,47 @@ void main() {
       find.textContaining('Schauburg sendet bisher ans Livesystem'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('Ohne QR-Leser (native App, Safari) kein QR-Knopf (Run 535)', (
+    WidgetTester tester,
+  ) async {
+    await oeffneDialog(tester);
+    expect(find.text('QR-Code fotografieren'), findsNothing);
+    expect(find.textContaining('hier einfügen'), findsOneWidget);
+  });
+
+  testWidgets('QR-Code fotografieren füllt den Text und prüft ihn sofort '
+      '(Run 535)', (WidgetTester tester) async {
+    qrFotoUeberschreibung = () async => (aufgenommen: true, text: text());
+    await oeffneDialog(tester);
+    await tester.tap(find.text('QR-Code fotografieren'));
+    await tester.pumpAndSettle();
+    expect(find.text('Werte kontrollieren'), findsOneWidget);
+    expect(find.text('fck_erf…0001'), findsOneWidget);
+    // Gespeichert wird weiter erst nach "Übernehmen".
+    final SharedPreferences s = await SharedPreferences.getInstance();
+    expect(s.getString('api_upload_url'), isNull);
+  });
+
+  testWidgets('Kein QR-Code im Foto: Hinweis, Eingabe bleibt offen '
+      '(Run 535)', (WidgetTester tester) async {
+    qrFotoUeberschreibung = () async => (aufgenommen: true, text: null);
+    await oeffneDialog(tester);
+    await tester.tap(find.text('QR-Code fotografieren'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Kein QR-Code erkannt'), findsOneWidget);
+    expect(find.text('Prüfen'), findsOneWidget);
+  });
+
+  testWidgets('Kamera abgebrochen: keine Meldung (Run 535)', (
+    WidgetTester tester,
+  ) async {
+    qrFotoUeberschreibung = () async => (aufgenommen: false, text: null);
+    await oeffneDialog(tester);
+    await tester.tap(find.text('QR-Code fotografieren'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Kein QR-Code'), findsNothing);
+    expect(find.text('Einrichtung einfügen'), findsWidgets);
   });
 }

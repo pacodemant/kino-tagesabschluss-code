@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.186 · Run 534
+Version: 0.9.187 · Run 535
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,12 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 534)
+## Laufender Entwicklungsstand (Run 535)
+
+- Run 535: lib/services/qr_leser_service.dart (bedingter Export,
+  _web: BarcodeDetector über dart:js_interop, _stub: kein Leser).
+  Dialog zeigt den QR-Knopf nur bei verfuegbar(); für Tests
+  qrFotoUeberschreibung in einrichtung_einfuegen_dialog.dart.
 
 - Run 534: Schritt 2: _kartenartenVollstaendig(i) (= keine unbekannte
   Kartenart ohne Auswahl + Summe passt) steuert den grünen Haken der

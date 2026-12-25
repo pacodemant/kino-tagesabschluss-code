@@ -9,6 +9,16 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 535: "Einrichtung einfügen" hat den Knopf "QR-Code fotografieren":
+  Kamera öffnet, die App liest den QR-Code selbst (BarcodeDetector des
+  Browsers, auf dem Gerät, kein neues Paket) und prüft den Text wie
+  eingefügten. Kein Kopieren über die Kamera-App mehr, damit auch keine
+  Gefahr, die Keys versehentlich in die Websuche zu geben. Der Knopf
+  erscheint nur, wo der Browser QR-Codes lesen kann (Chrome Android ab
+  83, Chrome am Mac); auf dem iPhone und in der nativen App bleibt es
+  beim Einfügen. Neuer Dienst qr_leser_service (Web/Stub), Widget-Tests,
+  im echten Chrome mit erfundenem QR durchgespielt. Lokal, nicht gepusht.
+
 - Run 534: Fixes aus dem Code-Review vom 21.–23.12.:
   (A) Der grüne Haken einer EC-Unterkachel erscheint erst, wenn auch
   jede unbekannte Kartenart ausgewählt ist. Vorher kam er schon bei

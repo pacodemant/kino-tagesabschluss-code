@@ -1,9 +1,21 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:kino_bar_app/domain/tagesabschluss_berechnung.dart';
 import 'package:kino_bar_app/models/terminal_eintrag.dart';
 import 'package:kino_bar_app/services/api_upload_service.dart';
 import 'package:kino_bar_app/services/einrichtung_import.dart';
+import 'package:kino_bar_app/services/qr_leser_service.dart';
 import 'package:kino_bar_app/theme/app_farben.dart';
+
+/// Ergebnis eines QR-Fotos: [aufgenommen] false = Kamera abgebrochen,
+/// [text] null = kein QR-Code erkannt.
+typedef QrFoto = ({bool aufgenommen, String? text});
+
+/// Für Tests: ersetzt Kamera und QR-Erkennung (Run 535). Gesetzt zeigt
+/// der Dialog den QR-Knopf auch dort, wo es keinen QR-Leser gibt.
+@visibleForTesting
+Future<QrFoto> Function()? qrFotoUeberschreibung;
 
 /// Öffnet "Einrichtung einfügen" (Run 533). Liefert die geprüften Angaben
 /// erst, wenn sie in der Kontrollansicht bestätigt wurden, sonst null.
@@ -49,6 +61,60 @@ class _EinrichtungEinfuegenDialogState
   // Ob der Standort aus dem Text bisher ans Livesystem sendet (Run 534):
   // Ein Sandbox-Text stellt ihn sonst unbemerkt zurück auf Test.
   bool _bisherLive = false;
+
+  // QR-Knopf nur, wenn das Gerät QR-Codes lesen kann (Run 535).
+  bool _qrMoeglich = false;
+  bool _qrLaeuft = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _pruefeQrMoeglich();
+  }
+
+  Future<void> _pruefeQrMoeglich() async {
+    final bool moeglich =
+        qrFotoUeberschreibung != null || await QrLeserService.verfuegbar();
+    if (mounted && moeglich) setState(() => _qrMoeglich = true);
+  }
+
+  static Future<QrFoto> _qrFotoEcht() async {
+    final XFile? foto = await ImagePicker().pickImage(
+      source: ImageSource.camera,
+      maxWidth: 2000,
+      maxHeight: 2000,
+    );
+    if (foto == null) return (aufgenommen: false, text: null);
+    final Uint8List bild = await foto.readAsBytes();
+    return (aufgenommen: true, text: await QrLeserService.lese(bild));
+  }
+
+  /// Der gelesene Text läuft durch dieselbe Prüfung wie eingefügter.
+  Future<void> _qrFotografieren() async {
+    setState(() {
+      _qrLaeuft = true;
+      _fehler = null;
+    });
+    QrFoto ergebnis;
+    try {
+      ergebnis = await (qrFotoUeberschreibung ?? _qrFotoEcht)();
+    } catch (_) {
+      ergebnis = (aufgenommen: true, text: null);
+    }
+    if (!mounted) return;
+    setState(() => _qrLaeuft = false);
+    if (!ergebnis.aufgenommen) return;
+    final String? text = ergebnis.text;
+    if (text == null) {
+      setState(
+        () => _fehler = 'Kein QR-Code erkannt. Noch einmal näher und '
+            'gerade fotografieren oder den Text einfügen.',
+      );
+      return;
+    }
+    _textCtrl.text = text;
+    await _pruefen();
+  }
 
   @override
   void dispose() {
@@ -191,11 +257,25 @@ class _EinrichtungEinfuegenDialogState
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        const Text(
-          'Einrichtungstext des Standorts hier einfügen. Gespeichert wird '
-          'erst nach der Kontrolle im nächsten Schritt.',
+        Text(
+          _qrMoeglich
+              ? 'QR-Code des Standorts fotografieren oder den '
+                    'Einrichtungstext hier einfügen. Gespeichert wird erst '
+                    'nach der Kontrolle im nächsten Schritt.'
+              : 'Einrichtungstext des Standorts hier einfügen. Gespeichert '
+                    'wird erst nach der Kontrolle im nächsten Schritt.',
         ),
         const SizedBox(height: 12),
+        if (_qrMoeglich) ...<Widget>[
+          OutlinedButton.icon(
+            onPressed: _qrLaeuft ? null : _qrFotografieren,
+            icon: const Icon(Icons.qr_code_scanner),
+            label: Text(
+              _qrLaeuft ? 'QR-Code wird gelesen …' : 'QR-Code fotografieren',
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
         TextField(
           controller: _textCtrl,
           minLines: 4,
