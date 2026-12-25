@@ -34,8 +34,8 @@ class _KinoauswahlSeiteState extends State<KinoauswahlSeite> {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         centerTitle: false,
-        backgroundColor: AppFarben.appBarRot,
-        foregroundColor: Colors.white,
+        backgroundColor: AppFarben.kopfHintergrund(context),
+        foregroundColor: AppFarben.kopfVordergrund(context),
         title: const Text(
           'Kassenabrechnung',
           style: TextStyle(fontWeight: FontWeight.normal),
@@ -52,7 +52,7 @@ class _KinoauswahlSeiteState extends State<KinoauswahlSeite> {
               child: Image.asset(
                 'assets/images/demo_people.png',
                 fit: BoxFit.fitWidth,
-                color: AppFarben.appBarRot,
+                color: AppFarben.kopfHintergrund(context),
                 colorBlendMode: BlendMode.srcATop,
               ),
             ),

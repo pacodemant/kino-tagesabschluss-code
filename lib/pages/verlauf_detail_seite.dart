@@ -508,8 +508,8 @@ class _VerlaufDetailSeiteState extends State<VerlaufDetailSeite> {
       backgroundColor: AppFarben.seitenHintergrund,
       appBar: AppBar(
         centerTitle: false,
-        backgroundColor: AppFarben.appBarRot,
-        foregroundColor: Colors.white,
+        backgroundColor: AppFarben.kopfHintergrund(context),
+        foregroundColor: AppFarben.kopfVordergrund(context),
         title: Padding(
           padding: const EdgeInsets.symmetric(vertical: 2),
           child: Column(

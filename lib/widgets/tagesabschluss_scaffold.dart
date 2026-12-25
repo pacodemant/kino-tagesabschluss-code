@@ -46,8 +46,8 @@ class TagesabschlussScaffold extends StatelessWidget {
       appBar: appBar ??
           AppBar(
             centerTitle: false,
-            backgroundColor: AppFarben.appBarRot,
-            foregroundColor: Colors.white,
+            backgroundColor: AppFarben.kopfHintergrund(context),
+            foregroundColor: AppFarben.kopfVordergrund(context),
             toolbarHeight: 48,
             title: Text(
               title,

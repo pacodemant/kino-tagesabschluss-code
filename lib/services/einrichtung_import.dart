@@ -1,3 +1,4 @@
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/models/kino.dart';
 import 'package:kino_bar_app/models/terminal_eintrag.dart';
 import 'package:kino_bar_app/services/api_upload_service.dart';
@@ -287,7 +288,10 @@ class EinrichtungImport {
       );
     }
     if (apiKey != null) {
-      await speicher.setString(ApiUploadService.apiKeyPrefKey(kino.id), apiKey!);
+      await speicher.setString(
+        ApiUploadService.apiKeyPrefKey(kino.id, live: live),
+        apiKey!,
+      );
     }
     if (locationId != null) {
       final String key =
@@ -319,6 +323,8 @@ class EinrichtungImport {
         anthropicKey!,
       );
     }
+    // Run 537: Die Test-App speichert Live-Werte nur, sie bleibt auf Test.
+    if (live && AppVariante.istTestApp) return;
     // Zuletzt umschalten: Bricht vorher etwas ab, zeigt das Gerät nicht
     // schon auf das neue System.
     await ApiUploadService.speichereLiveModus(kino.id, live);

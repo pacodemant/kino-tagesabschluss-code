@@ -26,6 +26,7 @@ import 'package:kino_bar_app/pages/wechselgeld_pruefen_seite.dart';
 import 'package:kino_bar_app/pages/datenschutz_seite.dart';
 import 'package:kino_bar_app/pages/kurzeinstieg_seite.dart';
 import 'package:kino_bar_app/pages/ueber_entwickler_seite.dart';
+import 'package:kino_bar_app/services/system_anzeige.dart';
 import 'package:kino_bar_app/services/update_lifecycle_watcher.dart';
 import 'package:kino_bar_app/services/update_reload_guard.dart';
 import 'package:kino_bar_app/storage/lokaler_speicher.dart';
@@ -92,236 +93,248 @@ class MeineApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: AppVariante.istTestApp ? 'Kasse Test' : 'Kassenabrechnung',
-      navigatorObservers: <NavigatorObserver>[routeObserver, UpdateReloadGuard()],
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-        scaffoldBackgroundColor: AppFarben.seitenHintergrund,
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppFarben.appBarRot,
-            foregroundColor: Colors.white,
+    return ValueListenableBuilder<bool>(
+      valueListenable: SystemAnzeige.testbetrieb,
+      builder: (BuildContext context, bool testbetrieb, Widget? _) {
+        return MaterialApp(
+          title: AppVariante.istTestApp ? 'Kasse Test' : 'Kassenabrechnung',
+          navigatorObservers: <NavigatorObserver>[routeObserver, UpdateReloadGuard()],
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+            scaffoldBackgroundColor: AppFarben.seitenHintergrund,
+            appBarTheme: AppBarTheme(
+              backgroundColor: testbetrieb
+                  ? AppFarben.testbetriebOrange
+                  : AppFarben.appBarRot,
+              foregroundColor:
+                  testbetrieb ? AppFarben.appBarRot : Colors.white,
+            ),
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppFarben.appBarRot,
+                foregroundColor: Colors.white,
+              ),
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: AppFarben.appBarRot,
+              ),
+            ),
+            outlinedButtonTheme: OutlinedButtonThemeData(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppFarben.appBarRot,
+              ),
+            ),
           ),
-        ),
-        textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(
-            foregroundColor: AppFarben.appBarRot,
+          builder: (BuildContext context, Widget? child) {
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 430),
+                child: child!,
+              ),
+            );
+          },
+          initialRoute: StartpruefungSeite.routenName,
+          onGenerateInitialRoutes: (String _) => <Route<void>>[
+            MaterialPageRoute<void>(
+              builder: (_) => const StartpruefungSeite(),
+              settings: const RouteSettings(name: StartpruefungSeite.routenName),
+            ),
+          ],
+          routes: <String, WidgetBuilder>{
+            StartpruefungSeite.routenName: (_) => const StartpruefungSeite(),
+            KinoauswahlSeite.routenName: (_) => const KinoauswahlSeite(),
+            UeberEntwicklerSeite.routenName: (_) => const UeberEntwicklerSeite(),
+          },
+          onUnknownRoute: (RouteSettings settings) => MaterialPageRoute<void>(
+            builder: (_) => const KinoauswahlSeite(),
+            settings: const RouteSettings(name: KinoauswahlSeite.routenName),
           ),
-        ),
-        outlinedButtonTheme: OutlinedButtonThemeData(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppFarben.appBarRot,
-          ),
-        ),
-      ),
-      builder: (BuildContext context, Widget? child) {
-        return Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
-            child: child!,
-          ),
+          onGenerateRoute: (RouteSettings settings) {
+            if (settings.name == StartmenueSeite.routenName) {
+              final Object? argument = settings.arguments;
+              if (argument is! String) {
+                return MaterialPageRoute<void>(
+                  builder: (_) => const KinoauswahlSeite(),
+                  settings: const RouteSettings(name: KinoauswahlSeite.routenName),
+                );
+              }
+
+              final Kino? kino = KinoRepository.nachId(argument);
+              if (kino == null) {
+                return MaterialPageRoute<void>(
+                  builder: (_) => const KinoauswahlSeite(),
+                  settings: const RouteSettings(name: KinoauswahlSeite.routenName),
+                );
+              }
+
+              return MaterialPageRoute<void>(
+                builder: (_) => StartmenueSeite(kino: kino),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == TagesabschlussSchritt1Seite.routenName) {
+              final Object? argument = settings.arguments;
+              if (argument is! TagesabschlussSchritt1Argumente) {
+                return MaterialPageRoute<void>(
+                  builder: (_) => const KinoauswahlSeite(),
+                  settings: const RouteSettings(name: KinoauswahlSeite.routenName),
+                );
+              }
+
+              return MaterialPageRoute<void>(
+                builder: (_) => TagesabschlussSchritt1Seite(
+                  kinoId: argument.kinoId,
+                  kinoName: argument.kinoName,
+                ),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == TagesabschlussSchritt2Seite.routenName) {
+              final Object? argument = settings.arguments;
+              if (argument is! TagesabschlussSchritt2Argumente) {
+                return MaterialPageRoute<void>(
+                  builder: (_) => const KinoauswahlSeite(),
+                  settings: const RouteSettings(name: KinoauswahlSeite.routenName),
+                );
+              }
+
+              return MaterialPageRoute<void>(
+                builder: (_) => TagesabschlussSchritt2Seite(
+                  kinoId: argument.kinoId,
+                  kinoName: argument.kinoName,
+                  scheineCent: argument.scheineCent,
+                  loseMuenzenCent: argument.loseMuenzenCent,
+                  rollenCent: argument.rollenCent,
+                  umschlaegeCent: argument.umschlaegeCent,
+                  wechselgeldSollwertCent: argument.wechselgeldSollwertCent,
+                  barBestandAbzglWechselgeldCent:
+                      argument.barBestandAbzglWechselgeldCent,
+                  wechselgeldEntnahmeCent: argument.wechselgeldEntnahmeCent,
+                  wechselgeldEntnahmeGrund: argument.wechselgeldEntnahmeGrund,
+                  stueckzahlen: argument.stueckzahlen,
+                  loseMuenzenNachArtCent: argument.loseMuenzenNachArtCent,
+                  umschlaege: argument.umschlaege,
+                ),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == TagesabschlussSchritt3Seite.routenName) {
+              final Object? argument = settings.arguments;
+              if (argument is! TagesabschlussSchritt3Argumente) {
+                return MaterialPageRoute<void>(
+                  builder: (_) => const KinoauswahlSeite(),
+                  settings: const RouteSettings(name: KinoauswahlSeite.routenName),
+                );
+              }
+
+              return MaterialPageRoute<void>(
+                builder: (_) => TagesabschlussSchritt3Seite(argumente: argument),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == StueckelungVorschlagSeite.routenName) {
+              final Object? argument = settings.arguments;
+              if (argument is! StueckelungVorschlagArgumente) {
+                return MaterialPageRoute<void>(
+                  builder: (_) => const KinoauswahlSeite(),
+                  settings:
+                      const RouteSettings(name: KinoauswahlSeite.routenName),
+                );
+              }
+              return MaterialPageRoute<void>(
+                builder: (_) => StueckelungVorschlagSeite(argumente: argument),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == EinstellungenSeite.routenName) {
+              return MaterialPageRoute<void>(
+                builder: (_) => const EinstellungenSeite(),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == VerlaufSeite.routenName) {
+              final String? kinoId = settings.arguments as String?;
+              if (kinoId == null) {
+                return null;
+              }
+              return MaterialPageRoute<void>(
+                builder: (_) => VerlaufSeite(kinoId: kinoId),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == VerlaufDetailSeite.routenName) {
+              final Object? argument = settings.arguments;
+              if (argument is! TagesabschlussFinal) {
+                return null;
+              }
+              return MaterialPageRoute<bool>(
+                builder: (_) => VerlaufDetailSeite(abschluss: argument),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == UebertragUmschlagSeite.routenName) {
+              final Object? argument = settings.arguments;
+              if (argument is! TagesabschlussFinal) {
+                return null;
+              }
+              return MaterialPageRoute<void>(
+                builder: (_) => UebertragUmschlagSeite(abschluss: argument),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == WechselgeldPruefenSeite.routenName) {
+              final Object? argument = settings.arguments;
+              final String kinoId = argument is WechselgeldPruefenArgumente
+                  ? argument.kinoId
+                  : (argument as String?) ?? '';
+              final bool ausTagesabrechnung =
+                  argument is WechselgeldPruefenArgumente
+                      ? argument.ausTagesabrechnung
+                      : false;
+              return MaterialPageRoute<void>(
+                builder: (_) => WechselgeldPruefenSeite(
+                  kinoId: kinoId,
+                  ausTagesabrechnung: ausTagesabrechnung,
+                ),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == GetraenkeAuffuellenSeite.routenName) {
+              final String kinoId = (settings.arguments as String?) ?? '';
+              return MaterialPageRoute<void>(
+                builder: (_) => GetraenkeAuffuellenSeite(kinoId: kinoId),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == DatenschutzSeite.routenName) {
+              return MaterialPageRoute<void>(
+                builder: (_) => const DatenschutzSeite(),
+                settings: settings,
+              );
+            }
+
+            if (settings.name == KurzeinstiegSeite.routenName) {
+              return MaterialPageRoute<void>(
+                builder: (_) => const KurzeinstiegSeite(),
+                settings: settings,
+              );
+            }
+
+            return null;
+          },
         );
-      },
-      initialRoute: StartpruefungSeite.routenName,
-      onGenerateInitialRoutes: (String _) => <Route<void>>[
-        MaterialPageRoute<void>(
-          builder: (_) => const StartpruefungSeite(),
-          settings: const RouteSettings(name: StartpruefungSeite.routenName),
-        ),
-      ],
-      routes: <String, WidgetBuilder>{
-        StartpruefungSeite.routenName: (_) => const StartpruefungSeite(),
-        KinoauswahlSeite.routenName: (_) => const KinoauswahlSeite(),
-        UeberEntwicklerSeite.routenName: (_) => const UeberEntwicklerSeite(),
-      },
-      onUnknownRoute: (RouteSettings settings) => MaterialPageRoute<void>(
-        builder: (_) => const KinoauswahlSeite(),
-        settings: const RouteSettings(name: KinoauswahlSeite.routenName),
-      ),
-      onGenerateRoute: (RouteSettings settings) {
-        if (settings.name == StartmenueSeite.routenName) {
-          final Object? argument = settings.arguments;
-          if (argument is! String) {
-            return MaterialPageRoute<void>(
-              builder: (_) => const KinoauswahlSeite(),
-              settings: const RouteSettings(name: KinoauswahlSeite.routenName),
-            );
-          }
-
-          final Kino? kino = KinoRepository.nachId(argument);
-          if (kino == null) {
-            return MaterialPageRoute<void>(
-              builder: (_) => const KinoauswahlSeite(),
-              settings: const RouteSettings(name: KinoauswahlSeite.routenName),
-            );
-          }
-
-          return MaterialPageRoute<void>(
-            builder: (_) => StartmenueSeite(kino: kino),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == TagesabschlussSchritt1Seite.routenName) {
-          final Object? argument = settings.arguments;
-          if (argument is! TagesabschlussSchritt1Argumente) {
-            return MaterialPageRoute<void>(
-              builder: (_) => const KinoauswahlSeite(),
-              settings: const RouteSettings(name: KinoauswahlSeite.routenName),
-            );
-          }
-
-          return MaterialPageRoute<void>(
-            builder: (_) => TagesabschlussSchritt1Seite(
-              kinoId: argument.kinoId,
-              kinoName: argument.kinoName,
-            ),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == TagesabschlussSchritt2Seite.routenName) {
-          final Object? argument = settings.arguments;
-          if (argument is! TagesabschlussSchritt2Argumente) {
-            return MaterialPageRoute<void>(
-              builder: (_) => const KinoauswahlSeite(),
-              settings: const RouteSettings(name: KinoauswahlSeite.routenName),
-            );
-          }
-
-          return MaterialPageRoute<void>(
-            builder: (_) => TagesabschlussSchritt2Seite(
-              kinoId: argument.kinoId,
-              kinoName: argument.kinoName,
-              scheineCent: argument.scheineCent,
-              loseMuenzenCent: argument.loseMuenzenCent,
-              rollenCent: argument.rollenCent,
-              umschlaegeCent: argument.umschlaegeCent,
-              wechselgeldSollwertCent: argument.wechselgeldSollwertCent,
-              barBestandAbzglWechselgeldCent:
-                  argument.barBestandAbzglWechselgeldCent,
-              wechselgeldEntnahmeCent: argument.wechselgeldEntnahmeCent,
-              wechselgeldEntnahmeGrund: argument.wechselgeldEntnahmeGrund,
-              stueckzahlen: argument.stueckzahlen,
-              loseMuenzenNachArtCent: argument.loseMuenzenNachArtCent,
-              umschlaege: argument.umschlaege,
-            ),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == TagesabschlussSchritt3Seite.routenName) {
-          final Object? argument = settings.arguments;
-          if (argument is! TagesabschlussSchritt3Argumente) {
-            return MaterialPageRoute<void>(
-              builder: (_) => const KinoauswahlSeite(),
-              settings: const RouteSettings(name: KinoauswahlSeite.routenName),
-            );
-          }
-
-          return MaterialPageRoute<void>(
-            builder: (_) => TagesabschlussSchritt3Seite(argumente: argument),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == StueckelungVorschlagSeite.routenName) {
-          final Object? argument = settings.arguments;
-          if (argument is! StueckelungVorschlagArgumente) {
-            return MaterialPageRoute<void>(
-              builder: (_) => const KinoauswahlSeite(),
-              settings:
-                  const RouteSettings(name: KinoauswahlSeite.routenName),
-            );
-          }
-          return MaterialPageRoute<void>(
-            builder: (_) => StueckelungVorschlagSeite(argumente: argument),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == EinstellungenSeite.routenName) {
-          return MaterialPageRoute<void>(
-            builder: (_) => const EinstellungenSeite(),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == VerlaufSeite.routenName) {
-          final String? kinoId = settings.arguments as String?;
-          if (kinoId == null) {
-            return null;
-          }
-          return MaterialPageRoute<void>(
-            builder: (_) => VerlaufSeite(kinoId: kinoId),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == VerlaufDetailSeite.routenName) {
-          final Object? argument = settings.arguments;
-          if (argument is! TagesabschlussFinal) {
-            return null;
-          }
-          return MaterialPageRoute<bool>(
-            builder: (_) => VerlaufDetailSeite(abschluss: argument),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == UebertragUmschlagSeite.routenName) {
-          final Object? argument = settings.arguments;
-          if (argument is! TagesabschlussFinal) {
-            return null;
-          }
-          return MaterialPageRoute<void>(
-            builder: (_) => UebertragUmschlagSeite(abschluss: argument),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == WechselgeldPruefenSeite.routenName) {
-          final Object? argument = settings.arguments;
-          final String kinoId = argument is WechselgeldPruefenArgumente
-              ? argument.kinoId
-              : (argument as String?) ?? '';
-          final bool ausTagesabrechnung =
-              argument is WechselgeldPruefenArgumente
-                  ? argument.ausTagesabrechnung
-                  : false;
-          return MaterialPageRoute<void>(
-            builder: (_) => WechselgeldPruefenSeite(
-              kinoId: kinoId,
-              ausTagesabrechnung: ausTagesabrechnung,
-            ),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == GetraenkeAuffuellenSeite.routenName) {
-          final String kinoId = (settings.arguments as String?) ?? '';
-          return MaterialPageRoute<void>(
-            builder: (_) => GetraenkeAuffuellenSeite(kinoId: kinoId),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == DatenschutzSeite.routenName) {
-          return MaterialPageRoute<void>(
-            builder: (_) => const DatenschutzSeite(),
-            settings: settings,
-          );
-        }
-
-        if (settings.name == KurzeinstiegSeite.routenName) {
-          return MaterialPageRoute<void>(
-            builder: (_) => const KurzeinstiegSeite(),
-            settings: settings,
-          );
-        }
-
-        return null;
       },
     );
   }

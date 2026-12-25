@@ -38,17 +38,19 @@ eigene PIN festlegen (steht in secrets/einrichtungsdaten.md).
       native App): QR mit der Kamera-App scannen, nur **Kopieren**
       antippen, nie die Websuche (sonst gehen die Keys an die
       Suchmaschine), dann in das Feld einfügen.
-      Füllt Livesystem, Upload-URL, location_id, API-Key, Anthropic-Key,
+      Füllt System (Test/Live), Upload-URL, location_id, API-Key, Anthropic-Key,
       TIDs und Wechselgeldbestand. Diese Punkte unten dann nur noch
       nachsehen. Nicht per WhatsApp oder Mail verschicken (Zugangsdaten).
 - [ ] **Standort**: fest auf den Standort stellen (nicht "Alle").
 - [ ] **Flurbocash-Anbindung**: an.
-- [ ] **Livesystem (SB/AT/CO)**: an. Unterzeile muss lauten: "Abrechnungen
-      gehen an das echte Flurbocash".
-- [ ] **Upload-URL (Live)**: eintragen **(Yannick)**.
-- [ ] **location_id (Live)**: eintragen **(Yannick)**. Bei CO steht
+- [ ] **Umschalter "… sendet an"**: auf **Live**. Darunter muss stehen:
+      "Abrechnungen gehen an das echte Flurbocash", die Kopfzeile wird
+      rot (orange = Test). Seit Run 537 stehen Test- und Live-Daten
+      untereinander, die nächsten drei Punkte gehören zu "Live-Daten".
+- [ ] **Upload-URL**: eintragen **(Yannick, fehlt noch)**.
+- [ ] **location_id**: eintragen (secrets/einrichtungsdaten.md). Bei CO steht
       schon "Standard: 5", dann leer lassen.
-- [ ] **API-Key**: Live-Key dieses Standorts eintragen **(Yannick)**.
+- [ ] **API-Key**: Live-Key dieses Standorts eintragen (ebenda).
       Das Feld zeigt nur Punkte, deshalb am besten einfügen statt tippen.
 - [ ] **Belegscan → Anthropic API-Key**: eintragen (von Paco, ein Key
       für alle Standorte). Einfügen statt tippen.

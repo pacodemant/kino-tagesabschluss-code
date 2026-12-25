@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/config/feature_flags.dart';
 import 'package:kino_bar_app/domain/tagesabschluss_berechnung.dart';
 import 'package:kino_bar_app/domain/usecases/stueckelung_konfiguration.dart';
@@ -9,6 +10,7 @@ import 'package:kino_bar_app/pages/einstellungen/ui/einstellungen_gruppen_titel.
 import 'package:kino_bar_app/theme/app_farben.dart';
 import 'package:kino_bar_app/models/kassenzeile.dart';
 import 'package:kino_bar_app/models/kino.dart';
+import 'package:kino_bar_app/pages/einstellungen/sections/einstellungen_flurbocash_section.dart';
 import 'package:kino_bar_app/services/abrechnung_speicher.dart';
 import 'package:kino_bar_app/services/admin_pin.dart';
 import 'package:kino_bar_app/services/admin_session.dart';
@@ -20,6 +22,7 @@ import 'package:kino_bar_app/services/api_upload_service.dart';
 import 'package:kino_bar_app/services/pwa_install_service.dart';
 import 'package:kino_bar_app/services/sw_update_service.dart';
 import 'package:kino_bar_app/pages/einstellungen/sections/einstellungen_tids_section.dart';
+import 'package:kino_bar_app/services/system_anzeige.dart';
 import 'package:kino_bar_app/services/wechselgeld_config_service.dart';
 import 'package:kino_bar_app/storage/lokaler_speicher.dart';
 import 'package:kino_bar_app/storage/sende_protokoll.dart';
@@ -127,13 +130,10 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
   final List<TextEditingController> _getraenkeController =
       <TextEditingController>[];
   final TextEditingController _neuesGetraenkCtrl = TextEditingController();
-  final TextEditingController _apiUploadUrlCtrl = TextEditingController();
   final KeyController _anthropicApiKeyCtrl = KeyController();
-  final TextEditingController _locationIdCtrl = TextEditingController();
-  final KeyController _flurbocashApiKeyCtrl = KeyController();
+  final FlurbocashFelder _flurbocashTestFelder = FlurbocashFelder();
+  final FlurbocashFelder _flurbocashLiveFelder = FlurbocashFelder();
   late final FocusNode _neuesGetraenkFocus;
-  late final FocusNode _locationIdFocus;
-  late final FocusNode _flurbocashApiKeyFocus;
 
   @override
   void initState() {
@@ -150,8 +150,6 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
         _fuegeNeuesGetraenkEin();
       }
     });
-    _locationIdFocus = FocusNode();
-    _flurbocashApiKeyFocus = FocusNode();
     _pwaInstallVerfuegbar = pwaInstallVerfuegbar;
     _ladeWerte();
   }
@@ -181,12 +179,9 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
     }
     _neuesGetraenkCtrl.dispose();
     _neuesGetraenkFocus.dispose();
-    _apiUploadUrlCtrl.dispose();
     _anthropicApiKeyCtrl.dispose();
-    _locationIdCtrl.dispose();
-    _locationIdFocus.dispose();
-    _flurbocashApiKeyCtrl.dispose();
-    _flurbocashApiKeyFocus.dispose();
+    _flurbocashTestFelder.dispose();
+    _flurbocashLiveFelder.dispose();
     super.dispose();
   }
 
@@ -248,24 +243,13 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
     final String anthropicApiKey =
         speicher.getString('anthropic_api_key') ?? '';
     final bool flurbocashLive = await ApiUploadService.ladeLiveModus(_aktiveKinoId);
-    final String apiUploadUrl = speicher.getString(
-          ApiUploadService.uploadUrlPrefKey(live: flurbocashLive),
-        ) ??
-        '';
-    final String? overrideLocationId = speicher.getString(
-      ApiUploadService.locationIdPrefKey(_aktiveKinoId, live: flurbocashLive),
-    );
-    final String? overrideApiKey = speicher.getString(
-      ApiUploadService.apiKeyPrefKey(_aktiveKinoId),
-    );
+    await SystemAnzeige.fuerKino(_aktiveKinoId);
     final String? standortModus = await LokalerSpeicher.ladeStandortModus();
     final bool adminStatusHaltenAktiv =
         speicher.getBool('admin_status_halten_aktiv') ?? false;
     if (!mounted) return;
-    _apiUploadUrlCtrl.text = apiUploadUrl;
     _anthropicApiKeyCtrl.text = anthropicApiKey;
-    _locationIdCtrl.text = overrideLocationId ?? '';
-    _flurbocashApiKeyCtrl.text = overrideApiKey ?? '';
+    _zeigeFlurbocashFelder(speicher);
 
     setState(() {
       _apiUploadAktiv = apiUploadAktiv;
@@ -370,59 +354,61 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
     });
   }
 
+  /// Beide Datensätze stehen schon auf der Seite, umgeschaltet wird nur,
+  /// welcher benutzt wird (Run 537).
   Future<void> _onFlurbocashLiveGeaendert(bool live) async {
     await ApiUploadService.speichereLiveModus(_aktiveKinoId, live);
-    final SharedPreferences speicher = await SharedPreferences.getInstance();
-    final String? override = speicher.getString(
-      ApiUploadService.locationIdPrefKey(_aktiveKinoId, live: live),
-    );
-    final String url = speicher.getString(
-          ApiUploadService.uploadUrlPrefKey(live: live),
-        ) ??
-        '';
+    await SystemAnzeige.fuerKino(_aktiveKinoId);
     if (!mounted) return;
-    _apiUploadUrlCtrl.text = url;
-    _locationIdCtrl.text = override ?? '';
     setState(() => _flurbocashLive = live);
   }
 
-  Future<void> _speichereApiUploadKonfig() async {
+  FlurbocashFelder _flurbocashFelder({required bool live}) =>
+      live ? _flurbocashLiveFelder : _flurbocashTestFelder;
+
+  void _zeigeFlurbocashFelder(SharedPreferences speicher) {
+    for (final bool live in <bool>[false, true]) {
+      final FlurbocashFelder felder = _flurbocashFelder(live: live);
+      felder.url.text = speicher.getString(
+            ApiUploadService.uploadUrlPrefKey(live: live),
+          ) ??
+          '';
+      felder.locationId.text = speicher.getString(
+            ApiUploadService.locationIdPrefKey(_aktiveKinoId, live: live),
+          ) ??
+          '';
+      felder.apiKey.text = speicher.getString(
+            ApiUploadService.apiKeyPrefKey(_aktiveKinoId, live: live),
+          ) ??
+          '';
+    }
+  }
+
+  Future<void> _speichereFlurbocashFelder(bool live) async {
+    // Vor dem ersten await lesen: Beim schnellen Tippen gilt der Stand
+    // dieses Aufrufs.
+    final FlurbocashFelder felder = _flurbocashFelder(live: live);
+    final Map<String, String> werte = <String, String>{
+      ApiUploadService.uploadUrlPrefKey(live: live): felder.url.text.trim(),
+      ApiUploadService.locationIdPrefKey(_aktiveKinoId, live: live):
+          felder.locationId.text.trim(),
+      ApiUploadService.apiKeyPrefKey(_aktiveKinoId, live: live):
+          felder.apiKey.text.trim(),
+    };
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    await speicher.setString(
-      ApiUploadService.uploadUrlPrefKey(live: _flurbocashLive),
-      _apiUploadUrlCtrl.text.trim(),
-    );
+    for (final MapEntry<String, String> e in werte.entries) {
+      if (e.value.isEmpty) {
+        await speicher.remove(e.key);
+      } else {
+        await speicher.setString(e.key, e.value);
+      }
+    }
   }
 
   Future<void> _speichereAnthropicApiKey() async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
     await speicher.setString(
         'anthropic_api_key', _anthropicApiKeyCtrl.text.trim());
-  }
-
-  Future<void> _speichereLocationId() async {
-    final String wert = _locationIdCtrl.text.trim();
-    final SharedPreferences speicher = await SharedPreferences.getInstance();
-    final String key = ApiUploadService.locationIdPrefKey(
-      _aktiveKinoId,
-      live: _flurbocashLive,
-    );
-    if (wert.isEmpty) {
-      await speicher.remove(key);
-    } else {
-      await speicher.setString(key, wert);
-    }
-  }
-
-  Future<void> _speichereFlurbocashApiKey() async {
-    final String wert = _flurbocashApiKeyCtrl.text.trim();
-    final SharedPreferences speicher = await SharedPreferences.getInstance();
-    final String key = ApiUploadService.apiKeyPrefKey(_aktiveKinoId);
-    if (wert.isEmpty) {
-      await speicher.remove(key);
-    } else {
-      await speicher.setString(key, wert);
-    }
   }
 
   /// Run 524: PIN je Gerät statt fester PIN (siehe AdminPin). Ohne eigene
@@ -508,7 +494,8 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
     if (!mounted) return;
     setState(() {
       _anthropicApiKeyCtrl.clear();
-      _flurbocashApiKeyCtrl.clear();
+      _flurbocashTestFelder.apiKey.clear();
+      _flurbocashLiveFelder.apiKey.clear();
     });
     zeigeHinweisSnackBar(context, 'PIN und Keys gelöscht');
   }
@@ -1154,20 +1141,20 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
       onWgChanged: _onWgChanged,
       apiUploadAktiv: _apiUploadAktiv,
       onApiUploadGeaendert: _onApiUploadGeaendert,
-      apiUploadUrlController: _apiUploadUrlCtrl,
-      onApiUploadUrlGeaendert: _speichereApiUploadKonfig,
       flurbocashLive: _flurbocashLive,
       onFlurbocashLiveGeaendert: _onFlurbocashLiveGeaendert,
-      locationIdStandard: ApiUploadService.standardLocationId(
+      flurbocashLiveGesperrt: AppVariante.istTestApp,
+      flurbocashTestFelder: _flurbocashTestFelder,
+      flurbocashLiveFelder: _flurbocashLiveFelder,
+      locationIdStandardTest: ApiUploadService.standardLocationId(
         KinoRepository.nachId(_aktiveKinoId),
-        live: _flurbocashLive,
+        live: false,
       ),
-      locationIdController: _locationIdCtrl,
-      locationIdFocusNode: _locationIdFocus,
-      onLocationIdGeaendert: _speichereLocationId,
-      flurbocashApiKeyController: _flurbocashApiKeyCtrl,
-      flurbocashApiKeyFocusNode: _flurbocashApiKeyFocus,
-      onFlurbocashApiKeyGeaendert: _speichereFlurbocashApiKey,
+      locationIdStandardLive: ApiUploadService.standardLocationId(
+        KinoRepository.nachId(_aktiveKinoId),
+        live: true,
+      ),
+      onFlurbocashFelderGeaendert: _speichereFlurbocashFelder,
       devModusAktiv: _devModusAktiv,
       onDevModusGeaendert: _onDevModusGeaendert,
       testwertAufgeklappt: _testwertAufgeklappt,
@@ -1182,8 +1169,8 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
       backgroundColor: AppFarben.seitenHintergrund,
       appBar: AppBar(
         centerTitle: false,
-        backgroundColor: AppFarben.appBarRot,
-        foregroundColor: Colors.white,
+        backgroundColor: AppFarben.kopfHintergrund(context),
+        foregroundColor: AppFarben.kopfVordergrund(context),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,

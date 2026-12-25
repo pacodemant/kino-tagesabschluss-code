@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/models/terminal_eintrag.dart';
 import 'package:kino_bar_app/services/admin_pin.dart';
 import 'package:kino_bar_app/services/api_upload_service.dart';
@@ -188,6 +189,22 @@ void main() {
       expect(s.getString('api_upload_url_live'), 'https://fc.example.test:666');
       expect(await ApiUploadService.ladeLiveModus('kino_01'), isTrue);
       expect(await ApiUploadService.ladeLocationId('kino_01'), 7);
+      // Run 537: eigener Live-Key, der Sandbox-Key bleibt leer.
+      expect(s.getString('flurbocash_api_key_live_kino_01'), fcKey);
+      expect(s.getString('flurbocash_api_key_kino_01'), isNull);
+    });
+
+    test('Test-App speichert Live-Daten, schaltet aber nicht um (Run 537)',
+        () async {
+      AppVariante.testUeberschreibung = true;
+      addTearDown(() => AppVariante.testUeberschreibung = null);
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      await EinrichtungImport.lese(mit('System', 'System: Live'))
+          .uebernehmen();
+
+      final SharedPreferences s = await SharedPreferences.getInstance();
+      expect(s.getString('flurbocash_api_key_live_kino_01'), fcKey);
+      expect(s.getBool(ApiUploadService.liveModusPrefKey('kino_01')), isNull);
     });
 
     test('location_id wie Standard entfernt einen alten Override', () async {

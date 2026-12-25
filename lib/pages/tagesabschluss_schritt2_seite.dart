@@ -3308,7 +3308,8 @@ class _TagesabschlussSchritt2SeiteState
           TextButton(
             onPressed: _bestaetigeUndLeereEingaben,
             style: TextButton.styleFrom(
-              foregroundColor: Colors.white70,
+              foregroundColor:
+                  AppFarben.kopfVordergrund(context).withValues(alpha: 0.7),
               textStyle: const TextStyle(fontWeight: FontWeight.w700),
             ),
             child: const Text('Löschen'),

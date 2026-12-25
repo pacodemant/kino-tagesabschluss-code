@@ -38,6 +38,7 @@ void main() {
       AdminPin.prefKey: '4711',
       BelegScanService.anthropicKeyPrefKey: 'anthropic-key',
       ApiUploadService.apiKeyPrefKey('kino_01'): 'fc-key-sb',
+      ApiUploadService.apiKeyPrefKey('kino_01', live: true): 'fc-live-sb',
       ApiUploadService.apiKeyPrefKey('kino_03'): 'fc-key-at',
       'api_upload_key': 'alter-key',
       ApiUploadService.apiUploadUrlPrefKey: 'https://sandbox.example',
@@ -53,6 +54,12 @@ void main() {
     expect(speicher.getString(ApiUploadService.apiKeyPrefKey('kino_03')),
         isNull);
     expect(speicher.getString('api_upload_key'), isNull);
+    expect(
+      speicher.getString(
+        ApiUploadService.apiKeyPrefKey('kino_01', live: true),
+      ),
+      isNull,
+    );
     expect(speicher.getString(ApiUploadService.apiUploadUrlPrefKey),
         'https://sandbox.example');
     // Danach gilt wieder die Start-PIN zum Festlegen.

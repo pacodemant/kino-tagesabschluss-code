@@ -9,6 +9,18 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 537: Einstellungen > Admin > Flurbocash zeigt Test- und
+  Live-Daten (Upload-URL, location_id, API-Key) gleichzeitig; ein
+  Umschalter Test/Live je Kino wählt, was benutzt wird. Der API-Key ist
+  jetzt je System getrennt (neu: flurbocash_api_key_live_<kinoId>, der
+  bisherige gilt für Test); ohne Live-Key wird live nicht gesendet. Auch
+  die gemerkte FC-Abrechnungsnummer ist je System getrennt
+  (flurbocash_settlement_live_…), sonst hätte Live am selben Tag eine
+  Nummer aus der Sandbox überschreiben können. Kopfzeile und Figuren
+  sind orange, solange das Kino an die Sandbox sendet, sonst rot. In
+  der Test-App ist Live gesperrt. Neue Unit- und Widget-Tests, in
+  Chrome mit erfundenen Daten durchgespielt.
+
 - Run 532 (reservierte Nummer, umgesetzt nach 536): Die Key-Felder
   (Flurbocash, Belegscan) sind für den Browser keine Passwortfelder
   mehr. Er kann dort kein gespeichertes Passwort mehr eintragen, das

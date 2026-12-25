@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/models/beleg_scan_ergebnis.dart';
 import 'package:kino_bar_app/models/flurbocash_zuordnung.dart';
 import 'package:kino_bar_app/models/tagesabschluss_final.dart';
@@ -431,7 +432,7 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{
       ApiUploadService.apiUploadUrlPrefKey: 'https://sandbox.test',
       ApiUploadService.uploadUrlPrefKey(live: true): 'https://live.test',
-      ApiUploadService.apiKeyPrefKey('kino_04'): 'key-co',
+      ApiUploadService.apiKeyPrefKey('kino_04', live: true): 'key-co',
       ApiUploadService.liveModusPrefKey('kino_04'): true,
     });
     final _FcServer fc = _FcServer();
@@ -455,7 +456,7 @@ void main() {
   test('Livemodus SB ohne Live-location_id → Abbruch mit Hinweis', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{
       ApiUploadService.uploadUrlPrefKey(live: true): 'https://live.test',
-      ApiUploadService.apiKeyPrefKey('kino_01'): 'key-sb',
+      ApiUploadService.apiKeyPrefKey('kino_01', live: true): 'key-sb',
       ApiUploadService.liveModusPrefKey('kino_01'): true,
     });
     final _FcServer fc = _FcServer();
@@ -466,5 +467,73 @@ void main() {
       throwsA(predicate((Object e) => e.toString().contains('location_id'))),
     );
     expect(fc.anfragen, isEmpty);
+  });
+
+  group('Test und Live getrennt (Run 537)', () {
+    tearDown(() => AppVariante.testUeberschreibung = null);
+
+    Map<String, Object> beide({required bool live}) => <String, Object>{
+      ApiUploadService.apiUploadUrlPrefKey: 'https://sandbox.test',
+      ApiUploadService.uploadUrlPrefKey(live: true): 'https://live.test',
+      ApiUploadService.apiKeyPrefKey('kino_04'): 'key-test',
+      ApiUploadService.apiKeyPrefKey('kino_04', live: true): 'key-live',
+      ApiUploadService.liveModusPrefKey('kino_04'): live,
+    };
+    final TagesabschlussFinal co =
+        _abrechnung(kinoId: 'kino_04', kinoName: 'Cinema Ostertor');
+
+    test('Jedes System bekommt seinen eigenen Key', () async {
+      for (final bool live in <bool>[false, true]) {
+        SharedPreferences.setMockInitialValues(beide(live: live));
+        final _FcServer fc = _FcServer();
+        ApiUploadService.testClient = fc.client;
+        await ApiUploadService.upload(co);
+        expect(
+          fc.anfragen.map((http.Request a) => a.headers['X-API-Key']).toSet(),
+          <String>{live ? 'key-live' : 'key-test'},
+        );
+      }
+    });
+
+    test('Live ohne Live-Key: Abbruch, Sandbox-Key geht nie an Live',
+        () async {
+      SharedPreferences.setMockInitialValues(
+        beide(live: true)
+          ..remove(ApiUploadService.apiKeyPrefKey('kino_04', live: true))
+          ..['api_upload_key'] = 'alter-key',
+      );
+      final _FcServer fc = _FcServer();
+      ApiUploadService.testClient = fc.client;
+      await expectLater(
+        ApiUploadService.upload(co),
+        throwsA(predicate((Object e) => e.toString().contains('API-Key'))),
+      );
+      expect(fc.anfragen, isEmpty);
+    });
+
+    test('Nach Testversand am selben Tag ist Live ein Erstversand, keine '
+        'Korrektur', () async {
+      SharedPreferences.setMockInitialValues(beide(live: false));
+      final _FcServer fc = _FcServer();
+      ApiUploadService.testClient = fc.client;
+      await ApiUploadService.upload(co);
+      expect((await ApiUploadService.upload(co)).warKorrektur, isTrue);
+
+      await ApiUploadService.speichereLiveModus('kino_04', true);
+      expect((await ApiUploadService.upload(co)).warKorrektur, isFalse);
+    });
+
+    test('Test-App sendet an die Sandbox, auch wenn Live gespeichert ist',
+        () async {
+      AppVariante.testUeberschreibung = true;
+      SharedPreferences.setMockInitialValues(beide(live: true));
+      final _FcServer fc = _FcServer();
+      ApiUploadService.testClient = fc.client;
+      await ApiUploadService.upload(co);
+      expect(
+        fc.anfragen.map((http.Request a) => a.url.host).toSet(),
+        <String>{'sandbox.test'},
+      );
+    });
   });
 }

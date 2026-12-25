@@ -37,10 +37,14 @@ class GeraeteEinrichtung {
     if (url.trim().isEmpty) fehlend.add(urlFehlt);
 
     // Gleiche Reihenfolge wie beim Senden: Key je Kino, sonst der alte
-    // geräteweite Key.
+    // geräteweite Key (nur Sandbox).
     final String keyKino =
-        speicher.getString(ApiUploadService.apiKeyPrefKey(kinoId)) ?? '';
-    final String keyAlt = speicher.getString('api_upload_key') ?? '';
+        speicher.getString(
+          ApiUploadService.apiKeyPrefKey(kinoId, live: live),
+        ) ??
+        '';
+    final String keyAlt =
+        live ? '' : speicher.getString('api_upload_key') ?? '';
     if (keyKino.trim().isEmpty && keyAlt.trim().isEmpty) {
       fehlend.add(apiKeyFehlt);
     }

@@ -3,6 +3,17 @@ import 'package:flutter/material.dart';
 class AppFarben {
   const AppFarben._();
   static const Color appBarRot = Color(0xFF5C0A0A);
+
+  /// Kopfzeile und Figuren im Testbetrieb (Run 537, siehe SystemAnzeige).
+  static const Color testbetriebOrange = fokusFarbe;
+
+  /// Farben der Kopfzeile je nach Betrieb; gesetzt im Thema in main.dart.
+  /// Ohne Thema (Tests einzelner Seiten): rot mit weißer Schrift.
+  static Color kopfHintergrund(BuildContext context) =>
+      Theme.of(context).appBarTheme.backgroundColor ?? appBarRot;
+  static Color kopfVordergrund(BuildContext context) =>
+      Theme.of(context).appBarTheme.foregroundColor ?? Colors.white;
+
   static const Color seitenHintergrund = Color(0xFFFCE7E7);
 
   // Fokus-Füllfarbe für Eingabefelder (Splash-Ladebalken-Orange).

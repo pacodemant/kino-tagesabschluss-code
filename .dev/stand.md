@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 25.12.2026 · Run 535 · gepflegt von Claude Code
+Stand: 25.12.2026 · Run 537 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -14,11 +14,13 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 - **App:** für den Go-Live fertig (Phase 1, Runs 508–514). Es fehlen
   nur Dinge von außen: Live-Zugangsdaten + Server von Yannick, Handys
   für AT/CO.
-- **Test-App (GitHub Pages):** Build läuft (zuletzt grün: Run 524e,
-  4.12.), Version 0.9.177. Ab Run 525 wird nur lokal committet, nicht
-  gepusht: Paco testet die Audit-Fixes erst auf dem iPhone, dann ein
-  gemeinsamer Push (Paco-Wunsch 10.12.). Sicherung der lokalen
-  Commits auf GitHub: Branch backup-dez (löst keinen Build aus).
+- **Test-App:** pacodemant.github.io/kino-tagesabschluss/test/
+  Jeder Push auf master baut nur sie (eigener Speicher, orange, immer
+  Sandbox).
+- **Live-App vorerst:** pacodemant.github.io/kino-tagesabschluss/
+  Aus Branch "live" (Start: Run 524f2). Freigeben nach Pacos Test und
+  "go": live auf den getesteten Commit vorrücken, pushen, dann
+  `gh workflow run deploy.yml --ref master`.
 
 ## ▶ Fahrplan bis zum Go-Live (mit Paco 10.12.)
 
@@ -195,6 +197,13 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 25.12. Runs 536, 532, 537 ("go"): eigener Test-Link, Key-Felder keine
+  Passwortfelder, Umschalter Test/Live mit getrennten Daten, orange im
+  Testbetrieb. 467 Tests grün, in Chrome geprüft. Gepusht (mit 525-535),
+  Live-Link bleibt auf Run 524f2. Offen: Pacos Test am Smartphone,
+  danach Live freigeben und Run 538 (Release für Yannick). Bekannt:
+  Eine in der Sandbox gesendete Abrechnung steht nach dem Umschalten
+  auf Live weiter als "gesendet" im Verlauf.
 - 25.12. Mail von Yannick (23.12.): Live-API-Keys und Live-IDs für alle
   fünf Standorte + Anthropic-Key des Kinos, eingetragen in
   secrets/einrichtungsdaten.md. Keine Tests im Livesystem, nur echte
@@ -203,7 +212,7 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   letzte Mail (4.12.), hat sie verlegt. Live-URL fehlt weiter.
 - 25.12. Paco: Pushes gehen künftig zuerst in eine Test-Version mit
   eigenem Link, der bisherige Link bleibt vorerst Live. Orange
-  AppBar im Testbetrieb gewünscht. Vorschlag Runs 536/537, wartet auf "go".
+  AppBar im Testbetrieb gewünscht. Umgesetzt in Runs 536/537.
 - 25.12. Paco fragt nach Test/Live-Trennung. Empfehlung Claude
   (Entscheidung offen): keine Ordner. Bis Go-Live Arbeitsversion lokal
   (Mac-Server/Chrome, native iPhone nur Zusatz), master erst nach

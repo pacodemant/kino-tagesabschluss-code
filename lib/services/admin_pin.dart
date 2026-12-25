@@ -72,7 +72,11 @@ class AdminPin {
     await speicher.remove(BelegScanService.anthropicKeyPrefKey);
     await speicher.remove(_alterFlurbocashKey);
     for (final Kino kino in KinoRepository.kinos) {
-      await speicher.remove(ApiUploadService.apiKeyPrefKey(kino.id));
+      for (final bool live in <bool>[false, true]) {
+        await speicher.remove(
+          ApiUploadService.apiKeyPrefKey(kino.id, live: live),
+        );
+      }
     }
   }
 }

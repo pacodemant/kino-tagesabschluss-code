@@ -297,8 +297,8 @@ class _KurzeinstiegSeiteState extends State<KurzeinstiegSeite> {
   Widget build(BuildContext context) {
     return TagesabschlussScaffold(
       appBar: AppBar(
-        backgroundColor: AppFarben.appBarRot,
-        foregroundColor: Colors.white,
+        backgroundColor: AppFarben.kopfHintergrund(context),
+        foregroundColor: AppFarben.kopfVordergrund(context),
         title: const Text('Hilfe'),
         actions: <Widget>[
           IconButton(

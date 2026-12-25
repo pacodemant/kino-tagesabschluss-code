@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/domain/tagesabschluss_berechnung.dart';
 import 'package:kino_bar_app/models/terminal_eintrag.dart';
 import 'package:kino_bar_app/services/api_upload_service.dart';
@@ -207,7 +208,11 @@ class _EinrichtungEinfuegenDialogState
           ),
         if (e.live)
           _hinweisRot(
-            'Livesystem: Abrechnungen gehen danach an das echte Flurbocash.',
+            AppVariante.istTestApp
+                ? 'Live-Daten: Sie werden nur gespeichert. Diese Test-App '
+                      'sendet weiter an die Sandbox.'
+                : 'Livesystem: Abrechnungen gehen danach an das echte '
+                      'Flurbocash.',
           ),
         if (!e.live && _bisherLive)
           _hinweisRot(

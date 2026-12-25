@@ -50,8 +50,8 @@ class TagesabschlussHeader extends StatelessWidget implements PreferredSizeWidge
     final String untertitel = subtitle ?? _standardUntertitel;
     return AppBar(
       centerTitle: false,
-      backgroundColor: AppFarben.appBarRot,
-      foregroundColor: Colors.white,
+      backgroundColor: AppFarben.kopfHintergrund(context),
+      foregroundColor: AppFarben.kopfVordergrund(context),
       toolbarHeight: toolbarHeight,
       titleSpacing: 8,
       title: Schritt1HeaderSection(

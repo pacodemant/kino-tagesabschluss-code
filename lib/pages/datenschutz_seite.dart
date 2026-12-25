@@ -10,8 +10,8 @@ class DatenschutzSeite extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: AppFarben.appBarRot,
-        foregroundColor: Colors.white,
+        backgroundColor: AppFarben.kopfHintergrund(context),
+        foregroundColor: AppFarben.kopfVordergrund(context),
         title: const Text('Datenschutzhinweise'),
       ),
       body: SingleChildScrollView(

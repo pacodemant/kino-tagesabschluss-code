@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kino_bar_app/theme/app_farben.dart';
 import 'package:kino_bar_app/widgets/loeschen_dialog.dart';
 
 class HelpButton extends StatelessWidget {
@@ -9,7 +10,10 @@ class HelpButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      icon: const Icon(Icons.help_outline, color: Colors.white),
+      icon: Icon(
+        Icons.help_outline,
+        color: AppFarben.kopfVordergrund(context),
+      ),
       iconSize: 22,
       tooltip: 'Hilfe',
       onPressed: () => zeigeInfoDialog(

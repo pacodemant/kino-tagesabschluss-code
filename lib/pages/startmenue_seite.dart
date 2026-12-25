@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/config/app_version.dart';
@@ -17,6 +19,7 @@ import 'package:kino_bar_app/pages/verlauf_seite.dart';
 import 'package:kino_bar_app/pages/getraenke_auffuellen_seite.dart';
 import 'package:kino_bar_app/pages/wechselgeld_pruefen_seite.dart';
 import 'package:kino_bar_app/services/geraete_einrichtung.dart';
+import 'package:kino_bar_app/services/system_anzeige.dart';
 import 'package:kino_bar_app/storage/lokaler_speicher.dart';
 import 'package:kino_bar_app/utils/datums_helper.dart';
 import 'package:kino_bar_app/utils/route_observer.dart';
@@ -95,6 +98,8 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
   }
 
   Future<void> _ladeDaten() async {
+    // Kopfzeile orange, solange dieses Kino an die Sandbox sendet (Run 537).
+    unawaited(SystemAnzeige.fuerKino(kino.id));
     final List<TagesabschlussFinal> heutige =
         await LokalerSpeicher.ladeHeutigeFinaleTagesabschluesse(kino.id);
     final String? standortModus = await LokalerSpeicher.ladeStandortModus();
@@ -344,8 +349,8 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         centerTitle: false,
-        backgroundColor: AppFarben.appBarRot,
-        foregroundColor: Colors.white,
+        backgroundColor: AppFarben.kopfHintergrund(context),
+        foregroundColor: AppFarben.kopfVordergrund(context),
         title: Text(
           '${kino.name} Abrechnung',
           style: const TextStyle(fontWeight: FontWeight.normal),
@@ -358,7 +363,9 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
                   context,
                 ).pushReplacementNamed(KinoauswahlSeite.routenName);
               },
-              style: TextButton.styleFrom(foregroundColor: Colors.white),
+              style: TextButton.styleFrom(
+                foregroundColor: AppFarben.kopfVordergrund(context),
+              ),
               child: const Text('Kino wechseln'),
             ),
         ],
@@ -374,7 +381,7 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
               child: Image.asset(
                 'assets/images/demo_people.png',
                 fit: BoxFit.fitWidth,
-                color: AppFarben.appBarRot,
+                color: AppFarben.kopfHintergrund(context),
                 colorBlendMode: BlendMode.srcATop,
               ),
             ),

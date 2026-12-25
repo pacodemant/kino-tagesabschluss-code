@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:kino_bar_app/config/app_variante.dart';
 import 'package:kino_bar_app/domain/tagesabschluss_berechnung.dart';
 import 'package:kino_bar_app/models/beleg_scan_ergebnis.dart';
 import 'package:kino_bar_app/models/flurbocash_zuordnung.dart';
@@ -68,7 +69,10 @@ class ApiUploadService {
   static String liveModusPrefKey(String kinoId) =>
       'flurbocash_live_modus_$kinoId';
 
+  /// Die Test-App sendet nie ans Livesystem, egal was gespeichert ist
+  /// (Run 537; Yannick 23.12.: dort keine Tests).
   static Future<bool> ladeLiveModus(String kinoId) async {
+    if (AppVariante.istTestApp) return false;
     final SharedPreferences speicher = await SharedPreferences.getInstance();
     return speicher.getBool(liveModusPrefKey(kinoId)) ?? false;
   }
@@ -99,7 +103,7 @@ class ApiUploadService {
   /// Aktuell gültige location_id für [kinoId] (null = keine bekannt).
   static Future<int?> ladeLocationId(String kinoId) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    final bool live = speicher.getBool(liveModusPrefKey(kinoId)) ?? false;
+    final bool live = await ladeLiveModus(kinoId);
     return loeseLocationIdAuf(
       override: speicher.getString(locationIdPrefKey(kinoId, live: live)),
       kino: KinoRepository.nachId(kinoId),
@@ -109,7 +113,11 @@ class ApiUploadService {
 
   /// Einzige Quelle fuer den SharedPreferences-Key des Flurbocash-API-Keys
   /// eines Kinos (seit Run 421 zentralisiert, siehe [locationIdPrefKey]).
-  static String apiKeyPrefKey(String kinoId) => 'flurbocash_api_key_$kinoId';
+  /// Seit Run 537 je System: der bisherige Key gilt für die Sandbox, Live
+  /// hat einen eigenen (wie bei [locationIdPrefKey]).
+  static String apiKeyPrefKey(String kinoId, {bool live = false}) => live
+      ? 'flurbocash_api_key_live_$kinoId'
+      : 'flurbocash_api_key_$kinoId';
 
   /// Kanonische Kartenarten-Namen, wie sie in Betrags-Maps und im an
   /// Flurbocash gesendeten JSON verwendet werden. Einzige Quelle seit
@@ -283,8 +291,15 @@ class ApiUploadService {
     return text.contains('settlement') && text.contains('does not exist');
   }
 
-  static String _tagesZuordnungKey(String kinoId, DateTime datum) =>
-      'flurbocash_settlement_${kinoId}_${_datumKey(datum)}';
+  /// Je System getrennt (Run 537): Nach dem Umschalten am selben Tag darf
+  /// eine Sandbox-Nummer im Livesystem keine Abrechnung überschreiben.
+  static Future<String> _tagesZuordnungKey(
+    String kinoId,
+    DateTime datum,
+  ) async {
+    final String system = await ladeLiveModus(kinoId) ? 'live_' : '';
+    return 'flurbocash_settlement_$system${kinoId}_${_datumKey(datum)}';
+  }
 
   /// Die fuer Kino + Abrechnungstag gemerkte, von Flurbocash bestaetigte
   /// Abrechnung, oder null wenn fuer diesen Tag noch nie bestaetigt
@@ -295,7 +310,9 @@ class ApiUploadService {
     DateTime datum,
   ) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    final String? roh = speicher.getString(_tagesZuordnungKey(kinoId, datum));
+    final String? roh = speicher.getString(
+      await _tagesZuordnungKey(kinoId, datum),
+    );
     if (roh == null) return null;
     try {
       return FlurbocashZuordnung.fromJson(jsonDecode(roh));
@@ -322,7 +339,7 @@ class ApiUploadService {
   ) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
     await speicher.setString(
-      _tagesZuordnungKey(kinoId, datum),
+      await _tagesZuordnungKey(kinoId, datum),
       jsonEncode(zuordnung.toJson()),
     );
   }
@@ -423,7 +440,7 @@ class ApiUploadService {
   ) async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
 
-    final bool live = speicher.getBool(liveModusPrefKey(kinoId)) ?? false;
+    final bool live = await ladeLiveModus(kinoId);
     final String baseUrl =
         speicher.getString(uploadUrlPrefKey(live: live)) ?? '';
     if (baseUrl.isEmpty) {
@@ -443,10 +460,18 @@ class ApiUploadService {
       );
     }
 
-    final String? perKinoKey = speicher.getString(apiKeyPrefKey(kinoId));
+    final String? perKinoKey =
+        speicher.getString(apiKeyPrefKey(kinoId, live: live));
+    // Der alte geräteweite Key ist ein Sandbox-Key, nie ans Livesystem.
     final String apiKey = (perKinoKey != null && perKinoKey.isNotEmpty)
         ? perKinoKey
-        : (speicher.getString('api_upload_key') ?? '');
+        : (live ? '' : speicher.getString('api_upload_key') ?? '');
+    if (live && apiKey.isEmpty) {
+      throw Exception(
+        'Kein API-Key (Livesystem) hinterlegt. Bitte in den Einstellungen '
+        'eintragen.',
+      );
+    }
 
     return (url: baseUrl, locationId: locationId, apiKey: apiKey);
   }
