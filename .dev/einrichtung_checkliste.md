@@ -16,8 +16,9 @@ Yannick, bevor es losgeht. Dauer: ca. 15 Minuten pro Handy.
 
 ## B. App installieren
 
-- [ ] Handy im WLAN **Schauburg-AP** (nicht Gäste-WLAN, das sperrt
-      Flurbocash).
+- [ ] Handy im internen WLAN des Standorts: SB **Schauburg-AP**,
+      AT/CO Name offen **(Yannick)**. Nicht das Gäste-WLAN, das sperrt
+      Flurbocash.
 - [ ] In **Chrome** die neue Adresse öffnen:
       `https://kassenabrechnung.c137-prime.de` **(Yannick)**
 - [ ] Chrome-Menü (⋮) → **App installieren** bzw. **Zum
@@ -57,8 +58,7 @@ eigene PIN festlegen (steht in secrets/einrichtungsdaten.md).
 - [ ] **Belegscan → Anthropic API-Key**: eintragen (von Paco, ein Key
       für alle Standorte). Einfügen statt tippen.
 - [ ] **TIDs**: alle Kartenterminals des Standorts (SB 3, AT 1, CO 1),
-      jeweils **Nr.** wie auf dem Gerät (kommt mit dem QR-Code, sobald
-      sie in secrets/einrichtungsdaten.md steht), **KK** anhaken, wenn das Gerät
+      **Nr.** kann leer bleiben (Paco 26.12.), **KK** anhaken, wenn das Gerät
       an der Kinokasse hängt.
 - [ ] **Wechselgeldbestand**: Sollwert des Standorts eintragen.
 - [ ] **Dev-Modus (Auto-Fill)**: aus.

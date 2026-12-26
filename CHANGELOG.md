@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 541b: Geräte-Nr. der Terminals wird vorerst nicht gebraucht
+  (Paco), einrichtungstexte.py meldet sie nicht mehr als fehlend.
+  Entwurf der neuen Mail an Yannick, mit der Frage nach dem WLAN je
+  Standort.
+
 - Run 541a: einrichtungstexte.py übernimmt die Geräte-Nr. der Terminals
   in Text und QR-Code, sobald sie in den Daten hinter der TID steht
   ("99000001 Nr. 2"), und meldet fehlende. Die App konnte die Nr. schon

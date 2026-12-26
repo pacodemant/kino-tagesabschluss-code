@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 26.12.2026 · Run 541a · gepflegt von Claude Code
+Stand: 26.12.2026 · Run 541b · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -78,10 +78,9 @@ bis 3.1.
 
 ## ▶ Was ich von dir brauche
 
-- **Geräte-Nr. der Terminals** (neu 26.12.): welche Nummer klebt auf
-  welcher TID? Zuerst SB (3), AT, CO. Claude trägt sie in
-  secrets/einrichtungsdaten.md ein ("TID Nr. 2") und erzeugt die
-  QR-Codes neu, dann muss sie niemand mehr eintippen.
+- **Mail an Yannick abschicken** (neu 26.12.): Entwurf in
+  .dev/flurbocash stuff/mail_yannick_2026-12-26.md, ersetzt die
+  verlegte vom 4.12.
 - **Android-Test Tastatur** (neu 17.12.): Auf dem SB-Handy in der
   GitHub-Version ein Feld einmal antippen und "Weiter" tippen.
   Geht die Tastatur jeweils sofort auf? (Hintergrund: Verlauf
@@ -132,8 +131,8 @@ bis 3.1.
   Standort, Antwort auf Pacos Wunsch, den Start um eine
   Woche zu verschieben (stand in der gesendeten Mail vom 4.12.),
   Server kassenabrechnung.c137-prime.de, CORS-Freigabe,
-  Termin der Handys AT/CO (Modell egal, Paco 26.12.), Termin 5.1. (Yannick hat die Mail vom 4.12. verlegt,
-  Paco muss sie neu schicken)
+  Termin der Handys AT/CO (Modell egal, Paco 26.12.), Termin 5.1. (alles in der neuen Mail,
+  Entwurf 26.12., noch nicht gesendet)
 - Smartphones für AT und CO: Modell und Termin unbekannt.
 - Mail an Yannick vom 4.12. im Wortlaut: .dev/flurbocash stuff/
   mail_yannick_2026-12-04.md
@@ -206,6 +205,11 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 26.12. Run 541b: Paco: Geräte-Nr. vorerst egal, außer Yannick sagt
+  etwas anderes. "Schauburg-AP" ist nur für die SB sicher, die anderen
+  WLAN-Namen kennt Paco nicht -> Frage in der neuen Mail an Yannick.
+  Dort auch Start 11.1. statt 4.1. (Pacos Wunsch vom 4.12.), bis zur
+  Antwort gilt der Fahrplan mit dem 4.1.
 - 26.12. Run 541a: Einrichtungstexte können die Geräte-Nr. enthalten
   (Paco: soll automatisch kommen). Die Nummern selbst fehlen noch. BT
   hat zwei Terminals (Paco), vier Zeilen in der App bleiben.
@@ -215,7 +219,7 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   in beiden Apps eintragbar, Live bleibt in der Test-App gesperrt.
   Offen: Pacos Test. WLAN-Name steht erst bei SB in
   secrets/einrichtungsdaten.md, bei AT/CO/GO/BT "fehlt noch"; am 17.12.
-  hieß es, "Schauburg-AP" gelte überall (Frage an Paco).
+  hieß es, "Schauburg-AP" gelte überall (überholt, siehe 541b).
 - 26.12. Einrichtungsdaten zusammengeführt, Texte + QR-Codes für alle
   fünf Standorte (Sandbox) neu erzeugt. Live-IDs bestätigt (Paco):
   SB 1, GO 2, AT 3, BT 4, CO 5; kino.dart hat für GO noch 3 und für

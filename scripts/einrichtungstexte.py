@@ -115,9 +115,6 @@ def main():
         )
         tab = tabelle(abschnitt)
         tids = terminals(tab)
-        ohne_nr = [t[:8] for t in tids if " Nr. " not in t]
-        if ohne_nr:
-            print(f"{kuerzel}: Geräte-Nr. fehlt noch bei {', '.join(ohne_nr)}")
         wechselgeld = re.search(
             r"[\d.]+,\d{2}", wert(tab, "Wechselgeld-Soll")
         )
