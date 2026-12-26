@@ -1,45 +1,49 @@
-# Mail an Yannick, ENTWURF 26.12.2026 (Run 541b)
+# Mail an Yannick, gesendet 26.12.2026, 14:43
 
-Ersetzt die Mail vom 4.12., die Yannick verlegt hat. Keys, Live-IDs und
-Anthropic-Key sind raus (am 23.12. bekommen), WLAN je Standort ist neu.
+Wortlaut wie von Paco verschickt (Antwort auf Yannicks Mail vom 23.12.,
+Zitat weggelassen). Ersetzt die Mail vom 4.12., die Yannick verlegt hat.
 
-Betreff: Kassenabrechnung – was für den Start noch fehlt
+Betreff: Kassenabrechnung - was noch fehlt
 
-Hallo Yannick,
+Moin Yannick,
 
-danke für die Keys und die Location-IDs, die sind eingetragen. Tests
-mache ich nur in der Sandbox.
+danke für die Keys und Location-IDs, sind eingetragen. Getestet wird
+nur in der Sandbox.
 
-Hier noch mal meine Mail vom 4.12., gekürzt auf das, was noch fehlt:
+Hier nochmal die Mail vom 4.12., aber nur noch das, was fehlt:
 
-1. Live-URL von Flurbocash (das Gegenstück zu
-   https://sandbox.flurbocash.c137-prime.de:666).
+Flurbocash
+- Live-URL
+- CORS auch für die Live-URL https://kassenabrechnung.c137-prime.de
+  freigeben
+- pacodemant.github.io in der Sandbox bitte drin lassen, da teste ich
+  weiterhin Änderungen and er App.
 
-2. WLAN: Wie heißt das interne WLAN in AT, CO, GO und BT, und wie ist
-   jeweils das Passwort? Bisher kenne ich nur das Schauburg-AP in der
-   SB. Oder heißt es inzwischen überall so? Kommt man aus diesen WLANs an kassenabrechnung.c137-prime.de,
-   an Flurbocash (live) und an api.anthropic.com?
+WLAN
+- Name und Passwort vom internen WLAN in AT, CO, GO und BT? Ich kenne
+  nur Schauburg-AP in der SB. (Vermutlich dann also Atlantis-AP,
+  Gondel-AP etc?)
+- Kommt man da überall an kassenabrechnung.c137-prime.de und
+  Flurbocash (live) ran?
 
-3. Hosting, dein Vorschlag (a): Die Releases liegen dann hier:
-   https://github.com/pacodemant/kino-tagesabschluss/releases
-   Jedes enthält kassenabrechnung-web.zip mit dem fertigen Webordner
-   (index.html oben), gebaut für https://kassenabrechnung.c137-prime.de/.
-   Das erste stelle ich ein, sobald der Server so weit ist. Sag mir
-   dafür kurz Bescheid.
-   - Geht ein dringendes Update auch sofort statt erst nachts?
-   - Gibst du die neue Adresse in Flurbocash für CORS frei (Sandbox und
-     Live)? pacodemant.github.io bitte in der Sandbox zusätzlich
-     freigegeben lassen, dort teste ich neue Versionen.
-   - index.html, flutter_bootstrap.js und main.dart.js bitte mit
-     "Cache-Control: no-cache" ausliefern.
+Hosting (dein Vorschlag a)
+- Releases kommen hierhin:
+  https://github.com/pacodemant/kino-tagesabschluss/releases
+- Drin ist immer kassenabrechnung-web.zip: fertiger Webordner,
+  index.html oben, gebaut für https://kassenabrechnung.c137-prime.de/
+- Noch ist da nichts. Sag Bescheid, wenn der Server steht, dann lade
+  ich das erste ZIP hoch
+- index.html, flutter_bootstrap.js und main.dart.js bitte mit
+  "Cache-Control: no-cache" ausliefern
+- Gehen dringende Updates auch sofort oder immer erst nachts?
 
-4. Smartphones für AT und CO: Wann sind sie da? Das Modell ist egal,
-   Hauptsache, die Kamera ist gut. Bekommt die SB auch ein neues?
+Handys
+- Wann wären die neuen Smartphones da? Kriegt die SB auch ein neues?
 
-5. Termin: Können wir den Start vom 4.1. auf Montag, den 11.1.2027
-   verschieben? Dann bräuchte ich 1 bis 3 bis etwa 4.1., damit ich die
-   Handys in Ruhe einrichten kann. Hast du am 12.1. kurz Zeit, mit mir in
-   Flurbocash nachzusehen, ob die ersten Abrechnungen vollständig
-   angekommen sind?
+Termin
+- Start um eine Woche schieben, vom 4.1. auf Mo, 11.1.?
+
+Gab es in der Vergangenheit eigentlich Fragen/Probleme mit den Daten,
+die an die Sandbox gingen?
 
 LG . Paco

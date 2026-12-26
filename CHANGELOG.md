@@ -9,6 +9,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 541c: Nur Doku: gesendete Mail an Yannick (26.12.) im Wortlaut,
+  Projektstand und Übergabe für die zwei Repos.
+
 - Run 541b: Geräte-Nr. der Terminals wird vorerst nicht gebraucht
   (Paco), einrichtungstexte.py meldet sie nicht mehr als fehlend.
   Entwurf der neuen Mail an Yannick, mit der Frage nach dem WLAN je

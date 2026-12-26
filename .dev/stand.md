@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 26.12.2026 · Run 541b · gepflegt von Claude Code
+Stand: 26.12.2026 · Run 541c · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -78,9 +78,6 @@ bis 3.1.
 
 ## ▶ Was ich von dir brauche
 
-- **Mail an Yannick abschicken** (neu 26.12.): Entwurf in
-  .dev/flurbocash stuff/mail_yannick_2026-12-26.md, ersetzt die
-  verlegte vom 4.12.
 - **Android-Test Tastatur** (neu 17.12.): Auf dem SB-Handy in der
   GitHub-Version ein Feld einmal antippen und "Weiter" tippen.
   Geht die Tastatur jeweils sofort auf? (Hintergrund: Verlauf
@@ -94,7 +91,8 @@ bis 3.1.
   > Admin > TIDs, der Haken muss bei der TID mit Endziffer VIER
   sitzen (nicht sieben).
 
-1. **GitHub Pro abschließen** (entschieden 2.12., Paco richtet ein).
+1. **GitHub Pro abschließen** (entschieden 2.12.; entfällt, wenn die
+   zwei Repos kommen, siehe unten).
    Spätestens bevor das Repo privat wird (Phase 3, Januar); vorher
    kostet es nur Geld. Danach in den Repo-Einstellungen prüfen, dass
    Pages weiterläuft (Claude prüft mit).
@@ -110,8 +108,9 @@ bis 3.1.
   Run-Nummer in Klammern, z. B. "1.0.0(r540)". Dabei anpassen:
   AppVersion.text, AGENTS.md (Format), release.yml ("Version lesen"
   erwartet "Web App X · rNNN").
-- **Zwei Repos (Paco hat am 26.12. zugestimmt), als Nächstes, gern
-  noch am 26.12.:** Code in ein privates Repo, zweites öffentliches Repo nur
+- **Zwei Repos (Paco hat am 26.12. zugestimmt), startet Paco in neuer
+  Session:** Zuerst nur den Ablauf aufschreiben, noch nichts umstellen.
+  Code in ein privates Repo, zweites öffentliches Repo nur
   mit fertiger App (Pages) und ZIP-Releases, unter dem alten Namen
   kino-tagesabschluss, damit alle Links bleiben. Kein Pro, kein
   Leseschlüssel für Yannick nötig. Vorher Ablauf mit Paco durchgehen
@@ -127,15 +126,20 @@ bis 3.1.
 
 ## ▶ Wir warten auf
 
-- Yannick: Live-URL von Flurbocash, WLAN-Namen + Passwörter je
-  Standort, Antwort auf Pacos Wunsch, den Start um eine
-  Woche zu verschieben (stand in der gesendeten Mail vom 4.12.),
-  Server kassenabrechnung.c137-prime.de, CORS-Freigabe,
-  Termin der Handys AT/CO (Modell egal, Paco 26.12.), Termin 5.1. (alles in der neuen Mail,
-  Entwurf 26.12., noch nicht gesendet)
-- Smartphones für AT und CO: Modell und Termin unbekannt.
-- Mail an Yannick vom 4.12. im Wortlaut: .dev/flurbocash stuff/
-  mail_yannick_2026-12-04.md
+- Yannick, Antwort auf Pacos Mail vom 26.12. (Wortlaut:
+  .dev/flurbocash stuff/mail_yannick_2026-12-26.md):
+  - Live-URL von Flurbocash
+  - CORS für kassenabrechnung.c137-prime.de. Die Mail nennt nicht
+    ausdrücklich Sandbox UND live; bei der Antwort nachsehen, für den
+    Testversand vor dem Start brauchen wir auch die Sandbox.
+  - WLAN-Namen + Passwörter AT, CO, GO, BT und ob Server und FC (live)
+    von dort erreichbar sind
+  - Server kassenabrechnung.c137-prime.de, no-cache, Updates sofort?
+  - Termin der neuen Smartphones (AT, CO, evtl. SB)
+  - Start 11.1. statt 4.1.? (bis zur Antwort gilt der 4.1.)
+  - Gab es Fragen/Probleme mit den Sandbox-Daten?
+- Noch nicht gefragt: gemeinsame Prüfung in FC am Tag nach dem Start
+  (5.1. bzw. 12.1.).
 
 ## ▶ Weitere offene Fäden (nicht App-Code)
 
@@ -205,6 +209,7 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 26.12. Paco hat die neue Mail an Yannick geschickt (14:43).
 - 26.12. Run 541b: Paco: Geräte-Nr. vorerst egal, außer Yannick sagt
   etwas anderes. "Schauburg-AP" ist nur für die SB sicher, die anderen
   WLAN-Namen kennt Paco nicht -> Frage in der neuen Mail an Yannick.
