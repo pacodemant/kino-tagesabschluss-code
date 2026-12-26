@@ -1,7 +1,8 @@
 # Ablauf: Zwei GitHub-Repos
 
-Stand: 26.12.2026. Nur der Plan, umgestellt ist noch nichts.
-Los geht es erst nach Pacos "go".
+Stand: 26.12.2026. Schritt 1 läuft, Punkte 1 und 4 sind erledigt
+(Run 542). Als Nächstes: Punkte 2 und 3 (Paco). Umgeschaltet ist noch
+nichts, Schritt 2 braucht ein eigenes "go".
 
 ## Ziel
 

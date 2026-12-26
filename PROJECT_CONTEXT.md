@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.194 · Run 541d
+Version: 0.9.195 · Run 542
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,8 +158,12 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 541)
+## Laufender Entwicklungsstand (Run 542)
 
+- Run 542: deploy.yml legt die fertige Seite zusätzlich ins öffentliche
+  Repo kino-tagesabschluss-neu (Job "app-repo", Branch gh-pages),
+  release.yml legt Releases dort an. Beides braucht das Secret
+  VEROEFFENTLICHEN_TOKEN; fehlt es, wird der Job übersprungen.
 - Run 541: Kino.fcLocationIdLive für alle fünf Standorte gesetzt (SB 1,
   GO 2, AT 3, BT 4, CO 5). SystemAnzeige.testbetrieb gilt auch bei
   aktivem Dev-Modus (nur Farbe). EinrichtungImport.wlanName: optionale

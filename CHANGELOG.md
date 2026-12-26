@@ -9,6 +9,12 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 542: Vorbereitung für zwei GitHub-Repos: deploy.yml legt die
+  fertige App zusätzlich ins neue öffentliche Repo
+  kino-tagesabschluss-neu, release.yml legt Releases dort an. Beides
+  erst wirksam, wenn der Schlüssel VEROEFFENTLICHEN_TOKEN hinterlegt
+  ist. An den heutigen Links ändert sich nichts.
+
 - Run 541d: Nur Doku: Ablauf für die Umstellung auf zwei GitHub-Repos
   (.dev/zwei_repos_ablauf.md), noch nichts umgestellt.
 

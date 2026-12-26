@@ -31,7 +31,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.version.outputs.tag }}
-      sha: ${{ steps.version.outputs.sha }}
     steps:
       - name: Nur aus live veröffentlichen
         if: ${{ inputs.veroeffentlichen && inputs.quelle != 'live' }}
@@ -50,7 +49,6 @@ jobs:
           TAG=$(sed -nE "s/.*'Web App ([0-9.]+) · (r[0-9a-z]+)'.*/v\1-\2/p" lib/config/app_version.dart)
           test -n "$TAG"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - uses: subosito/flutter-action@v2
         with:
@@ -79,16 +77,18 @@ jobs:
     if: ${{ inputs.veroeffentlichen }}
     needs: bauen
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    permissions: {}
+    env:
+      # Run 542: Releases liegen im öffentlichen App-Repo, nicht hier.
+      ZIEL: pacodemant/kino-tagesabschluss-neu
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: kassenabrechnung-web
       - name: Release anlegen
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.VEROEFFENTLICHEN_TOKEN }}
           TAG: ${{ needs.bauen.outputs.tag }}
-          SHA: ${{ needs.bauen.outputs.sha }}
         run: |
-          gh release create "$TAG" kassenabrechnung-web.zip --repo "$GITHUB_REPOSITORY" --target "$SHA" --title "Kassenabrechnung $TAG" --notes "Fertiger Webordner für https://kassenabrechnung.c137-prime.de/ (index.html liegt oben im ZIP)."
+          test -n "$GH_TOKEN" || { echo "VEROEFFENTLICHEN_TOKEN fehlt."; exit 1; }
+          gh release create "$TAG" kassenabrechnung-web.zip --repo "$ZIEL" --title "Kassenabrechnung $TAG" --notes "Fertiger Webordner für https://kassenabrechnung.c137-prime.de/ (index.html liegt oben im ZIP)."

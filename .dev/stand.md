@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 26.12.2026 · Run 541d · gepflegt von Claude Code
+Stand: 26.12.2026 · Run 542 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -109,7 +109,10 @@ bis 3.1.
   AppVersion.text, AGENTS.md (Format), release.yml ("Version lesen"
   erwartet "Web App X · rNNN").
 - **Zwei Repos (Paco hat am 26.12. zugestimmt):** Ablauf steht in
-  .dev/zwei_repos_ablauf.md, wartet auf Pacos "go" für Schritt 1.
+  .dev/zwei_repos_ablauf.md. Schritt 1 läuft (go 26.12.): Repo
+  kino-tagesabschluss-neu, Pages und Bauabläufe sind da, es fehlt
+  Pacos Schlüssel (Schritt 1, Punkte 2 und 3). Danach deploy.yml neu
+  starten und prüfen. Schritt 2 (Umschalten) braucht ein eigenes "go".
   Umstellen vor dem ersten Release für Yannicks Server.
   Code in ein privates Repo, zweites öffentliches Repo nur
   mit fertiger App (Pages) und ZIP-Releases, unter dem alten Namen
@@ -210,6 +213,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 26.12. Run 542: Zwei Repos, Schritt 1: öffentliches Repo
+  kino-tagesabschluss-neu angelegt, Bauabläufe angepasst. Wartet auf
+  Pacos Zugriffsschlüssel.
 - 26.12. Run 541d: Ablauf für die zwei GitHub-Repos aufgeschrieben
   (.dev/zwei_repos_ablauf.md). Noch nichts umgestellt.
 - 26.12. Paco hat die neue Mail an Yannick geschickt (14:43).
