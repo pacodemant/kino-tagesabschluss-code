@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 26.12.2026 · Run 541c · gepflegt von Claude Code
+Stand: 26.12.2026 · Run 541d · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -108,8 +108,9 @@ bis 3.1.
   Run-Nummer in Klammern, z. B. "1.0.0(r540)". Dabei anpassen:
   AppVersion.text, AGENTS.md (Format), release.yml ("Version lesen"
   erwartet "Web App X · rNNN").
-- **Zwei Repos (Paco hat am 26.12. zugestimmt), startet Paco in neuer
-  Session:** Zuerst nur den Ablauf aufschreiben, noch nichts umstellen.
+- **Zwei Repos (Paco hat am 26.12. zugestimmt):** Ablauf steht in
+  .dev/zwei_repos_ablauf.md, wartet auf Pacos "go" für Schritt 1.
+  Umstellen vor dem ersten Release für Yannicks Server.
   Code in ein privates Repo, zweites öffentliches Repo nur
   mit fertiger App (Pages) und ZIP-Releases, unter dem alten Namen
   kino-tagesabschluss, damit alle Links bleiben. Kein Pro, kein
@@ -209,6 +210,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 26.12. Run 541d: Ablauf für die zwei GitHub-Repos aufgeschrieben
+  (.dev/zwei_repos_ablauf.md). Noch nichts umgestellt.
 - 26.12. Paco hat die neue Mail an Yannick geschickt (14:43).
 - 26.12. Run 541b: Paco: Geräte-Nr. vorerst egal, außer Yannick sagt
   etwas anderes. "Schauburg-AP" ist nur für die SB sicher, die anderen

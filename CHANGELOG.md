@@ -9,6 +9,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 541d: Nur Doku: Ablauf für die Umstellung auf zwei GitHub-Repos
+  (.dev/zwei_repos_ablauf.md), noch nichts umgestellt.
+
 - Run 541c: Nur Doku: gesendete Mail an Yannick (26.12.) im Wortlaut,
   Projektstand und Übergabe für die zwei Repos.
 
