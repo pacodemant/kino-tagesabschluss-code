@@ -9,6 +9,13 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 540: Test-App wird mit Flutter 3.50.1 gebaut (vorher 3.44.0).
+  Grund: Auf dem iPhone mit iOS 27 reagierte die App nach langem Drücken
+  in ein Feld nicht mehr, teils blieb die Lupe stehen (Flutter-Fehler
+  #188781, behoben ab 3.47). Live-App bleibt bis zum Test bei 3.44.0.
+  Außerdem: Fragenlisten an Yannick (fragen_yannick*.md) nicht mehr im
+  Repo, nur noch lokal.
+
 - Run 539: Test und Live im Verlauf getrennt. Jeder Eintrag merkt sich
   sein System (neues Feld fcSystem; ältere Einträge zählen als Test).
   Steht das Kino auf Live, tragen Test-Einträge das Badge "Test" und
@@ -476,7 +483,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   fragen_yannick.md und fragen_yannick_nov3mi.md eingebunden.
 
 - Run 506c: Nur Doku. fragen_yannick_nov3mi.md: die lockeren Fragen
-  9.1 (Stufenlicht), 6.6 (Schlafstörungen) und 9.2 (Cineville) als
+  9.1 (Stufenlicht), 6.6 (persönlich) und 9.2 (Cineville) als
   Gesprächseinstieg nach oben gezogen (Inhaltsliste und Fragenteil).
 
 - Run 506b: Nur Doku. Frage 2.9 (Trinkgeld) in fragen_yannick.md und

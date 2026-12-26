@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 25.12.2026 · Run 539 · gepflegt von Claude Code
+Stand: 26.12.2026 · Run 540 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -100,11 +100,6 @@ bis 3.1.
 3. **Audit-Fixes auf dem iPhone testen** (Runs ab 525, lokal, nicht
    gepusht). Testschritte stehen im jeweiligen Bericht. Danach sagst
    du "push", und ich lade alles auf einmal hoch.
-4. **Persönliche Frage 6.6 im öffentlichen Repo** (gefunden 4.12.
-   beim Sessions-Aufräumen): Gesundheitsangabe steht seit Run 504
-   (3.11.) in fragen_yannick.md + fragen_yannick_nov3mi.md auf GitHub.
-   Entscheidung: neutral umformulieren ("go 6.6") oder lassen bis
-   Repo privat. Historie bleibt bis zum Privatmachen sichtbar.
 
 ## ▶ Was ich als Nächstes mache
 
@@ -195,6 +190,14 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 26.12. Run 540: Test-App mit Flutter 3.50.1. Paco meldete (r524f2,
+  iPhone): nach einer Weile reagiert nichts mehr, Lupe bleibt stehen =
+  Flutter-Fehler #188781 (nur iOS 27). Offen: Pacos iPhone-Test, dazu
+  eine komplette Abrechnung auf Android vor der Live-Freigabe. Bei der
+  Freigabe auch deploy.yml für die Live-App auf 3.50.1 stellen.
+  fragen_yannick*.md aus dem Repo genommen (Persönliches), liegen nur
+  noch lokal; alte Fassungen bleiben in der Historie, bis das Repo
+  privat ist.
 - 25.12. spät: Run 538 (release.yml, Probelauf auf GitHub erfolgreich,
   NICHTS veröffentlicht) und Run 539 (Verlauf trennt Test/Live, Warnung
   bei Testbetrieb in der Live-App, Audit D1 erledigt). Nur in der

@@ -44,7 +44,10 @@ jobs:
           ref: live
           path: live-app
 
-      - name: Setup Flutter
+      # Run 540: Zwei Flutter-Versionen, bis die neue am Smartphone getestet
+      # ist. Beim Freigeben von "live" hier auf die Version der Test-App
+      # stellen (release.yml baut schon damit).
+      - name: Setup Flutter für die Live-App
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.44.0'
@@ -55,12 +58,22 @@ jobs:
         # --no-web-resources-cdn: Grafik-Engine (CanvasKit) in den Build
         # packen statt von www.gstatic.com (Google) zu laden (Run 518).
         run: |
+          flutter --version | grep 'Flutter 3.44.0 '
           flutter pub get
           flutter build web --release --no-web-resources-cdn --base-href /kino-tagesabschluss/
+
+      # Ab 3.47 behebt Flutter, dass die App auf dem iPhone (iOS 27) nach
+      # langem Drücken in ein Feld nicht mehr reagiert (flutter #188781).
+      - name: Setup Flutter für die Test-App
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: 'stable'
 
       - name: Build Test-App
         working-directory: test-app
         run: |
+          flutter --version | grep 'Flutter 3.50.1 '
           flutter pub get
           flutter build web --release --no-web-resources-cdn --base-href /kino-tagesabschluss/test/ --dart-define=TEST_APP=true
           python3 scripts/test_app_kennzeichnen.py build/web

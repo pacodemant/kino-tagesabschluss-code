@@ -53,5 +53,8 @@ macos/Podfile.lock
 secrets/
 secrets/*
 
+# Fragenlisten an Yannick: enthalten Persönliches, nur lokal (Run 540)
+.dev/flurbocash stuff/fragen_yannick*.md
+
 # Erzeugte Anleitungs-PDFs (aus scripts/anleitung/ neu erzeugbar)
 .dev/anleitung/*.pdf

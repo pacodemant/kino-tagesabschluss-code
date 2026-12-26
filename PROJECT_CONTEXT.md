@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.192 · Run 539
+Version: 0.9.193 · Run 540
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,10 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 539)
+## Laufender Entwicklungsstand (Run 540)
+
+- Run 540: deploy.yml baut die Test-App mit Flutter 3.50.1, die Live-App
+  vorerst weiter mit 3.44.0; release.yml mit 3.50.1.
 
 - Run 539: TagesabschlussFinal.fcSystem ('sandbox'/'live', null = alt,
   zählt als Test), gesetzt im LokalerSpeicher beim Speichern und beim
