@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 26.12.2026 · Run 541 · gepflegt von Claude Code
+Stand: 26.12.2026 · Run 541a · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -78,6 +78,10 @@ bis 3.1.
 
 ## ▶ Was ich von dir brauche
 
+- **Geräte-Nr. der Terminals** (neu 26.12.): welche Nummer klebt auf
+  welcher TID? Zuerst SB (3), AT, CO. Claude trägt sie in
+  secrets/einrichtungsdaten.md ein ("TID Nr. 2") und erzeugt die
+  QR-Codes neu, dann muss sie niemand mehr eintippen.
 - **Android-Test Tastatur** (neu 17.12.): Auf dem SB-Handy in der
   GitHub-Version ein Feld einmal antippen und "Weiter" tippen.
   Geht die Tastatur jeweils sofort auf? (Hintergrund: Verlauf
@@ -202,6 +206,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 26.12. Run 541a: Einrichtungstexte können die Geräte-Nr. enthalten
+  (Paco: soll automatisch kommen). Die Nummern selbst fehlen noch. BT
+  hat zwei Terminals (Paco), vier Zeilen in der App bleiben.
 - 26.12. Run 541 ("go 541 mit WLAN-Name"): Live-IDs aller Standorte in
   der App, orange auch bei Dev-Modus, Zeile "WLAN-Name" in den
   Einrichtungstexten (nur Anzeige). Geprüft: Test- und Live-Daten sind

@@ -24,7 +24,8 @@ class Kino {
   final int maxAbrechnungenProTag;
 
   /// Anzahl Kartenterminals am Standort = Zeilen der Einstellungs-Kachel
-  /// "TIDs" (Run 490, Stand Paco 2026-10-16). BT/GO noch unklar -> 4.
+  /// "TIDs" (Run 490, Stand Paco 2026-10-16). GO noch unklar -> 4. BT hat
+  /// zwei (Paco 26.12.), die freien Zeilen bleiben als Reserve.
   /// Die TIDs selbst stehen nur in den Geräte-Einstellungen.
   final int anzahlTerminals;
 

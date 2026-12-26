@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 541a: einrichtungstexte.py übernimmt die Geräte-Nr. der Terminals
+  in Text und QR-Code, sobald sie in den Daten hinter der TID steht
+  ("99000001 Nr. 2"), und meldet fehlende. Die App konnte die Nr. schon
+  einlesen. BT hat zwei Terminals, die vier Eingabezeilen bleiben.
+
 - Run 541: (1) Live-location_ids aller Standorte in kino.dart (SB 1,
   GO 2, AT 3, BT 4, CO 5; GO stand falsch auf 3). Das Feld in den
   Einstellungen kann leer bleiben. (2) Kopfzeile und Figuren sind auch

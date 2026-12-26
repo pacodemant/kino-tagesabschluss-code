@@ -57,7 +57,8 @@ eigene PIN festlegen (steht in secrets/einrichtungsdaten.md).
 - [ ] **Belegscan → Anthropic API-Key**: eintragen (von Paco, ein Key
       für alle Standorte). Einfügen statt tippen.
 - [ ] **TIDs**: alle Kartenterminals des Standorts (SB 3, AT 1, CO 1),
-      jeweils **Nr.** wie auf dem Gerät, **KK** anhaken, wenn das Gerät
+      jeweils **Nr.** wie auf dem Gerät (kommt mit dem QR-Code, sobald
+      sie in secrets/einrichtungsdaten.md steht), **KK** anhaken, wenn das Gerät
       an der Kinokasse hängt.
 - [ ] **Wechselgeldbestand**: Sollwert des Standorts eintragen.
 - [ ] **Dev-Modus (Auto-Fill)**: aus.

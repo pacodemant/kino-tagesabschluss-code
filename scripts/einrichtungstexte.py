@@ -62,6 +62,24 @@ def key(text, anfang):
     return treffer[0] if treffer else ""
 
 
+def terminals(zeilen):
+    """TIDs wie im Einrichtungstext, z. B. '99000001 Nr. 2 KK'.
+
+    Die Nr. (Aufkleber am Gerät) steht in den Daten direkt hinter der TID:
+    '| TID neu, Bistro | 99000001 Nr. 2 |'. Fehlt sie, bleibt sie weg.
+    """
+    ergebnis = []
+    for feld, inhalt in zeilen:
+        if not feld.startswith("TID neu"):
+            continue
+        kk = " KK" if re.search(r"\bKK\b", feld) else ""
+        for tid, nr in re.findall(
+            r"\b(\d{8})\b(?:\s+Nr\.\s*(\d)(?!\d))?", inhalt
+        ):
+            ergebnis.append(f"{tid}{f' Nr. {nr}' if nr else ''}{kk}")
+    return ergebnis
+
+
 def schreibe(pfad, inhalt):
     """Nur für den eigenen Benutzer lesbar anlegen."""
     if pfad.exists():
@@ -96,11 +114,10 @@ def main():
             a for a in abschnitte if f"({kuerzel})" in a.splitlines()[0]
         )
         tab = tabelle(abschnitt)
-        tids = []
-        for feld, inhalt in tab:
-            if feld.startswith("TID neu"):
-                kk = " KK" if re.search(r"\bKK\b", feld) else ""
-                tids += [f"{t}{kk}" for t in re.findall(r"\b\d{8}\b", inhalt)]
+        tids = terminals(tab)
+        ohne_nr = [t[:8] for t in tids if " Nr. " not in t]
+        if ohne_nr:
+            print(f"{kuerzel}: Geräte-Nr. fehlt noch bei {', '.join(ohne_nr)}")
         wechselgeld = re.search(
             r"[\d.]+,\d{2}", wert(tab, "Wechselgeld-Soll")
         )
