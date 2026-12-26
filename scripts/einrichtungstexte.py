@@ -129,9 +129,10 @@ def main():
                 del angaben["Wechselgeld"]
             fehlt = [feld for feld, inhalt in angaben.items() if not inhalt]
             name = f"{kuerzel}_{system.lower()}"
-            if fehlt:
-                print(f"{name}: nicht erzeugt, es fehlt: {', '.join(fehlt)}")
-                continue
+            # Fehlendes deutlich markieren. Die App lehnt solche Texte ab,
+            # deshalb gibt es dafür auch keinen QR-Code.
+            for feld in fehlt:
+                angaben[feld] = "FEHLT"
             zeilen = [
                 "KASSENABRECHNUNG EINRICHTUNG 1",
                 f"Standort: {kuerzel}",
@@ -143,7 +144,12 @@ def main():
             zeilen.append("ENDE")
             txt = ZIEL / f"{name}.txt"
             schreibe(txt, "\n".join(zeilen) + "\n")
-            qr_ok = qr(txt, ZIEL / f"{name}.png")
+            png = ZIEL / f"{name}.png"
+            if fehlt:
+                png.unlink(missing_ok=True)
+                print(f"{name}: UNVOLLSTÄNDIG, FEHLT: {', '.join(fehlt)}")
+                continue
+            qr_ok = qr(txt, png)
             print(
                 f"{name}: erzeugt, {len(tids)} TID(s), "
                 f"{sum(t.endswith('KK') for t in tids)} mit KK, "

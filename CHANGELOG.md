@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 540b: einrichtungstexte.py schreibt auch unvollständige Texte und
+  markiert Fehlendes mit "FEHLT" (dann ohne QR-Code). Übergabe für Run
+  541 in stand.md.
+
 - Run 540a: scripts/einrichtungstexte.py erzeugt die Einrichtungstexte
   jetzt auch für GO und BT (ohne Wechselgeld).
 

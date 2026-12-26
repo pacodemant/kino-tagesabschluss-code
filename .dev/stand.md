@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 26.12.2026 · Run 540a · gepflegt von Claude Code
+Stand: 26.12.2026 · Run 540b · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -103,6 +103,26 @@ bis 3.1.
 
 ## ▶ Was ich als Nächstes mache
 
+- **Run 541 (Paco startet ihn in neuer Session mit "go 541"):**
+  1. kino.dart: Live-IDs SB 1, GO 2 (statt 3), AT 3, BT 4, CO 5.
+     Achtung: Die Live-ID fehlt dann nie mehr als Einrichtungspunkt,
+     Tests in geraete_einrichtung_test.dart anpassen.
+  2. Live-App: Kopfzeile + Figuren auch orange, wenn der Dev-Modus an
+     ist (bisher nur bei System Test; SystemAnzeige.fuerKino). App-Symbol
+     bleibt rot. Beim Umschalten des Dev-Modus sofort nachziehen.
+  3. Daten für beide Modi in Test- UND Live-App eintragbar: gibt es
+     seit Run 537, nur prüfen. Umschalten auf Live bleibt in der
+     Test-App gesperrt (Yannick: keine Tests live), außer Paco sagt es
+     anders.
+- **Version bei der Live-Stellung (Paco 26.12.):** springt auf 1.0.0,
+  Run-Nummer in Klammern, z. B. "1.0.0(r540)". Dabei anpassen:
+  AppVersion.text, AGENTS.md (Format), release.yml ("Version lesen"
+  erwartet "Web App X · rNNN").
+- **Repo privat ohne Pro (Vorschlag 26.12., Entscheidung Paco offen):**
+  Code in ein privates Repo, zweites öffentliches Repo nur mit fertiger
+  App (Pages) und ZIP-Releases, unter dem alten Namen
+  kino-tagesabschluss, damit alle Links bleiben. Yannick bräuchte dann
+  keinen Leseschlüssel, Pro wäre unnötig.
 - Fahrplan oben abarbeiten; jetzt: Anleitung nach deinem
   Gegenlesen fertig machen (Screenshots).
 - Paket V4: A3, A6, A1, B1 fertig (lokal). Wartet auf Pacos
@@ -112,10 +132,11 @@ bis 3.1.
 
 ## ▶ Wir warten auf
 
-- Yannick: Live-URL, Antwort auf Pacos Wunsch, den Start um eine
+- Yannick: Live-URL von Flurbocash, WLAN-Namen + Passwörter je
+  Standort, Antwort auf Pacos Wunsch, den Start um eine
   Woche zu verschieben (stand in der gesendeten Mail vom 4.12.),
   Server kassenabrechnung.c137-prime.de, CORS-Freigabe,
-  Handy-Modelle, Termin 5.1. (Yannick hat die Mail vom 4.12. verlegt,
+  Termin der Handys AT/CO (Modell egal, Paco 26.12.), Termin 5.1. (Yannick hat die Mail vom 4.12. verlegt,
   Paco muss sie neu schicken)
 - Smartphones für AT und CO: Modell und Termin unbekannt.
 - Mail an Yannick vom 4.12. im Wortlaut: .dev/flurbocash stuff/
