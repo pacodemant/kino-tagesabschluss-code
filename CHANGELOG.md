@@ -9,6 +9,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 540a: scripts/einrichtungstexte.py erzeugt die Einrichtungstexte
+  jetzt auch für GO und BT (ohne Wechselgeld).
+
 - Run 540: Test-App wird mit Flutter 3.50.1 gebaut (vorher 3.44.0).
   Grund: Auf dem iPhone mit iOS 27 reagierte die App nach langem Drücken
   in ein Feld nicht mehr, teils blieb die Lupe stehen (Flutter-Fehler

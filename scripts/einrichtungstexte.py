@@ -17,7 +17,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 QUELLE = WURZEL / "secrets" / "einrichtungsdaten.md"
 ZIEL = WURZEL / "secrets" / "einrichtung"
-STANDORTE = ["SB", "AT", "CO"]
+STANDORTE = ["SB", "AT", "CO", "GO", "BT"]
 
 QR_SWIFT = """
 import AppKit
@@ -124,6 +124,9 @@ def main():
                 "Wechselgeld": wechselgeld and wechselgeld.group(0),
                 "Anthropic-Key": anthropic,
             }
+            # GO und BT haben kein Wechselgeld ("Wechselgeld | nein").
+            if wert(tab, "Wechselgeld") == "nein":
+                del angaben["Wechselgeld"]
             fehlt = [feld for feld, inhalt in angaben.items() if not inhalt]
             name = f"{kuerzel}_{system.lower()}"
             if fehlt:

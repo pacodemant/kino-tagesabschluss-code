@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 26.12.2026 · Run 540 · gepflegt von Claude Code
+Stand: 26.12.2026 · Run 540a · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -112,10 +112,9 @@ bis 3.1.
 
 ## ▶ Wir warten auf
 
-- Yannick: Live-URL, Bestätigung location_id AT/GO (Widerspruch,
-  siehe Verlauf 25.12.), Antwort auf Pacos Wunsch, den Start um eine
+- Yannick: Live-URL, Antwort auf Pacos Wunsch, den Start um eine
   Woche zu verschieben (stand in der gesendeten Mail vom 4.12.),
-  Server kassenabrechnung.c137-prime.de, CORS-Freigabe, WLAN-Antwort,
+  Server kassenabrechnung.c137-prime.de, CORS-Freigabe,
   Handy-Modelle, Termin 5.1. (Yannick hat die Mail vom 4.12. verlegt,
   Paco muss sie neu schicken)
 - Smartphones für AT und CO: Modell und Termin unbekannt.
@@ -190,6 +189,13 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 26.12. Einrichtungsdaten zusammengeführt, Texte + QR-Codes für alle
+  fünf Standorte (Sandbox) neu erzeugt. Live-IDs bestätigt (Paco):
+  SB 1, GO 2, AT 3, BT 4, CO 5; kino.dart hat für GO noch 3 und für
+  SB/AT/BT keine (Vorschlag Run 541). WLAN-Frage an Yannick erledigt.
+  Kino-Anthropic-Key von Paco im AT ausprobiert. Achtung beim
+  Privatmachen des Repos: GitHub nimmt die Pages-Seite dabei offline,
+  sie muss danach (mit Pro) neu veröffentlicht werden.
 - 26.12. Run 540: Test-App mit Flutter 3.50.1. Paco meldete (r524f2,
   iPhone): nach einer Weile reagiert nichts mehr, Lupe bleibt stehen =
   Flutter-Fehler #188781 (nur iOS 27). Offen: Pacos iPhone-Test, dazu
