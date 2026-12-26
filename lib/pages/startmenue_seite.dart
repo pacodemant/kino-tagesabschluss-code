@@ -98,7 +98,8 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
   }
 
   Future<void> _ladeDaten() async {
-    // Kopfzeile orange, solange dieses Kino an die Sandbox sendet (Run 537).
+    // Kopfzeile orange, solange dieses Kino an die Sandbox sendet (Run 537)
+    // oder der Dev-Modus an ist (Run 541).
     unawaited(SystemAnzeige.fuerKino(kino.id));
     final List<TagesabschlussFinal> heutige =
         await LokalerSpeicher.ladeHeutigeFinaleTagesabschluesse(kino.id);

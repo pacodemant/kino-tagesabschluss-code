@@ -280,6 +280,7 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
 
   Future<void> _onDevModusGeaendert(bool wert) async {
     await DevModus.setzen(wert);
+    await SystemAnzeige.fuerKino(_aktiveKinoId);
     if (!mounted) return;
     setState(() => _devModusAktiv = wert);
   }

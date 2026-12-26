@@ -66,6 +66,30 @@ void main() {
     expect(SystemAnzeige.testbetrieb.value, isTrue);
   });
 
+  testWidgets('Dev-Modus färbt auch im Livesystem orange (Run 541)', (
+    WidgetTester tester,
+  ) async {
+    final SharedPreferences s = await oeffne(tester);
+    await tester.tap(find.text('Live'));
+    await tester.pumpAndSettle();
+    expect(SystemAnzeige.testbetrieb.value, isFalse);
+
+    final Finder schalter = find.widgetWithText(
+      SwitchListTile,
+      'Dev-Modus (Auto-Fill)',
+    );
+    await tester.tap(schalter);
+    await tester.pumpAndSettle();
+    expect(SystemAnzeige.testbetrieb.value, isTrue);
+    // Nur die Farbe: gesendet wird weiter ans Livesystem.
+    expect(await ApiUploadService.ladeLiveModus('kino_01'), isTrue);
+
+    await tester.tap(schalter);
+    await tester.pumpAndSettle();
+    expect(s.getBool('dev_modus_aktiv'), isFalse);
+    expect(SystemAnzeige.testbetrieb.value, isFalse);
+  });
+
   testWidgets('Eingabe bei Live lässt die Test-Daten unberührt', (
     WidgetTester tester,
   ) async {

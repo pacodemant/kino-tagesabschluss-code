@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 26.12.2026 · Run 540b · gepflegt von Claude Code
+Stand: 26.12.2026 · Run 541 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -103,26 +103,18 @@ bis 3.1.
 
 ## ▶ Was ich als Nächstes mache
 
-- **Run 541 (Paco startet ihn in neuer Session mit "go 541"):**
-  1. kino.dart: Live-IDs SB 1, GO 2 (statt 3), AT 3, BT 4, CO 5.
-     Achtung: Die Live-ID fehlt dann nie mehr als Einrichtungspunkt,
-     Tests in geraete_einrichtung_test.dart anpassen.
-  2. Live-App: Kopfzeile + Figuren auch orange, wenn der Dev-Modus an
-     ist (bisher nur bei System Test; SystemAnzeige.fuerKino). App-Symbol
-     bleibt rot. Beim Umschalten des Dev-Modus sofort nachziehen.
-  3. Daten für beide Modi in Test- UND Live-App eintragbar: gibt es
-     seit Run 537, nur prüfen. Umschalten auf Live bleibt in der
-     Test-App gesperrt (Yannick: keine Tests live), außer Paco sagt es
-     anders.
 - **Version bei der Live-Stellung (Paco 26.12.):** springt auf 1.0.0,
   Run-Nummer in Klammern, z. B. "1.0.0(r540)". Dabei anpassen:
   AppVersion.text, AGENTS.md (Format), release.yml ("Version lesen"
   erwartet "Web App X · rNNN").
-- **Repo privat ohne Pro (Vorschlag 26.12., Entscheidung Paco offen):**
-  Code in ein privates Repo, zweites öffentliches Repo nur mit fertiger
-  App (Pages) und ZIP-Releases, unter dem alten Namen
-  kino-tagesabschluss, damit alle Links bleiben. Yannick bräuchte dann
-  keinen Leseschlüssel, Pro wäre unnötig.
+- **Zwei Repos (Paco hat am 26.12. zugestimmt), als Nächstes, gern
+  noch am 26.12.:** Code in ein privates Repo, zweites öffentliches Repo nur
+  mit fertiger App (Pages) und ZIP-Releases, unter dem alten Namen
+  kino-tagesabschluss, damit alle Links bleiben. Kein Pro, kein
+  Leseschlüssel für Yannick nötig. Vorher Ablauf mit Paco durchgehen
+  und "go" holen: Test- und Live-Link sind beim Umstellen kurz offline,
+  nicht während einer Schicht. deploy.yml/release.yml müssen dann ins
+  andere Repo veröffentlichen (Zugriffsschlüssel, Paco legt ihn an).
 - Fahrplan oben abarbeiten; jetzt: Anleitung nach deinem
   Gegenlesen fertig machen (Screenshots).
 - Paket V4: A3, A6, A1, B1 fertig (lokal). Wartet auf Pacos
@@ -210,6 +202,13 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 26.12. Run 541 ("go 541 mit WLAN-Name"): Live-IDs aller Standorte in
+  der App, orange auch bei Dev-Modus, Zeile "WLAN-Name" in den
+  Einrichtungstexten (nur Anzeige). Geprüft: Test- und Live-Daten sind
+  in beiden Apps eintragbar, Live bleibt in der Test-App gesperrt.
+  Offen: Pacos Test. WLAN-Name steht erst bei SB in
+  secrets/einrichtungsdaten.md, bei AT/CO/GO/BT "fehlt noch"; am 17.12.
+  hieß es, "Schauburg-AP" gelte überall (Frage an Paco).
 - 26.12. Einrichtungsdaten zusammengeführt, Texte + QR-Codes für alle
   fünf Standorte (Sandbox) neu erzeugt. Live-IDs bestätigt (Paco):
   SB 1, GO 2, AT 3, BT 4, CO 5; kino.dart hat für GO noch 3 und für

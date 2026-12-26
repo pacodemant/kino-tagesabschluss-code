@@ -23,6 +23,7 @@ TID: 99000001 KK
 TID: 99000002
 Wechselgeld: 1400,00
 Anthropic-Key: $antKey
+WLAN-Name: Kasse Test
 ENDE''';
 
 void main() {
@@ -77,6 +78,7 @@ void main() {
       expect(find.text('Schauburg (SB)'), findsOneWidget);
       expect(find.text('fck_erf…0001'), findsOneWidget);
       expect(find.text('sk-ant-…0002'), findsOneWidget);
+      expect(find.text('Kasse Test'), findsOneWidget);
       expect(find.textContaining('99000001 · KK'), findsOneWidget);
       expect(find.textContaining('Achtung'), findsNothing);
       expect(find.textContaining(fcKey), findsNothing);

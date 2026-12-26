@@ -105,6 +105,11 @@ def main():
             r"[\d.]+,\d{2}", wert(tab, "Wechselgeld-Soll")
         )
 
+        wlan = wert(tab, "WLAN-Name")
+        if not wlan or "fehlt" in wlan.lower():
+            wlan = ""
+            print(f"{kuerzel}: WLAN-Name fehlt noch, Zeile weggelassen")
+
         for system in ("Sandbox", "Live"):
             url = re.match(r"https://\S+", wert(gem_tab, f"FC-URL {system}"))
             loc = re.search(
@@ -141,6 +146,10 @@ def main():
             for feld, inhalt in angaben.items():
                 for eintrag in inhalt if isinstance(inhalt, list) else [inhalt]:
                     zeilen.append(f"{feld}: {eintrag}")
+            # Nur Information (Run 541). Fehlt der Name noch, entfällt die
+            # Zeile; der Text bleibt trotzdem brauchbar.
+            if wlan:
+                zeilen.append(f"WLAN-Name: {wlan}")
             zeilen.append("ENDE")
             txt = ZIEL / f"{name}.txt"
             schreibe(txt, "\n".join(zeilen) + "\n")

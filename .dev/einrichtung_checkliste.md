@@ -39,17 +39,19 @@ eigene PIN festlegen (steht in secrets/einrichtungsdaten.md).
       antippen, nie die Websuche (sonst gehen die Keys an die
       Suchmaschine), dann in das Feld einfügen.
       Füllt System (Test/Live), Upload-URL, location_id, API-Key, Anthropic-Key,
-      TIDs und Wechselgeldbestand. Diese Punkte unten dann nur noch
+      TIDs und Wechselgeldbestand. Der WLAN-Name wird nur angezeigt,
+      verbinden muss man von Hand. Diese Punkte unten dann nur noch
       nachsehen. Nicht per WhatsApp oder Mail verschicken (Zugangsdaten).
 - [ ] **Standort**: fest auf den Standort stellen (nicht "Alle").
 - [ ] **Flurbocash-Anbindung**: an.
 - [ ] **Umschalter "… sendet an"**: auf **Live**. Darunter muss stehen:
       "Abrechnungen gehen an das echte Flurbocash", die Kopfzeile wird
-      rot (orange = Test). Seit Run 537 stehen Test- und Live-Daten
+      rot (orange = Test oder Dev-Modus an). Seit Run 537 stehen Test- und Live-Daten
       untereinander, die nächsten drei Punkte gehören zu "Live-Daten".
 - [ ] **Upload-URL**: eintragen **(Yannick, fehlt noch)**.
-- [ ] **location_id**: eintragen (secrets/einrichtungsdaten.md). Bei CO steht
-      schon "Standard: 5", dann leer lassen.
+- [ ] **location_id**: leer lassen, der Standard ist seit Run 541
+      hinterlegt. Darunter muss stehen: SB "Standard: 1", AT
+      "Standard: 3", CO "Standard: 5".
 - [ ] **API-Key**: Live-Key dieses Standorts eintragen (ebenda).
       Das Feld zeigt nur Punkte, deshalb am besten einfügen statt tippen.
 - [ ] **Belegscan → Anthropic API-Key**: eintragen (von Paco, ein Key

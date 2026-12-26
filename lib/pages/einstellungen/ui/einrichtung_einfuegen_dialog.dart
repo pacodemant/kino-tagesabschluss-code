@@ -253,6 +253,9 @@ class _EinrichtungEinfuegenDialogState
           'Belegscan Anthropic API-Key',
           e.anthropicKey == null ? null : _gekuerzt(e.anthropicKey!),
         ),
+        // Nur zur Information, die App kann das WLAN nicht einstellen.
+        if (e.wlanName != null)
+          _zeile('WLAN der Kasse (am Handy von Hand verbinden)', e.wlanName),
       ],
     );
   }

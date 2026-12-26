@@ -66,10 +66,6 @@ void main() {
       ApiUploadService.apiKeyPrefKey('kino_01', live: true),
       'key',
     );
-    await speicher.setString(
-      ApiUploadService.locationIdPrefKey('kino_01', live: true),
-      '1',
-    );
 
     expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), isEmpty);
   });
@@ -120,7 +116,7 @@ void main() {
     expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), <String>[
       GeraeteEinrichtung.urlFehlt,
       GeraeteEinrichtung.apiKeyFehlt,
-      GeraeteEinrichtung.locationIdFehlt,
+      // Die Live-location_id kennt die App seit Run 541 selbst.
     ]);
   });
 }

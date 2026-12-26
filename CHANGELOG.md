@@ -9,6 +9,15 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 541: (1) Live-location_ids aller Standorte in kino.dart (SB 1,
+  GO 2, AT 3, BT 4, CO 5; GO stand falsch auf 3). Das Feld in den
+  Einstellungen kann leer bleiben. (2) Kopfzeile und Figuren sind auch
+  orange, wenn der Dev-Modus an ist, sofort beim Umschalten; am Versand
+  ändert sich nichts. (3) Einrichtungstexte dürfen eine Zeile
+  "WLAN-Name" enthalten: "Werte kontrollieren" zeigt sie an,
+  gespeichert wird sie nicht. Fehlt der Name in den Daten, lässt
+  einrichtungstexte.py die Zeile weg. Tests angepasst und ergänzt.
+
 - Run 540b: einrichtungstexte.py schreibt auch unvollständige Texte und
   markiert Fehlendes mit "FEHLT" (dann ohne QR-Code). Übergabe für Run
   541 in stand.md.

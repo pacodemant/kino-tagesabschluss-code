@@ -506,16 +506,16 @@ void main() {
       expect(id('kino_05', false), 4); // BT
       expect(id('kino_02', false), 5); // GO
       expect(id('kino_04', false), 6); // CO
-      expect(id('kino_02', true), 3);
+      // Live laut Mail vom 23.12.2026 (Run 541).
+      expect(id('kino_01', true), 1);
+      expect(id('kino_02', true), 2);
+      expect(id('kino_03', true), 3);
+      expect(id('kino_05', true), 4);
       expect(id('kino_04', true), 5);
-      expect(id('kino_01', true), isNull);
-      expect(id('kino_03', true), isNull);
-      expect(id('kino_05', true), isNull);
     });
 
     test('Override > Modell > null, ungültiger Override zählt nicht', () {
       final Kino? go = KinoRepository.nachId('kino_02');
-      final Kino? sb = KinoRepository.nachId('kino_01');
       expect(
         ApiUploadService.loeseLocationIdAuf(
           override: '9',
@@ -526,7 +526,7 @@ void main() {
       );
       expect(
         ApiUploadService.loeseLocationIdAuf(override: '', kino: go, live: true),
-        3,
+        2,
       );
       expect(
         ApiUploadService.loeseLocationIdAuf(
@@ -539,7 +539,7 @@ void main() {
       expect(
         ApiUploadService.loeseLocationIdAuf(
           override: null,
-          kino: sb,
+          kino: null,
           live: true,
         ),
         isNull,
@@ -548,11 +548,11 @@ void main() {
 
     test('Sandbox-Override wirkt im Livemodus nicht', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{
-        'flurbocash_location_id_kino_01': '1',
+        'flurbocash_location_id_kino_01': '9',
         ApiUploadService.liveModusPrefKey('kino_01'): true,
         ApiUploadService.liveModusPrefKey('kino_04'): true,
       });
-      expect(await ApiUploadService.ladeLocationId('kino_01'), isNull);
+      expect(await ApiUploadService.ladeLocationId('kino_01'), 1);
       expect(await ApiUploadService.ladeLocationId('kino_04'), 5);
 
       SharedPreferences.setMockInitialValues(<String, Object>{

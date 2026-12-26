@@ -7,7 +7,7 @@ import 'package:kino_bar_app/config/app_variante.dart';
 class AppVersion {
   const AppVersion._();
 
-  static const String text = 'Web App 0.9.193 · r540b';
+  static const String text = 'Web App 0.9.194 · r541';
 
   /// Anzeige auf Startmenü und Kinoauswahl; die Test-App nennt sich so.
   static String get anzeige => AppVariante.istTestApp

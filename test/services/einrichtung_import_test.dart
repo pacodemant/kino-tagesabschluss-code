@@ -24,6 +24,7 @@ const List<String> vollerText = <String>[
   'TID: 99000002',
   'Wechselgeld: 1.400,00',
   'Anthropic-Key: $antKey',
+  'WLAN-Name: Kasse Test: 1',
   'ENDE',
 ];
 
@@ -61,6 +62,11 @@ void main() {
       expect(e.terminals.last.kinokasse, isFalse);
       expect(e.wechselgeldCent, 140000);
       expect(e.anthropicKey, antKey);
+      expect(e.wlanName, 'Kasse Test: 1');
+    });
+
+    test('ohne WLAN-Name (Run 541)', () {
+      expect(EinrichtungImport.lese(mit('WLAN-Name', null)).wlanName, isNull);
     });
 
     test('Windows-Zeilenenden, Leerzeilen und Einrückung stören nicht', () {
@@ -130,6 +136,10 @@ void main() {
       'Angabe doppelt': (
         mit('location_id', 'location_id: 1\nlocation_id: 2'),
         'steht doppelt',
+      ),
+      'WLAN-Passwort gehört nicht hinein': (
+        mit('WLAN-Name', 'WLAN-Passwort: geheim'),
+        'nicht lesbar',
       ),
       'Angabe leer': (mit('Adresse', 'Adresse:'), 'ist leer'),
     };

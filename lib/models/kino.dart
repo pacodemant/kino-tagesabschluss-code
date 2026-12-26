@@ -31,19 +31,21 @@ class Kino {
   /// Flurbocash-location_id dieses Kinos in der Sandbox bzw. im
   /// Livesystem (Run 493). Die IDs sind in beiden Systemen verschieden
   /// und unabhängig von der App-internen [id]. Quelle: Yannick-Mails
-  /// 16.06.2026 (Sandbox SB/AT/BT) und 08.10.2026 (GO/CO). null = noch
-  /// nicht bekannt -> nur per Override in den Einstellungen nutzbar.
+  /// 16.06.2026 (Sandbox SB/AT/BT), 08.10.2026 (Sandbox GO/CO) und
+  /// 23.12.2026 (Live, alle fünf; von Paco am 26.12. bestätigt, GO ist
+  /// live 2, nicht 3). null = nicht bekannt -> nur per Override in den
+  /// Einstellungen nutzbar.
   final int? fcLocationIdSandbox;
   final int? fcLocationIdLive;
 }
 
 class KinoRepository {
   static const List<Kino> kinos = <Kino>[
-    Kino(id: 'kino_03', name: 'Atlantis',         kuerzel: 'AT', hatGetraenke: true, hatWechselgeld: true, hatBistro: true, anzahlTerminals: 1, fcLocationIdSandbox: 3),
-    Kino(id: 'kino_01', name: 'Schauburg',        kuerzel: 'SB', hatGetraenke: true, hatWechselgeld: true, hatBistro: true, anzahlTerminals: 3, fcLocationIdSandbox: 1),
+    Kino(id: 'kino_03', name: 'Atlantis',         kuerzel: 'AT', hatGetraenke: true, hatWechselgeld: true, hatBistro: true, anzahlTerminals: 1, fcLocationIdSandbox: 3, fcLocationIdLive: 3),
+    Kino(id: 'kino_01', name: 'Schauburg',        kuerzel: 'SB', hatGetraenke: true, hatWechselgeld: true, hatBistro: true, anzahlTerminals: 3, fcLocationIdSandbox: 1, fcLocationIdLive: 1),
     Kino(id: 'kino_04', name: 'Cinema Ostertor',  kuerzel: 'CO', hatGetraenke: true, hatWechselgeld: true, anzahlTerminals: 1, fcLocationIdSandbox: 6, fcLocationIdLive: 5),
-    Kino(id: 'kino_02', name: 'Gondel',           kuerzel: 'GO', hatBistro: true, fcLocationIdSandbox: 5, fcLocationIdLive: 3),
-    Kino(id: 'kino_05', name: 'Bar Tabak',        kuerzel: 'BT', hatBistro: true, maxAbrechnungenProTag: 2, fcLocationIdSandbox: 4),
+    Kino(id: 'kino_02', name: 'Gondel',           kuerzel: 'GO', hatBistro: true, fcLocationIdSandbox: 5, fcLocationIdLive: 2),
+    Kino(id: 'kino_05', name: 'Bar Tabak',        kuerzel: 'BT', hatBistro: true, maxAbrechnungenProTag: 2, fcLocationIdSandbox: 4, fcLocationIdLive: 4),
   ];
 
   static Kino? nachId(String id) {

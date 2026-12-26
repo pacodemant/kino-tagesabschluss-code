@@ -35,7 +35,11 @@ class EinrichtungFehler implements Exception {
 ///     TID: 99000001 Nr. 1 KK
 ///     Wechselgeld: 1400,00
 ///     Anthropic-Key: sk-ant-…
+///     WLAN-Name: …
 ///     ENDE
+///
+/// Der WLAN-Name (Run 541) wird nur angezeigt und nicht gespeichert:
+/// Verbinden muss man das Handy von Hand. Das Passwort gehört nicht dazu.
 class EinrichtungImport {
   const EinrichtungImport({
     required this.kino,
@@ -46,6 +50,7 @@ class EinrichtungImport {
     this.terminals = const <TerminalEintrag>[],
     this.wechselgeldCent,
     this.anthropicKey,
+    this.wlanName,
   });
 
   static const String kopfzeile = 'KASSENABRECHNUNG EINRICHTUNG 1';
@@ -63,6 +68,7 @@ class EinrichtungImport {
   final List<TerminalEintrag> terminals;
   final int? wechselgeldCent;
   final String? anthropicKey;
+  final String? wlanName;
 
   /// Liest und prüft [text] vollständig. Wirft [EinrichtungFehler] beim
   /// ersten Problem; es gibt keine teilweise gelesenen Ergebnisse.
@@ -119,6 +125,7 @@ class EinrichtungImport {
       terminals: _pruefeTerminals(terminals),
       wechselgeldCent: _leseWechselgeld(werte['Wechselgeld']),
       anthropicKey: _leseAnthropicKey(werte['Anthropic-Key']),
+      wlanName: werte['WLAN-Name'],
     );
   }
 
@@ -130,6 +137,7 @@ class EinrichtungImport {
     'location_id',
     'Wechselgeld',
     'Anthropic-Key',
+    'WLAN-Name',
   };
 
   static Kino _leseKino(String? wert) {

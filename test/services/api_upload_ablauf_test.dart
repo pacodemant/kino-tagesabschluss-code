@@ -453,17 +453,20 @@ void main() {
     );
   });
 
-  test('Livemodus SB ohne Live-location_id → Abbruch mit Hinweis', () async {
+  test('Kino ohne bekannte Live-location_id → Abbruch mit Hinweis', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{
       ApiUploadService.uploadUrlPrefKey(live: true): 'https://live.test',
-      ApiUploadService.apiKeyPrefKey('kino_01', live: true): 'key-sb',
-      ApiUploadService.liveModusPrefKey('kino_01'): true,
+      // Alle echten Kinos haben seit Run 541 eine Live-ID im Modell.
+      ApiUploadService.apiKeyPrefKey('kino_99', live: true): 'key-neu',
+      ApiUploadService.liveModusPrefKey('kino_99'): true,
     });
     final _FcServer fc = _FcServer();
     ApiUploadService.testClient = fc.client;
 
     await expectLater(
-      ApiUploadService.upload(_abrechnung()),
+      ApiUploadService.upload(
+        _abrechnung(kinoId: 'kino_99', kinoName: 'Neues Kino'),
+      ),
       throwsA(predicate((Object e) => e.toString().contains('location_id'))),
     );
     expect(fc.anfragen, isEmpty);

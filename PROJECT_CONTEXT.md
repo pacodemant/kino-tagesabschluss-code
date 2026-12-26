@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.193 · Run 540b
+Version: 0.9.194 · Run 541
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,12 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 540)
+## Laufender Entwicklungsstand (Run 541)
+
+- Run 541: Kino.fcLocationIdLive für alle fünf Standorte gesetzt (SB 1,
+  GO 2, AT 3, BT 4, CO 5). SystemAnzeige.testbetrieb gilt auch bei
+  aktivem Dev-Modus (nur Farbe). EinrichtungImport.wlanName: optionale
+  Zeile "WLAN-Name", nur Anzeige.
 
 - Run 540: deploy.yml baut die Test-App mit Flutter 3.50.1, die Live-App
   vorerst weiter mit 3.44.0; release.yml mit 3.50.1.
