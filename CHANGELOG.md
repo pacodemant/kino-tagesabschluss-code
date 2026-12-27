@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 547: iPhone: Die Ansicht soll sich beim Tippen in ein Zahlenfeld
+  nicht mehr von selbst vergrößern (Flutter-Fehler #196959 ab 3.47).
+  web/index.html setzt dort die frühere Zoom-Grenze wieder. Android und
+  Schriftgrößen unverändert.
+
 - Run 546a: Keine Lupe und kein wandernder Cursor mehr in den Stückzahl-
   und Betragsfeldern der Abrechnung und bei "Wechselgeld prüfen".
   Korrektur zu Run 546: In "nur benötigte anzeigen" hing sich eine neue

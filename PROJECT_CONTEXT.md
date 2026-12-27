@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.199 · Run 546a
+Version: 0.9.200 · Run 547
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,8 +158,11 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 546a)
+## Laufender Entwicklungsstand (Run 547)
 
+- Run 547: web/index.html setzt auf iPhone/iPad maximum-scale=1.0
+  (Flutter #196959). Entfernen, sobald Test- und Live-App eine
+  Flutter-Version mit Korrektur 198272 nutzen.
 - Run 546a: OhneLangesDruecken (lib/widgets/) umschließt alle
   Zahlenfelder für Stückzahlen und Beträge. Nicht durch
   enableInteractiveSelection: false ersetzen (Grund steht im Code).

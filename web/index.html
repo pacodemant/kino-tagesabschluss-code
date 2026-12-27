@@ -77,6 +77,28 @@
     }
   </style>
 
+  <!-- Nur iPhone/iPad: Flutter erlaubt seit 3.47 bis zu fünffachen Zoom
+       (maximum-scale=5.0). Safari vergrößert die Seite dann von selbst, wenn
+       man ein schon aktives Feld mit weniger als 16 px Schrift antippt, und
+       zurück geht es nicht (Flutter #196959). Flutter schreibt das
+       viewport-Tag beim Start neu, deshalb wird es hier nachträglich
+       korrigiert statt fest eingetragen. -->
+  <script>
+    (function() {
+      var istIos = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!istIos) return;
+      function sperreZoom() {
+        document.querySelectorAll('meta[name="viewport"]').forEach(function(tag) {
+          var alt = tag.getAttribute('content') || '';
+          var neu = alt.replace(/maximum-scale=[0-9.]+/, 'maximum-scale=1.0');
+          if (neu !== alt) tag.setAttribute('content', neu);
+        });
+      }
+      new MutationObserver(sperreZoom).observe(document.head, { childList: true });
+    })();
+  </script>
+
   <!-- Fängt das beforeinstallprompt-Event ab, damit Flutter es programmatisch auslösen kann -->
   <script>
     window._pwaInstallEvent = null;
