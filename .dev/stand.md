@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 27.12.2026 · Run 544 · gepflegt von Claude Code
+Stand: 27.12.2026 · Run 545 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -113,10 +113,11 @@ bis 3.1.
   AppVersion.text, AGENTS.md (Format), release.yml ("Version lesen"
   erwartet "Web App X · rNNN").
 - **Zwei Repos (Paco hat am 26.12. zugestimmt):** Ablauf steht in
-  .dev/zwei_repos_ablauf.md. Schritt 1 ist fertig (26.12.), die App liegt
-  auch in kino-tagesabschluss-neu. Schlüssel gilt bis 26.12.2027
-  (Erinnerung 12.12.2027 im Apple-Kalender). Schritt 2 (Umschalten)
-  braucht ein eigenes "go", vormittags vor Schichtbeginn.
+  .dev/zwei_repos_ablauf.md. Schritt 1 (26.12.) und Schritt 2 (Umschalten,
+  27.12., Run 545) sind ausgeführt: Code in kino-tagesabschluss-code,
+  fertige App + Releases in kino-tagesabschluss. Schlüssel gilt bis
+  26.12.2027 (Erinnerung 12.12.2027 im Apple-Kalender). Offen: Paco
+  prüft beide Apps am Handy, dann Schritt 3 (Code privat, eigenes "go").
   Umstellen vor dem ersten Release für Yannicks Server.
   Code in ein privates Repo, zweites öffentliches Repo nur
   mit fertiger App (Pages) und ZIP-Releases, unter dem alten Namen
@@ -217,6 +218,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 27.12. Run 545: Zwei Repos, Schritt 2: umgeschaltet (Pacos go). Die
+  Live-App bleibt auf Run 524f2, nur der Speicherort ist neu.
 - 27.12. Run 544: Neue Regel „Live-Freigabe" in AGENTS.md. Anlass: Die
   iOS-App bot nach Run 543 einen Button „Go, Run 543 auf die Live-App
   freigeben" an, noch vor dem Test.

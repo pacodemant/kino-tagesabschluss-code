@@ -1,8 +1,8 @@
 # Ablauf: Zwei GitHub-Repos
 
-Stand: 26.12.2026. Schritt 1 läuft, Punkte 1 und 4 sind erledigt
-(Run 542). Als Nächstes: Punkte 2 und 3 (Paco). Umgeschaltet ist noch
-nichts, Schritt 2 braucht ein eigenes "go".
+Stand: 27.12.2026. Schritt 1 (Run 542) und Schritt 2 (Run 545) sind
+ausgeführt. Offen: Prüfung am Handy durch Paco, danach Schritt 3.
+Schritt 3 braucht ein eigenes "go".
 
 ## Ziel
 

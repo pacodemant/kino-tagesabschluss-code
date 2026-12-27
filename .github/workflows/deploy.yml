@@ -1,4 +1,4 @@
-name: Deploy Flutter Web to GitHub Pages
+name: Web-App ins öffentliche App-Repo legen
 
 # Run 536: Eine Pages-Seite, zwei Apps:
 #   /kino-tagesabschluss/       Live-App, gebaut aus dem Branch "live"
@@ -15,20 +15,16 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages-v2"
   cancel-in-progress: false
 
 jobs:
-  # Run 519: Bauen und Veröffentlichen in zwei getrennten Jobs (wie GitHubs
-  # Pages-Vorlage). Vorher lief beides in einem Job; deploy-pages fragte
-  # < 1 s nach dem Hochladen nach dem Paket und fand es seit 25.11.2026
-  # sporadisch noch nicht ("No artifacts named github-pages"), obwohl
-  # es hochgeladen war. Der zweite Job startet erst nach Abschluss des
-  # ersten, dann ist das Paket sicher sichtbar.
+  # Run 545: Die fertige Seite geht ins öffentliche Repo
+  # pacodemant/kino-tagesabschluss (Branch gh-pages, nur der letzte Stand).
+  # GitHub Pages läuft dort, nicht mehr in diesem Code-Repo. Der Schlüssel
+  # VEROEFFENTLICHEN_TOKEN (Secret) gilt nur für jenes Repo, bis 26.12.2027.
   build:
     runs-on: ubuntu-latest
     steps:
@@ -83,60 +79,15 @@ jobs:
           test ! -e live-app/build/web/test
           cp -R test-app/build/web live-app/build/web/test
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: live-app/build/web
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
-
-  # Run 542: Dieselbe fertige Seite zusätzlich ins öffentliche App-Repo
-  # legen (Branch gh-pages, immer nur der letzte Stand). Eigener Job, damit
-  # ein Fehler hier die heutige Seite nicht aufhält. Nach dem Umschalten
-  # entfällt der Job "deploy" (Ablauf: .dev/zwei_repos_ablauf.md).
-  app-repo:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions: {}
-    env:
-      ZIEL: pacodemant/kino-tagesabschluss-neu
-      TOKEN: ${{ secrets.VEROEFFENTLICHEN_TOKEN }}
-    steps:
-      - name: Schlüssel vorhanden?
-        id: schluessel
-        run: |
-          if [ -n "$TOKEN" ]; then
-            echo "da=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice::VEROEFFENTLICHEN_TOKEN fehlt, App-Repo wird übersprungen."
-          fi
-
-      - name: Fertige Seite holen
-        if: steps.schluessel.outputs.da == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          name: github-pages
-
       - name: Ins App-Repo legen
-        if: steps.schluessel.outputs.da == 'true'
+        env:
+          ZIEL: pacodemant/kino-tagesabschluss
+          TOKEN: ${{ secrets.VEROEFFENTLICHEN_TOKEN }}
         run: |
-          mkdir seite
-          tar -xf artifact.tar -C seite
-          test -f seite/index.html
-          test -f seite/test/index.html
-          cd seite
+          test -n "$TOKEN" || { echo "VEROEFFENTLICHEN_TOKEN fehlt."; exit 1; }
+          cd live-app/build/web
+          test -f index.html
+          test -f test/index.html
           touch .nojekyll
           git init -q -b gh-pages
           git config user.name 'github-actions[bot]'

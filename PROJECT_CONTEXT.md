@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.197 · Run 544
+Version: 0.9.198 · Run 545
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,8 +158,12 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 544)
+## Laufender Entwicklungsstand (Run 545)
 
+- Run 545: Zwei Repos. Code: pacodemant/kino-tagesabschluss-code.
+  Fertige App (GitHub Pages aus gh-pages) und Releases:
+  pacodemant/kino-tagesabschluss. deploy.yml hat nur noch einen Job und
+  legt die Seite per VEROEFFENTLICHEN_TOKEN dort ab. Adressen gleich.
 - Run 544: Nur Doku: Regel „Live-Freigabe" in AGENTS.md.
 - Run 543: NeuerTagWaechter (lib/services/, NavigatorObserver + App-
   Lifecycle, eine Instanz) merkt sich den Abrechnungstag, an dem die

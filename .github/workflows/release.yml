@@ -80,7 +80,7 @@ jobs:
     permissions: {}
     env:
       # Run 542: Releases liegen im öffentlichen App-Repo, nicht hier.
-      ZIEL: pacodemant/kino-tagesabschluss-neu
+      ZIEL: pacodemant/kino-tagesabschluss
     steps:
       - uses: actions/download-artifact@v4
         with:

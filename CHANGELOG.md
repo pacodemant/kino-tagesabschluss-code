@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 545: Umschalten auf zwei GitHub-Repos: Das Code-Repo heißt jetzt
+  kino-tagesabschluss-code, das öffentliche Repo mit fertiger App und
+  Releases kino-tagesabschluss. Alle Links bleiben gleich. deploy.yml
+  und release.yml veröffentlichen nur noch dorthin. App unverändert.
+
 - Run 544: Neue Regel „Live-Freigabe" in AGENTS.md: "go" gilt nie für
   die Live-App. Erst Pacos Testergebnis, dann „live freigeben NNN".
   Nur Doku, App-Verhalten unverändert.
