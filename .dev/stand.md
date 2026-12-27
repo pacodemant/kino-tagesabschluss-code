@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 26.12.2026 · Run 542 · gepflegt von Claude Code
+Stand: 27.12.2026 · Run 543 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -78,6 +78,8 @@ bis 3.1.
 
 ## ▶ Was ich von dir brauche
 
+- **Test Run 543** (neu 27.12.): In der Test-App abends "Übertrag auf
+  Umschlag" offen lassen, am nächsten Tag öffnen: Startmenü da?
 - **Android-Test Tastatur** (neu 17.12.): Auf dem SB-Handy in der
   GitHub-Version ein Feld einmal antippen und "Weiter" tippen.
   Geht die Tastatur jeweils sofort auf? (Hintergrund: Verlauf
@@ -213,6 +215,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 27.12. Run 543 (Pacos Fund in der Schauburg): Blieb die App auf einer
+  Abrechnungsseite offen, geht sie am nächsten Tag ins Startmenü. In der
+  Test-App; für die Live-App noch freizugeben (Branch "live").
 - 26.12. Run 542: Zwei Repos, Schritt 1: öffentliches Repo
   kino-tagesabschluss-neu angelegt, Bauabläufe angepasst. Wartet auf
   Pacos Zugriffsschlüssel.

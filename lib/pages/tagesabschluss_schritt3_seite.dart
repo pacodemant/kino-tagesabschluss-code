@@ -22,6 +22,7 @@ import 'package:kino_bar_app/domain/usecases/speichere_tagesabschluss_usecase.da
 import 'package:kino_bar_app/config/feature_flags.dart';
 import 'package:kino_bar_app/services/api_upload_service.dart';
 import 'package:kino_bar_app/services/dev_modus.dart';
+import 'package:kino_bar_app/services/neuer_tag_waechter.dart';
 import 'package:kino_bar_app/models/terminal_eintrag.dart';
 import 'package:kino_bar_app/services/terminal_ids_config_service.dart';
 import 'package:kino_bar_app/widgets/uebertrag_umschlag_inhalt.dart';
@@ -815,6 +816,16 @@ class _TagesabschlussSchritt3SeiteState
     // Stand, der tatsächlich gesendet wird (Run 512) — falls während des
     // Uploads noch am Kommentar getippt wird.
     final String signaturBeimSenden = _sendeSignatur();
+    // Run 543: Bis das Ergebnis gemerkt ist, nicht ins Startmenü springen.
+    // Endet vor dem Ergebnis-Popup, das kann über Nacht offen stehen.
+    bool versandGemeldet = true;
+    void versandBeendet() {
+      if (!versandGemeldet) return;
+      versandGemeldet = false;
+      NeuerTagWaechter.instanz.versandBeendet();
+    }
+
+    NeuerTagWaechter.instanz.versandBegonnen();
     try {
       _letztesUploadErgebnis = await (widget.uploadUeberschreibung ??
           ApiUploadService.upload)(_abschlussVorschau!);
@@ -835,6 +846,7 @@ class _TagesabschlussSchritt3SeiteState
           'Lokaler Sende-Merker FEHLGESCHLAGEN: $lokalerFehler',
         );
       }
+      versandBeendet();
       if (mounted) {
         setState(() {
           _abrechnungGesendet = true;
@@ -888,6 +900,7 @@ class _TagesabschlussSchritt3SeiteState
         widget.argumente.kinoId,
         isoDatum: DatumsHelper.logischesIsoDatum(),
       );
+      versandBeendet();
       if (mounted) {
         final bool unklar = ApiUploadService.isCorsArtFehler(e);
         final String meldung;
@@ -922,6 +935,7 @@ class _TagesabschlussSchritt3SeiteState
         );
       }
     } finally {
+      versandBeendet();
       if (mounted) {
         setState(() => _apiUploadLaeuft = false);
         if (_gleicheMitGesendetemAbNachUpload) {

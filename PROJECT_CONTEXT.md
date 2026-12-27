@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.195 · Run 542
+Version: 0.9.196 · Run 543
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,8 +158,13 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 542)
+## Laufender Entwicklungsstand (Run 543)
 
+- Run 543: NeuerTagWaechter (lib/services/, NavigatorObserver + App-
+  Lifecycle, eine Instanz) merkt sich den Abrechnungstag, an dem die
+  erste Abrechnungsseite geöffnet wurde, und geht bei Rückkehr an einem
+  neuen Tag per popUntil ins Startmenü (nicht während des Versands,
+  nicht unter 30 Minuten Abwesenheit).
 - Run 542: deploy.yml legt die fertige Seite zusätzlich ins öffentliche
   Repo kino-tagesabschluss-neu (Job "app-repo", Branch gh-pages),
   release.yml legt Releases dort an. Beides braucht das Secret

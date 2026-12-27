@@ -9,6 +9,12 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 543: Neuer Tag startet im Startmenü. Blieb die App auf einer
+  Abrechnungsseite (Schritt 1-4) oder "Übertrag auf Umschlag" offen,
+  springt sie beim Zurückkehren an einem neuen Abrechnungstag (ab 5 Uhr)
+  ins Startmenü. Ausnahmen: es wird gerade gesendet, oder die App war
+  weniger als 30 Minuten im Hintergrund. Gespeichertes bleibt unverändert.
+
 - Run 542: Vorbereitung für zwei GitHub-Repos: deploy.yml legt die
   fertige App zusätzlich ins neue öffentliche Repo
   kino-tagesabschluss-neu, release.yml legt Releases dort an. Beides
