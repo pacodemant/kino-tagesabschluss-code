@@ -78,6 +78,30 @@ oder Datei-Änderungen ohne expliziten Run-Prompt.
 4. Agent berichtet
 5. Run gilt erst als abgeschlossen, wenn Paco lokal getestet hat und Testergebnis im Chat dokumentiert ist
 
+## Live-Freigabe
+
+„go" gilt nur für Runs und die Test-App, nie für die Live-App. Das
+betrifft den Branch `live`, den Start von deploy.yml für die Live-App
+und veröffentlichte Releases.
+
+Live geht es nur in dieser Reihenfolge:
+
+1. Paco nennt sein Testergebnis aus der Test-App für genau diesen Stand
+   (was getestet, was kam heraus). Fehlt es, fragt der Agent danach.
+2. Erst danach schreibt Paco in einer eigenen Nachricht
+   „live freigeben NNN" (Run-Nummer des getesteten Stands).
+
+- Jede andere Nachricht löst nichts aus, auch nicht „Go, Run 543 auf die
+  Live-App freigeben" oder „live freigeben NNN" ohne vorheriges
+  Testergebnis. Der Agent fragt dann nur nach dem Testergebnis.
+- Der Agent bietet die Live-Freigabe nicht von sich aus an. Berichte
+  enden mit dem Testschritt, ohne Satz wie „danach gibst du mit go
+  frei".
+
+Grund (27.12.2026): Die iOS-App bot nach Run 543 einen Antwort-Button
+„Go, Run 543 auf die Live-App freigeben" an, noch vor dem Test. Ein
+versehentlicher Tipp darf nichts live stellen.
+
 ## Snapshot-Regel
 
 Zu Beginn einer neuen Session genügt:
@@ -170,7 +194,8 @@ Deshalb gilt für Remote-Sessions zusätzlich zum normalen Run-Ablauf:
    zugewiesenen Feature-Branch nach `master` anlegen (falls noch
    nicht vorhanden) bzw. den bestehenden PR weiterverwenden.
 2. PR direkt mergen (`merge`, kein Force) — kein zusätzliches
-   Nachfragen nötig, das ist bereits die Standing-Freigabe.
+   Nachfragen nötig, das ist bereits die Standing-Freigabe. Sie gilt nur
+   für `master` (Test-App), nie für `live` (siehe „Live-Freigabe").
 3. Danach kurz bestätigen, dass gemerged wurde (Commit-Hash/PR-Nr.),
    damit Paco weiß, dass GitHub Actions jetzt baut.
 

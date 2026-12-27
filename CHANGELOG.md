@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 544: Neue Regel „Live-Freigabe" in AGENTS.md: "go" gilt nie für
+  die Live-App. Erst Pacos Testergebnis, dann „live freigeben NNN".
+  Nur Doku, App-Verhalten unverändert.
+
 - Run 543: Neuer Tag startet im Startmenü. Blieb die App auf einer
   Abrechnungsseite (Schritt 1-4) oder "Übertrag auf Umschlag" offen,
   springt sie beim Zurückkehren an einem neuen Abrechnungstag (ab 5 Uhr)

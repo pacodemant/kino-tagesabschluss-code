@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 27.12.2026 · Run 543 · gepflegt von Claude Code
+Stand: 27.12.2026 · Run 544 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -18,8 +18,10 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
   Jeder Push auf master baut nur sie (eigener Speicher, orange, immer
   Sandbox).
 - **Live-App vorerst:** pacodemant.github.io/kino-tagesabschluss/
-  Aus Branch "live" (Start: Run 524f2). Freigeben nach Pacos Test und
-  "go": live auf den getesteten Commit vorrücken, pushen, dann
+  Aus Branch "live" (Start: Run 524f2). Freigeben nur
+  nach AGENTS.md „Live-Freigabe" (erst Pacos Testergebnis, dann „live
+  freigeben NNN"; ein "go" reicht nie): live auf den getesteten Commit
+  vorrücken, pushen, dann
   `gh workflow run deploy.yml --ref master`.
 
 ## ▶ Fahrplan bis zum Go-Live (mit Paco 10.12.)
@@ -111,10 +113,10 @@ bis 3.1.
   AppVersion.text, AGENTS.md (Format), release.yml ("Version lesen"
   erwartet "Web App X · rNNN").
 - **Zwei Repos (Paco hat am 26.12. zugestimmt):** Ablauf steht in
-  .dev/zwei_repos_ablauf.md. Schritt 1 läuft (go 26.12.): Repo
-  kino-tagesabschluss-neu, Pages und Bauabläufe sind da, es fehlt
-  Pacos Schlüssel (Schritt 1, Punkte 2 und 3). Danach deploy.yml neu
-  starten und prüfen. Schritt 2 (Umschalten) braucht ein eigenes "go".
+  .dev/zwei_repos_ablauf.md. Schritt 1 ist fertig (26.12.), die App liegt
+  auch in kino-tagesabschluss-neu. Schlüssel gilt bis 26.12.2027
+  (Erinnerung 12.12.2027 im Apple-Kalender). Schritt 2 (Umschalten)
+  braucht ein eigenes "go", vormittags vor Schichtbeginn.
   Umstellen vor dem ersten Release für Yannicks Server.
   Code in ein privates Repo, zweites öffentliches Repo nur
   mit fertiger App (Pages) und ZIP-Releases, unter dem alten Namen
@@ -215,12 +217,15 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 27.12. Run 544: Neue Regel „Live-Freigabe" in AGENTS.md. Anlass: Die
+  iOS-App bot nach Run 543 einen Button „Go, Run 543 auf die Live-App
+  freigeben" an, noch vor dem Test.
 - 27.12. Run 543 (Pacos Fund in der Schauburg): Blieb die App auf einer
   Abrechnungsseite offen, geht sie am nächsten Tag ins Startmenü. In der
-  Test-App; für die Live-App noch freizugeben (Branch "live").
+  Test-App, Pacos Test steht aus.
 - 26.12. Run 542: Zwei Repos, Schritt 1: öffentliches Repo
-  kino-tagesabschluss-neu angelegt, Bauabläufe angepasst. Wartet auf
-  Pacos Zugriffsschlüssel.
+  kino-tagesabschluss-neu angelegt, Bauabläufe angepasst. Schlüssel
+  hinterlegt, Bau erfolgreich, Hauptdateien auf beiden Seiten gleich.
 - 26.12. Run 541d: Ablauf für die zwei GitHub-Repos aufgeschrieben
   (.dev/zwei_repos_ablauf.md). Noch nichts umgestellt.
 - 26.12. Paco hat die neue Mail an Yannick geschickt (14:43).

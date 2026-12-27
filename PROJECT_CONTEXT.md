@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.196 · Run 543
+Version: 0.9.197 · Run 544
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,8 +158,9 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 543)
+## Laufender Entwicklungsstand (Run 544)
 
+- Run 544: Nur Doku: Regel „Live-Freigabe" in AGENTS.md.
 - Run 543: NeuerTagWaechter (lib/services/, NavigatorObserver + App-
   Lifecycle, eine Instanz) merkt sich den Abrechnungstag, an dem die
   erste Abrechnungsseite geöffnet wurde, und geht bei Rückkehr an einem
