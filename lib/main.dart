@@ -26,6 +26,7 @@ import 'package:kino_bar_app/pages/wechselgeld_pruefen_seite.dart';
 import 'package:kino_bar_app/pages/datenschutz_seite.dart';
 import 'package:kino_bar_app/pages/kurzeinstieg_seite.dart';
 import 'package:kino_bar_app/pages/ueber_entwickler_seite.dart';
+import 'package:kino_bar_app/services/neuer_tag_waechter.dart';
 import 'package:kino_bar_app/services/system_anzeige.dart';
 import 'package:kino_bar_app/services/update_lifecycle_watcher.dart';
 import 'package:kino_bar_app/services/update_reload_guard.dart';
@@ -85,6 +86,8 @@ Future<void> main() async {
   await WechselgeldConfigService().initOnAppStart();
 
   runApp(const MeineApp());
+  // Vor dem Update-Prüfer: erst ins Startmenü, dann darf er neu laden.
+  NeuerTagWaechter.instanz.starten();
   UpdateLifecycleWatcher().starten();
 }
 
@@ -98,7 +101,11 @@ class MeineApp extends StatelessWidget {
       builder: (BuildContext context, bool testbetrieb, Widget? _) {
         return MaterialApp(
           title: AppVariante.istTestApp ? 'Kasse Test' : 'Kassenabrechnung',
-          navigatorObservers: <NavigatorObserver>[routeObserver, UpdateReloadGuard()],
+          navigatorObservers: <NavigatorObserver>[
+            routeObserver,
+            UpdateReloadGuard(),
+            NeuerTagWaechter.instanz,
+          ],
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
             scaffoldBackgroundColor: AppFarben.seitenHintergrund,
