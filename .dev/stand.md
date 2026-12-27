@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 27.12.2026 · Run 546 · gepflegt von Claude Code
+Stand: 27.12.2026 · Run 546a · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -83,6 +83,11 @@ bis 3.1.
 - **Test Run 546** (neu 27.12.): In der Test-App bei "Getränke
   auffüllen" ein gefülltes Feld antippen und ohne Eingabe weiter:
   Kommt der Wert zurück? Lupe weg?
+- **Test Run 546a** (neu 27.12.): Lange auf ein Betragsfeld drücken:
+  keine Lupe? "Weiter" auf ein gefülltes Feld: ersetzt die Eingabe den
+  alten Betrag?
+- **"go" für Run 547** (Vorschlag 27.12.): Vergrößerung auf dem iPhone
+  verhindern, siehe Verlauf.
 - **Test Run 543** (neu 27.12.): In der Test-App abends "Übertrag auf
   Umschlag" offen lassen, am nächsten Tag öffnen: Startmenü da?
 - **Android-Test Tastatur** (neu 17.12.): Auf dem SB-Handy in der
@@ -221,6 +226,14 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 27.12. Pacos Fund (Test-App, iPhone): Ansicht bleibt vergrößert bis
+  zum Neustart. Wahrscheinlich Flutter #196959: Seit 3.47 zoomt Safari
+  bei Feldern unter 16 px Schrift (unsere Betragsfelder: 15), wenn man
+  ein schon aktives Feld antippt; zurückzoomen sperrt Flutter. Behoben
+  auf master (198272), nicht in 3.50.4. Live-App (3.44.0) hat die alte
+  Zoom-Sperre noch. Vorschlag Run 547: Sperre in web/index.html, vor
+  der Umstellung der Live-App auf 3.50.x.
+- 27.12. Run 546a: Lupe auch in den Zahlenfeldern der Abrechnung aus.
 - 27.12. Diagnose Getränke auffüllen (Pacos Fund, iPhone, Test-App):
   Wert weg = unser Code (Seite leert das Feld bei jedem Fokus, ohne den
   alten Wert zurückzuholen), im Widget-Test auch im Android-Modus

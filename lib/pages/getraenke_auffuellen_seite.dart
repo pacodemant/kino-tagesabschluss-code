@@ -6,6 +6,7 @@ import 'package:kino_bar_app/storage/lokaler_speicher.dart';
 import 'package:kino_bar_app/theme/app_farben.dart';
 import 'package:kino_bar_app/utils/feld_navigation_helper.dart';
 import 'package:kino_bar_app/widgets/help_button.dart';
+import 'package:kino_bar_app/widgets/ohne_langes_druecken.dart';
 import 'package:kino_bar_app/widgets/tagesabschluss_header.dart';
 import 'package:kino_bar_app/widgets/tagesabschluss_scaffold.dart';
 
@@ -305,33 +306,31 @@ class _GetraenkeAuffuellenSeiteState extends State<GetraenkeAuffuellenSeite> {
 
     TableRow baueEintragZeile(int idx) {
       final bool feldHatFokus = _mengeFocusNode[idx].hasFocus;
-      final Widget feld = TextField(
-        controller: _mengeController[idx],
-        focusNode: _mengeFocusNode[idx],
-        keyboardType: TextInputType.number,
-        // Langes Drücken zeigt auf dem iPhone sonst eine Lupe und einen
-        // Cursor, der dem Finger folgt (Flutter). Markieren braucht hier
-        // niemand.
-        enableInteractiveSelection: false,
-        textAlign: _istLinkshaender ? TextAlign.left : TextAlign.right,
-        style: TextStyle(color: feldHatFokus ? Colors.black : null),
-        cursorColor: feldHatFokus ? Colors.black : null,
-        inputFormatters: <TextInputFormatter>[
-          FilteringTextInputFormatter.digitsOnly,
-        ],
-        decoration: InputDecoration(
-          isDense: true,
-          hintText: _alteMengen[idx],
-          hintStyle: const TextStyle(color: Colors.black45),
-          filled: feldHatFokus,
-          fillColor: feldHatFokus ? AppFarben.fokusFarbe : null,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          border: _nurBenoetigte ? InputBorder.none : null,
+      final Widget feld = OhneLangesDruecken(
+        child: TextField(
+          controller: _mengeController[idx],
+          focusNode: _mengeFocusNode[idx],
+          keyboardType: TextInputType.number,
+          textAlign: _istLinkshaender ? TextAlign.left : TextAlign.right,
+          style: TextStyle(color: feldHatFokus ? Colors.black : null),
+          cursorColor: feldHatFokus ? Colors.black : null,
+          inputFormatters: <TextInputFormatter>[
+            FilteringTextInputFormatter.digitsOnly,
+          ],
+          decoration: InputDecoration(
+            isDense: true,
+            hintText: _alteMengen[idx],
+            hintStyle: const TextStyle(color: Colors.black45),
+            filled: feldHatFokus,
+            fillColor: feldHatFokus ? AppFarben.fokusFarbe : null,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            border: _nurBenoetigte ? InputBorder.none : null,
+          ),
+          onChanged: (_) {
+            setState(() {});
+            _speichereMengen();
+          },
         ),
-        onChanged: (_) {
-          setState(() {});
-          _speichereMengen();
-        },
       );
       final Widget nameInhalt = Text(
         _getraenkeliste[idx],

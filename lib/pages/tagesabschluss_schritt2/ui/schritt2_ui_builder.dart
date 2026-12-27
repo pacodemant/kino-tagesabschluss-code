@@ -5,6 +5,7 @@ import 'package:kino_bar_app/pages/tagesabschluss_schritt2/models/zahlungsart_ze
 import 'package:kino_bar_app/theme/app_farben.dart';
 import 'package:kino_bar_app/widgets/betrag_cent_eingabefeld.dart';
 import 'package:kino_bar_app/widgets/eingabefeld_clear_helper.dart';
+import 'package:kino_bar_app/widgets/ohne_langes_druecken.dart';
 
 class Schritt2EingabeZeile extends StatelessWidget {
   const Schritt2EingabeZeile({
@@ -403,54 +404,56 @@ class Schritt2KartenartenZeile extends StatelessWidget {
           ),
           SizedBox(
             width: BetragCentEingabefeld.standardBreite,
-            child: TextField(
-              controller: zeile.betragController,
-              focusNode: zeile.betragFocusNode,
-              keyboardType: TextInputType.number,
-              inputFormatters: <TextInputFormatter>[
-                FilteringTextInputFormatter.digitsOnly,
-                CentWaehrungsEingabeFormatter(),
-              ],
-              textAlign: TextAlign.right,
-              cursorColor: zeile.betragFocusNode.hasFocus ? Colors.black : null,
-              style: TextStyle(
-                fontSize: BetragCentEingabefeld.standardSchriftgroesse,
-                color: zeile.betragFocusNode.hasFocus ? Colors.black : null,
-              ),
-              decoration: InputDecoration(
-                hintText: '0,00',
-                isDense: true,
-                filled: zeile.betragFocusNode.hasFocus,
-                fillColor:
-                    zeile.betragFocusNode.hasFocus ? AppFarben.fokusFarbe : null,
-                border: const OutlineInputBorder(
-                  borderSide: BorderSide(color: AppFarben.appBarRot),
+            child: OhneLangesDruecken(
+              child: TextField(
+                controller: zeile.betragController,
+                focusNode: zeile.betragFocusNode,
+                keyboardType: TextInputType.number,
+                inputFormatters: <TextInputFormatter>[
+                  FilteringTextInputFormatter.digitsOnly,
+                  CentWaehrungsEingabeFormatter(),
+                ],
+                textAlign: TextAlign.right,
+                cursorColor: zeile.betragFocusNode.hasFocus ? Colors.black : null,
+                style: TextStyle(
+                  fontSize: BetragCentEingabefeld.standardSchriftgroesse,
+                  color: zeile.betragFocusNode.hasFocus ? Colors.black : null,
                 ),
-                enabledBorder: roteBorder,
-                suffixIconConstraints: const BoxConstraints(
-                  minWidth: 0,
-                  minHeight: 0,
-                  maxWidth: 24,
-                  maxHeight: 24,
+                decoration: InputDecoration(
+                  hintText: '0,00',
+                  isDense: true,
+                  filled: zeile.betragFocusNode.hasFocus,
+                  fillColor:
+                      zeile.betragFocusNode.hasFocus ? AppFarben.fokusFarbe : null,
+                  border: const OutlineInputBorder(
+                    borderSide: BorderSide(color: AppFarben.appBarRot),
+                  ),
+                  enabledBorder: roteBorder,
+                  suffixIconConstraints: const BoxConstraints(
+                    minWidth: 0,
+                    minHeight: 0,
+                    maxWidth: 24,
+                    maxHeight: 24,
+                  ),
+                  suffixIcon: zeile.betragController.text.isEmpty
+                      ? null
+                      : IconButton(
+                          constraints: const BoxConstraints(),
+                          padding: EdgeInsets.zero,
+                          icon: Icon(
+                            Icons.clear,
+                            size: 14,
+                            color: clearIconFarbe(zeile.betragFocusNode.hasFocus),
+                          ),
+                          onPressed: baueClearAktion(
+                            controller: zeile.betragController,
+                            onChanged: onBetragGeaendert,
+                            focusNode: zeile.betragFocusNode,
+                          ),
+                        ),
                 ),
-                suffixIcon: zeile.betragController.text.isEmpty
-                    ? null
-                    : IconButton(
-                        constraints: const BoxConstraints(),
-                        padding: EdgeInsets.zero,
-                        icon: Icon(
-                          Icons.clear,
-                          size: 14,
-                          color: clearIconFarbe(zeile.betragFocusNode.hasFocus),
-                        ),
-                        onPressed: baueClearAktion(
-                          controller: zeile.betragController,
-                          onChanged: onBetragGeaendert,
-                          focusNode: zeile.betragFocusNode,
-                        ),
-                      ),
+                onChanged: onBetragGeaendert,
               ),
-              onChanged: onBetragGeaendert,
             ),
           ),
         ],
@@ -702,63 +705,65 @@ class Schritt2ZahlungsartenTabelle extends StatelessWidget {
                           fontSize: 13,
                         ),
                       )
-                    : TextField(
-                        controller: gesamtBetragController,
-                        focusNode: gesamtBetragFocusNode,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: <TextInputFormatter>[
-                          FilteringTextInputFormatter.digitsOnly,
-                          CentWaehrungsEingabeFormatter(),
-                        ],
-                        textAlign: TextAlign.right,
-                        cursorColor: gesamtBetragHatFokus ? Colors.black : null,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize:
-                              BetragCentEingabefeld.standardSchriftgroesse,
-                          color: gesamtBetragHatFokus ? Colors.black : null,
-                        ),
-                        decoration: InputDecoration(
-                          hintText: '0,00',
-                          isDense: true,
-                          filled: gesamtBetragHatFokus,
-                          fillColor: gesamtBetragHatFokus
-                              ? AppFarben.fokusFarbe
-                              : null,
-                          border: const OutlineInputBorder(
-                            borderSide: BorderSide(color: AppFarben.appBarRot),
+                    : OhneLangesDruecken(
+                        child: TextField(
+                          controller: gesamtBetragController,
+                          focusNode: gesamtBetragFocusNode,
+                          keyboardType: TextInputType.number,
+                          inputFormatters: <TextInputFormatter>[
+                            FilteringTextInputFormatter.digitsOnly,
+                            CentWaehrungsEingabeFormatter(),
+                          ],
+                          textAlign: TextAlign.right,
+                          cursorColor: gesamtBetragHatFokus ? Colors.black : null,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize:
+                                BetragCentEingabefeld.standardSchriftgroesse,
+                            color: gesamtBetragHatFokus ? Colors.black : null,
                           ),
-                          errorBorder: const OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.red),
-                          ),
-                          focusedErrorBorder: const OutlineInputBorder(
-                            borderSide: BorderSide(color: Colors.red, width: 2),
-                          ),
-                          errorText: gesamtBetragErrorText,
-                          suffixIconConstraints: const BoxConstraints(
-                            minWidth: 0,
-                            minHeight: 0,
-                            maxWidth: 24,
-                            maxHeight: 24,
-                          ),
-                          suffixIcon: gesamtBetragController.text.isEmpty
-                              ? null
-                              : IconButton(
-                                  constraints: const BoxConstraints(),
-                                  padding: EdgeInsets.zero,
-                                  icon: Icon(
-                                    Icons.clear,
-                                    size: 14,
-                                    color: clearIconFarbe(gesamtBetragHatFokus),
+                          decoration: InputDecoration(
+                            hintText: '0,00',
+                            isDense: true,
+                            filled: gesamtBetragHatFokus,
+                            fillColor: gesamtBetragHatFokus
+                                ? AppFarben.fokusFarbe
+                                : null,
+                            border: const OutlineInputBorder(
+                              borderSide: BorderSide(color: AppFarben.appBarRot),
+                            ),
+                            errorBorder: const OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.red),
+                            ),
+                            focusedErrorBorder: const OutlineInputBorder(
+                              borderSide: BorderSide(color: Colors.red, width: 2),
+                            ),
+                            errorText: gesamtBetragErrorText,
+                            suffixIconConstraints: const BoxConstraints(
+                              minWidth: 0,
+                              minHeight: 0,
+                              maxWidth: 24,
+                              maxHeight: 24,
+                            ),
+                            suffixIcon: gesamtBetragController.text.isEmpty
+                                ? null
+                                : IconButton(
+                                    constraints: const BoxConstraints(),
+                                    padding: EdgeInsets.zero,
+                                    icon: Icon(
+                                      Icons.clear,
+                                      size: 14,
+                                      color: clearIconFarbe(gesamtBetragHatFokus),
+                                    ),
+                                    onPressed: baueClearAktion(
+                                      controller: gesamtBetragController,
+                                      onChanged: onGesamtBetragGeaendert,
+                                      focusNode: gesamtBetragFocusNode,
+                                    ),
                                   ),
-                                  onPressed: baueClearAktion(
-                                    controller: gesamtBetragController,
-                                    onChanged: onGesamtBetragGeaendert,
-                                    focusNode: gesamtBetragFocusNode,
-                                  ),
-                                ),
+                          ),
+                          onChanged: onGesamtBetragGeaendert,
                         ),
-                        onChanged: onGesamtBetragGeaendert,
                       ),
               ),
             ],

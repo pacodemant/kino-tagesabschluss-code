@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 546a: Keine Lupe und kein wandernder Cursor mehr in den Stückzahl-
+  und Betragsfeldern der Abrechnung und bei "Wechselgeld prüfen".
+  Korrektur zu Run 546: In "nur benötigte anzeigen" hing sich eine neue
+  Menge nach "Weiter" an die alte an, jetzt ersetzt sie sie wieder.
+
 - Run 546: Getränke auffüllen: Mengen gehen beim Antippen nicht mehr
   verloren. Das Feld wird weiter leer, der alte Wert steht aber grau
   darin und kommt ohne neue Eingabe zurück (0 löscht ihn). Langes

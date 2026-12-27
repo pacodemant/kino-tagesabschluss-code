@@ -5,6 +5,7 @@ import 'package:kino_bar_app/theme/app_farben.dart';
 import 'package:kino_bar_app/widgets/eingabefeld_additions_mixin.dart';
 import 'package:kino_bar_app/widgets/eingabefeld_clear_helper.dart';
 import 'package:kino_bar_app/widgets/loeschen_dialog.dart';
+import 'package:kino_bar_app/widgets/ohne_langes_druecken.dart';
 
 class CentWaehrungsEingabeFormatter extends TextInputFormatter {
   static final RegExp _nichtZiffern = RegExp(r'[^0-9]');
@@ -294,87 +295,89 @@ class _BetragCentEingabefeldState extends State<BetragCentEingabefeld>
         .replaceAll(' €', '')
         .replaceAll('€', '');
 
-    return TextField(
-      controller: widget.textController,
-      focusNode: widget.focusNode,
-      keyboardType: widget.mitKomma
-          ? const TextInputType.numberWithOptions(decimal: true)
-          // Telefon-Tastenfeld statt reinem Zifferblock, da dieses meist
-          // ein "+" zeigt (für Additions-Eingaben wie "260+20").
-          : TextInputType.phone,
-      textInputAction: widget.textInputAction,
-      // Rechtsbündig statt zentriert, damit der Betrag direkt am
-      // Eurozeichen anliegt statt durch die Zentrierung Abstand zu
-      // bekommen.
-      textAlign: TextAlign.right,
-      cursorColor: hatFokus ? Colors.black : null,
-      style: TextStyle(
-        fontSize: widget.schriftgroesse,
-        color: hatFokus ? Colors.black : null,
-        fontWeight: hatFokus ? FontWeight.w700 : FontWeight.normal,
-      ),
-      inputFormatters: widget.mitKomma
-          ? <TextInputFormatter>[]
-          : <TextInputFormatter>[
-              FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
-              CentWaehrungsEingabeFormatter(),
-            ],
-      decoration: InputDecoration(
-        labelText: widget.labelText,
-        hintText: bereinigterHinweisText,
-        hintStyle: TextStyle(color: hatFokus ? Colors.transparent : null),
-        suffix: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            Text(
-              '€',
-              style: TextStyle(
-                color: hatFokus ? Colors.black : null,
-              ),
-            ),
-            if (hatText && !widget.mitKomma && widget.zeigeAdditionsButton) ...<Widget>[
-              baueEingabefeldTrennlinie(),
-              baueEingabefeldAktionsChip(
-                icon: Icons.add,
-                onTap: () => fuegeAdditionHinzu(
-                  controller: widget.textController,
-                  onChanged: widget.onChanged,
-                  focusNode: widget.focusNode,
+    return OhneLangesDruecken(
+      child: TextField(
+        controller: widget.textController,
+        focusNode: widget.focusNode,
+        keyboardType: widget.mitKomma
+            ? const TextInputType.numberWithOptions(decimal: true)
+            // Telefon-Tastenfeld statt reinem Zifferblock, da dieses meist
+            // ein "+" zeigt (für Additions-Eingaben wie "260+20").
+            : TextInputType.phone,
+        textInputAction: widget.textInputAction,
+        // Rechtsbündig statt zentriert, damit der Betrag direkt am
+        // Eurozeichen anliegt statt durch die Zentrierung Abstand zu
+        // bekommen.
+        textAlign: TextAlign.right,
+        cursorColor: hatFokus ? Colors.black : null,
+        style: TextStyle(
+          fontSize: widget.schriftgroesse,
+          color: hatFokus ? Colors.black : null,
+          fontWeight: hatFokus ? FontWeight.w700 : FontWeight.normal,
+        ),
+        inputFormatters: widget.mitKomma
+            ? <TextInputFormatter>[]
+            : <TextInputFormatter>[
+                FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+                CentWaehrungsEingabeFormatter(),
+              ],
+        decoration: InputDecoration(
+          labelText: widget.labelText,
+          hintText: bereinigterHinweisText,
+          hintStyle: TextStyle(color: hatFokus ? Colors.transparent : null),
+          suffix: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              Text(
+                '€',
+                style: TextStyle(
+                  color: hatFokus ? Colors.black : null,
                 ),
-                hatFokus: hatFokus,
               ),
-            ],
-            if (hatText) ...<Widget>[
-              baueEingabefeldTrennlinie(),
-              baueEingabefeldAktionsChip(
-                icon: Icons.clear,
-                onTap: baueClearAktion(
-                  controller: widget.textController,
-                  onChanged: widget.onChanged,
-                  focusNode: widget.focusNode,
+              if (hatText && !widget.mitKomma && widget.zeigeAdditionsButton) ...<Widget>[
+                baueEingabefeldTrennlinie(),
+                baueEingabefeldAktionsChip(
+                  icon: Icons.add,
+                  onTap: () => fuegeAdditionHinzu(
+                    controller: widget.textController,
+                    onChanged: widget.onChanged,
+                    focusNode: widget.focusNode,
+                  ),
+                  hatFokus: hatFokus,
                 ),
-                hatFokus: hatFokus,
-              ),
+              ],
+              if (hatText) ...<Widget>[
+                baueEingabefeldTrennlinie(),
+                baueEingabefeldAktionsChip(
+                  icon: Icons.clear,
+                  onTap: baueClearAktion(
+                    controller: widget.textController,
+                    onChanged: widget.onChanged,
+                    focusNode: widget.focusNode,
+                  ),
+                  hatFokus: hatFokus,
+                ),
+              ],
             ],
-          ],
+          ),
+          isDense: true,
+          filled: fuellFarbe != null,
+          fillColor: fuellFarbe,
+          border: grenzeLinie,
+          enabledBorder: grenzeAktiviert,
+          focusedBorder: grenzeFokussiert,
+          errorText: widget.fehlermeldungText,
+          errorBorder: const OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.red),
+          ),
+          focusedErrorBorder: const OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.red, width: 2),
+          ),
         ),
-        isDense: true,
-        filled: fuellFarbe != null,
-        fillColor: fuellFarbe,
-        border: grenzeLinie,
-        enabledBorder: grenzeAktiviert,
-        focusedBorder: grenzeFokussiert,
-        errorText: widget.fehlermeldungText,
-        errorBorder: const OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.red),
-        ),
-        focusedErrorBorder: const OutlineInputBorder(
-          borderSide: BorderSide(color: Colors.red, width: 2),
-        ),
+        onChanged: widget.onChanged,
+        onSubmitted: widget.onSubmitted,
       ),
-      onChanged: widget.onChanged,
-      onSubmitted: widget.onSubmitted,
     );
   }
 }

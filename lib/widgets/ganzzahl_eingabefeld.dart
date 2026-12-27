@@ -4,6 +4,7 @@ import 'package:kino_bar_app/domain/tagesabschluss_berechnung.dart';
 import 'package:kino_bar_app/theme/app_farben.dart';
 import 'package:kino_bar_app/widgets/eingabefeld_additions_mixin.dart';
 import 'package:kino_bar_app/widgets/eingabefeld_clear_helper.dart';
+import 'package:kino_bar_app/widgets/ohne_langes_druecken.dart';
 
 // Begrenzt jedes "+"-getrennte Segment einzeln auf maxLaenge, statt (wie
 // LengthLimitingTextInputFormatter) die Gesamtlänge zu deckeln — sonst
@@ -146,80 +147,82 @@ class _GanzzahlEingabefeldState extends State<GanzzahlEingabefeld>
     final bool rotFuellung = rotRahmen && !hatFokus;
     final bool hatText = widget.textController.text.isNotEmpty;
 
-    return TextField(
-      controller: widget.textController,
-      focusNode: widget.focusNode,
-      // Telefon-Tastenfeld statt reinem Zifferblock, da dieses meist ein
-      // "+" zeigt (für Additions-Eingaben wie "5+3").
-      keyboardType: TextInputType.phone,
-      textInputAction: widget.textInputAction,
-      textAlign: widget.textAusrichtung,
-      cursorColor: hatFokus ? Colors.black : null,
-      style: TextStyle(
-        fontSize: widget.schriftgroesse,
-        color: hatFokus ? Colors.black : null,
-        fontWeight: hatFokus ? FontWeight.w700 : FontWeight.normal,
-      ),
-      inputFormatters: <TextInputFormatter>[
-        FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
-        if (widget.maxLaenge != null)
-          GanzzahlSegmentLaengeFormatter(widget.maxLaenge!),
-      ],
-      decoration: InputDecoration(
-        hintText: widget.hinweisText,
-        hintStyle: TextStyle(color: hatFokus ? Colors.transparent : null),
-        isDense: true,
-        filled: hatFokus || rotFuellung,
-        fillColor: hatFokus
-            ? AppFarben.fokusFarbe
-            : (rotFuellung ? Colors.red.shade50 : null),
-        border: rotRahmen
-            ? const OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.red, width: 2),
-              )
-            : const OutlineInputBorder(
-                borderSide: BorderSide(color: AppFarben.appBarRot),
-              ),
-        enabledBorder: rotRahmen
-            ? const OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.red, width: 2),
-              )
-            : null,
-        focusedBorder: rotRahmen
-            ? const OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.red, width: 2),
-              )
-            : null,
-        suffix: hatText
-            ? Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  baueEingabefeldAktionsChip(
-                    icon: Icons.add,
-                    onTap: () => fuegeAdditionHinzu(
-                      controller: widget.textController,
-                      onChanged: widget.onChanged,
-                      focusNode: widget.focusNode,
+    return OhneLangesDruecken(
+      child: TextField(
+        controller: widget.textController,
+        focusNode: widget.focusNode,
+        // Telefon-Tastenfeld statt reinem Zifferblock, da dieses meist ein
+        // "+" zeigt (für Additions-Eingaben wie "5+3").
+        keyboardType: TextInputType.phone,
+        textInputAction: widget.textInputAction,
+        textAlign: widget.textAusrichtung,
+        cursorColor: hatFokus ? Colors.black : null,
+        style: TextStyle(
+          fontSize: widget.schriftgroesse,
+          color: hatFokus ? Colors.black : null,
+          fontWeight: hatFokus ? FontWeight.w700 : FontWeight.normal,
+        ),
+        inputFormatters: <TextInputFormatter>[
+          FilteringTextInputFormatter.allow(RegExp(r'[0-9+]')),
+          if (widget.maxLaenge != null)
+            GanzzahlSegmentLaengeFormatter(widget.maxLaenge!),
+        ],
+        decoration: InputDecoration(
+          hintText: widget.hinweisText,
+          hintStyle: TextStyle(color: hatFokus ? Colors.transparent : null),
+          isDense: true,
+          filled: hatFokus || rotFuellung,
+          fillColor: hatFokus
+              ? AppFarben.fokusFarbe
+              : (rotFuellung ? Colors.red.shade50 : null),
+          border: rotRahmen
+              ? const OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.red, width: 2),
+                )
+              : const OutlineInputBorder(
+                  borderSide: BorderSide(color: AppFarben.appBarRot),
+                ),
+          enabledBorder: rotRahmen
+              ? const OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.red, width: 2),
+                )
+              : null,
+          focusedBorder: rotRahmen
+              ? const OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.red, width: 2),
+                )
+              : null,
+          suffix: hatText
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: <Widget>[
+                    baueEingabefeldAktionsChip(
+                      icon: Icons.add,
+                      onTap: () => fuegeAdditionHinzu(
+                        controller: widget.textController,
+                        onChanged: widget.onChanged,
+                        focusNode: widget.focusNode,
+                      ),
+                      hatFokus: hatFokus,
                     ),
-                    hatFokus: hatFokus,
-                  ),
-                  baueEingabefeldTrennlinie(),
-                  baueEingabefeldAktionsChip(
-                    icon: Icons.clear,
-                    onTap: baueClearAktion(
-                      controller: widget.textController,
-                      onChanged: widget.onChanged,
-                      focusNode: widget.focusNode,
+                    baueEingabefeldTrennlinie(),
+                    baueEingabefeldAktionsChip(
+                      icon: Icons.clear,
+                      onTap: baueClearAktion(
+                        controller: widget.textController,
+                        onChanged: widget.onChanged,
+                        focusNode: widget.focusNode,
+                      ),
+                      hatFokus: hatFokus,
                     ),
-                    hatFokus: hatFokus,
-                  ),
-                ],
-              )
-            : null,
+                  ],
+                )
+              : null,
+        ),
+        onChanged: widget.onChanged,
+        onSubmitted: widget.onSubmitted,
       ),
-      onChanged: widget.onChanged,
-      onSubmitted: widget.onSubmitted,
     );
   }
 }

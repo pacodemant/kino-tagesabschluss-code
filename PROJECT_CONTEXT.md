@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.199 · Run 546
+Version: 0.9.199 · Run 546a
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,10 +158,13 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 546)
+## Laufender Entwicklungsstand (Run 546a)
 
+- Run 546a: OhneLangesDruecken (lib/widgets/) umschließt alle
+  Zahlenfelder für Stückzahlen und Beträge. Nicht durch
+  enableInteractiveSelection: false ersetzen (Grund steht im Code).
 - Run 546: Getränke auffüllen: alte Menge bleibt beim Antippen als
-  grauer Hinweis (_alteMengen), langes Drücken in den Feldern ist aus.
+  grauer Hinweis (_alteMengen).
 - Run 545: Zwei Repos. Code: pacodemant/kino-tagesabschluss-code.
   Fertige App (GitHub Pages aus gh-pages) und Releases:
   pacodemant/kino-tagesabschluss. deploy.yml hat nur noch einen Job und
