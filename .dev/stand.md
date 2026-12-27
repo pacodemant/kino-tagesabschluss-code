@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 27.12.2026 · Run 545 · gepflegt von Claude Code
+Stand: 27.12.2026 · Run 546 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -80,6 +80,9 @@ bis 3.1.
 
 ## ▶ Was ich von dir brauche
 
+- **Test Run 546** (neu 27.12.): In der Test-App bei "Getränke
+  auffüllen" ein gefülltes Feld antippen und ohne Eingabe weiter:
+  Kommt der Wert zurück? Lupe weg?
 - **Test Run 543** (neu 27.12.): In der Test-App abends "Übertrag auf
   Umschlag" offen lassen, am nächsten Tag öffnen: Startmenü da?
 - **Android-Test Tastatur** (neu 17.12.): Auf dem SB-Handy in der
@@ -218,6 +221,12 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 27.12. Diagnose Getränke auffüllen (Pacos Fund, iPhone, Test-App):
+  Wert weg = unser Code (Seite leert das Feld bei jedem Fokus, ohne den
+  alten Wert zurückzuholen), im Widget-Test auch im Android-Modus
+  nachgestellt. Lupe + versetzter Cursor = Flutters Verhalten beim langen
+  Drücken auf iOS. Behoben mit Run 546, Pacos Test steht aus. Flutter
+  #197795 weiter offen (Korrektur 199149 in Prüfung).
 - 27.12. Run 545: Zwei Repos, Schritt 2: umgeschaltet (Pacos go). Die
   Live-App bleibt auf Run 524f2, nur der Speicherort ist neu.
 - 27.12. Run 544: Neue Regel „Live-Freigabe" in AGENTS.md. Anlass: Die

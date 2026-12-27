@@ -1,3 +1,3 @@
-last_run: 545
-next_run: 546
-last_run_title: Run 545: Umschalten auf zwei GitHub-Repos
+last_run: 546
+next_run: 547
+last_run_title: Run 546: Getränke auffüllen behält die Mengen beim Antippen

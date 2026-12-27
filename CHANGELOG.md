@@ -9,6 +9,12 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 546: Getränke auffüllen: Mengen gehen beim Antippen nicht mehr
+  verloren. Das Feld wird weiter leer, der alte Wert steht aber grau
+  darin und kommt ohne neue Eingabe zurück (0 löscht ihn). Langes
+  Drücken zeigt dort keine Lupe und keinen wandernden Cursor mehr
+  (iPhone), Markieren und Einfügen entfallen. Neue Widget-Tests.
+
 - Run 545: Umschalten auf zwei GitHub-Repos: Das Code-Repo heißt jetzt
   kino-tagesabschluss-code, das öffentliche Repo mit fertiger App und
   Releases kino-tagesabschluss. Alle Links bleiben gleich. deploy.yml

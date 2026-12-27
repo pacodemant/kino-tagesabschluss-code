@@ -31,6 +31,9 @@ class _GetraenkeAuffuellenSeiteState extends State<GetraenkeAuffuellenSeite> {
   bool _istLinkshaender = false;
   bool _nurBenoetigte = false;
   final Set<int> _abgehakt = <int>{};
+  // Mengen, die beim Antippen ausgeblendet wurden (Zeilenindex -> Wert).
+  // Sie stehen grau im Feld und kommen ohne neue Eingabe zurück.
+  final Map<int, String> _alteMengen = <int, String>{};
 
   @override
   void initState() {
@@ -65,7 +68,10 @@ class _GetraenkeAuffuellenSeiteState extends State<GetraenkeAuffuellenSeite> {
       final TextEditingController ctrl = TextEditingController(text: menge);
       final FocusNode fn = FocusNode();
       fn.addListener(() {
-        if (fn.hasFocus && !_nurBenoetigte) {
+        if (!fn.hasFocus) {
+          _stelleAlteMengeWiederHer(i);
+        } else if (!_nurBenoetigte && ctrl.text.isNotEmpty) {
+          _alteMengen[i] = ctrl.text;
           ctrl.clear();
         }
         setState(() {});
@@ -83,15 +89,36 @@ class _GetraenkeAuffuellenSeiteState extends State<GetraenkeAuffuellenSeite> {
     });
   }
 
+  /// Gültige Menge einer Zeile: die Eingabe, sonst der beim Antippen
+  /// ausgeblendete alte Wert.
+  String _menge(int i) {
+    final String text = _mengeController[i].text;
+    return text.isNotEmpty ? text : (_alteMengen[i] ?? '');
+  }
+
+  int _anzahl(int i) => int.tryParse(_menge(i)) ?? 0;
+
+  void _stelleAlteMengeWiederHer(int i) {
+    final String? alteMenge = _alteMengen.remove(i);
+    if (alteMenge == null || _mengeController[i].text.isNotEmpty) {
+      return;
+    }
+    _mengeController[i].value = TextEditingValue(
+      text: alteMenge,
+      selection: TextSelection.collapsed(offset: alteMenge.length),
+    );
+  }
+
   int get _gesamtmenge {
     int summe = 0;
-    for (final TextEditingController c in _mengeController) {
-      summe += int.tryParse(c.text) ?? 0;
+    for (int i = 0; i < _mengeController.length; i++) {
+      summe += _anzahl(i);
     }
     return summe;
   }
 
   void _leereAlleFelder() {
+    _alteMengen.clear();
     for (final TextEditingController c in _mengeController) {
       c.clear();
     }
@@ -104,7 +131,7 @@ class _GetraenkeAuffuellenSeiteState extends State<GetraenkeAuffuellenSeite> {
 
   void _speichereMengen() {
     final List<String> mengen =
-        _mengeController.map((TextEditingController c) => c.text).toList();
+        List<String>.generate(_mengeController.length, _menge);
     LokalerSpeicher.speichereGetraenkeMengen(
       widget.kinoId,
       <String, dynamic>{'mengen': mengen},
@@ -148,7 +175,7 @@ class _GetraenkeAuffuellenSeiteState extends State<GetraenkeAuffuellenSeite> {
       return alle;
     }
     final List<int> benoetigte = alle
-        .where((int i) => (int.tryParse(_mengeController[i].text) ?? 0) > 0)
+        .where((int i) => _anzahl(i) > 0)
         .toList();
     final List<int> nichtAbgehakt =
         benoetigte.where((int i) => !_abgehakt.contains(i)).toList();
@@ -182,13 +209,19 @@ class _GetraenkeAuffuellenSeiteState extends State<GetraenkeAuffuellenSeite> {
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
   );
 
+  void _wechsleFilter() {
+    // Ein gerade angetipptes Feld behält den Fokus: alten Wert vorher
+    // zurückholen, damit die Zeile gefüllt erscheint.
+    for (final int i in _alteMengen.keys.toList()) {
+      _stelleAlteMengeWiederHer(i);
+    }
+    setState(() => _nurBenoetigte = !_nurBenoetigte);
+  }
+
   Widget _baueFilterTaste() {
-    final bool hatBenoetigte =
-        _mengeController.any((TextEditingController c) => (int.tryParse(c.text) ?? 0) > 0);
+    final bool hatBenoetigte = _gesamtmenge > 0;
     return OutlinedButton(
-      onPressed: hatBenoetigte
-          ? () => setState(() => _nurBenoetigte = !_nurBenoetigte)
-          : null,
+      onPressed: hatBenoetigte ? _wechsleFilter : null,
       style: _kompakteTastenStil,
       child: Text(
         _nurBenoetigte ? 'alle anzeigen' : 'nur benötigte anzeigen',
@@ -276,6 +309,10 @@ class _GetraenkeAuffuellenSeiteState extends State<GetraenkeAuffuellenSeite> {
         controller: _mengeController[idx],
         focusNode: _mengeFocusNode[idx],
         keyboardType: TextInputType.number,
+        // Langes Drücken zeigt auf dem iPhone sonst eine Lupe und einen
+        // Cursor, der dem Finger folgt (Flutter). Markieren braucht hier
+        // niemand.
+        enableInteractiveSelection: false,
         textAlign: _istLinkshaender ? TextAlign.left : TextAlign.right,
         style: TextStyle(color: feldHatFokus ? Colors.black : null),
         cursorColor: feldHatFokus ? Colors.black : null,
@@ -284,6 +321,8 @@ class _GetraenkeAuffuellenSeiteState extends State<GetraenkeAuffuellenSeite> {
         ],
         decoration: InputDecoration(
           isDense: true,
+          hintText: _alteMengen[idx],
+          hintStyle: const TextStyle(color: Colors.black45),
           filled: feldHatFokus,
           fillColor: feldHatFokus ? AppFarben.fokusFarbe : null,
           contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
