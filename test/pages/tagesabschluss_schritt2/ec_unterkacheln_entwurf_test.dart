@@ -19,7 +19,11 @@ void main() {
   setUpAll(() async {
     SharedPreferences.setMockInitialValues(<String, Object>{
       'terminals_kino_01': jsonEncode(<Map<String, dynamic>>[
-        <String, dynamic>{'tid': '11111111', 'nummer': '1'},
+        <String, dynamic>{
+          'tid': '11111111',
+          'nummer': '1',
+          'kinokasse': true,
+        },
         <String, dynamic>{'tid': '22222222', 'nummer': '2'},
         <String, dynamic>{'tid': '33333333', 'nummer': '3'},
       ]),
@@ -80,7 +84,8 @@ void main() {
     await warte(tester);
 
     // Run 502: erfasster Beleg mit TID, leere Kacheln als "Beleg N".
-    expect(find.text('TID 11111111'), findsOneWidget);
+    // Run 547a: KK-Terminal mit "(KK)" hinter der TID.
+    expect(find.text('TID 11111111 (KK)'), findsOneWidget);
     expect(find.text('Beleg 2'), findsOneWidget);
     expect(find.text('Beleg 3'), findsOneWidget);
     expect(find.text('123,45 €'), findsWidgets);

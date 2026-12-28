@@ -21,6 +21,7 @@ class Schritt2EcBelegSubKacheln extends StatelessWidget {
     required this.labelFocusNode,
     required this.labels,
     this.nochLeer,
+    this.istKinokasse,
     this.keineUmsaetzeAktiv,
     this.keinBelegMoeglich,
     this.onKeinBelegAufheben,
@@ -52,6 +53,9 @@ class Schritt2EcBelegSubKacheln extends StatelessWidget {
   /// Terminal-Kachel ohne erfassten Beleg (Run 502): Titel "Beleg N"
   /// statt TID, damit man beim Scannen nicht zuordnen muss.
   final bool Function(int belegIndex)? nochLeer;
+
+  /// TID gehört zum Terminal mit KK-Haken (Run 547a): "(KK)" im Titel.
+  final bool Function(int belegIndex)? istKinokasse;
 
   /// Beleg mit 0,00 € = "keine Umsätze" (Run 492, seit Run 495a ohne
   /// eigenen Knopf).
@@ -96,6 +100,7 @@ class Schritt2EcBelegSubKacheln extends StatelessWidget {
               labelFocusNode: labelFocusNode[i],
               label: labels[i],
               nochLeer: nochLeer?.call(i) ?? false,
+              istKinokasse: istKinokasse?.call(i) ?? false,
               keineUmsaetzeAktiv: keineUmsaetzeAktiv?.call(i) ?? false,
               keinBelegMoeglich: keinBelegMoeglich?.call(i) ?? false,
               onKeinBelegAufheben: () => onKeinBelegAufheben?.call(i),
@@ -131,6 +136,7 @@ class _Schritt2EcBelegSubKachel extends StatelessWidget {
     required this.labelFocusNode,
     required this.label,
     this.nochLeer = false,
+    this.istKinokasse = false,
     this.keineUmsaetzeAktiv = false,
     this.keinBelegMoeglich = false,
     this.onKeinBelegAufheben,
@@ -158,6 +164,7 @@ class _Schritt2EcBelegSubKachel extends StatelessWidget {
   final FocusNode labelFocusNode;
   final String label;
   final bool nochLeer;
+  final bool istKinokasse;
   final bool keineUmsaetzeAktiv;
   final bool keinBelegMoeglich;
   final VoidCallback? onKeinBelegAufheben;
@@ -332,20 +339,26 @@ class _Schritt2EcBelegSubKachel extends StatelessWidget {
                                         const SizedBox(width: 4),
                                       ],
                                       Expanded(
-                                        child: Text(
-                                          _zeigeTid
-                                              ? 'TID $label'
-                                              : 'Beleg ${belegIndex + 1}',
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w600,
-                                            color: tidUnleserlich
-                                                ? Colors.red.shade700
-                                                : (_zeigeTid
-                                                      ? Colors.black87
-                                                      : Colors.grey.shade500),
+                                        // Run 547a: auf schmalen Handys
+                                        // kleiner statt "(KK)" kappen.
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerLeft,
+                                          child: Text(
+                                            _zeigeTid
+                                                ? 'TID $label'
+                                                      '${istKinokasse ? ' (KK)' : ''}'
+                                                : 'Beleg ${belegIndex + 1}',
+                                            style: TextStyle(
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w600,
+                                              color: tidUnleserlich
+                                                  ? Colors.red.shade700
+                                                  : (_zeigeTid
+                                                        ? Colors.black87
+                                                        : Colors.grey.shade500),
+                                            ),
                                           ),
-                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ),
                                     ],

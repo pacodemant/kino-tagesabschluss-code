@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.200 · Run 547
+Version: 0.9.200 · Run 547a
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,8 +158,10 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 547)
+## Laufender Entwicklungsstand (Run 547a)
 
+- Run 547a: EC-Unterkacheln: "(KK)" hinter der TID des Terminals mit
+  KK-Haken (istKinokasse), nicht bei "Beleg N".
 - Run 547: web/index.html setzt auf iPhone/iPad maximum-scale=1.0
   (Flutter #196959). Entfernen, sobald Test- und Live-App eine
   Flutter-Version mit Korrektur 198272 nutzen.

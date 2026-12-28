@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 27.12.2026 · Run 547 · gepflegt von Claude Code
+Stand: 28.12.2026 · Run 547a · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -86,9 +86,9 @@ bis 3.1.
 - **Test Run 546a** (neu 27.12.): Lange auf ein Betragsfeld drücken:
   keine Lupe? "Weiter" auf ein gefülltes Feld: ersetzt die Eingabe den
   alten Betrag?
-- **Test Run 547** (neu 27.12., iPhone): In Schritt 1 mehrmals in
-  dasselbe Feld tippen und Werte eingeben. Bleibt die Ansicht gleich
-  groß?
+- **Bildschirmfoto Weiter-Leiste** (neu 27.12., iPhone, Test-App):
+  Leiste fehlt bei offener Tastatur. Dazu: Safari oder Home-Bildschirm,
+  welches Feld, passiert es auch in der Live-App?
 - **Test Run 543** (neu 27.12.): In der Test-App abends "Übertrag auf
   Umschlag" offen lassen, am nächsten Tag öffnen: Startmenü da?
 - **Android-Test Tastatur** (neu 17.12.): Auf dem SB-Handy in der
@@ -227,6 +227,17 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 28.12. Run 547a: "(KK)" im Kacheltitel des KK-Terminals (Umsätze),
+  Pacos Test steht aus.
+- 28.12. Einrichtung per QR-Code am iPhone von Paco getestet (SB,
+  Test-App): klappt, danach drei EC-Belege. Vorher fehlten dort die TIDs.
+- 28.12. Paco: unerklärliches Minus bei echter Abrechnung. Rechenweg in
+  Live und Test gleich und korrekt (20.000 Fälle nachgerechnet). Ursache
+  offen, Zahlen von Paco stehen aus.
+- 27.12. Run 547 von Paco getestet: keine Vergrößerung mehr. Neu
+  gemeldet: Weiter-Leiste verschwindet, wenn die Tastatur aufgeht.
+  Im Simulator (iOS 27.2, Safari) nicht nachstellbar, auch nicht mit
+  Tastatur erst beim zweiten Tippen. Ursache offen.
 - 27.12. Pacos Fund (Test-App, iPhone): Ansicht bleibt vergrößert bis
   zum Neustart. Wahrscheinlich Flutter #196959: Seit 3.47 zoomt Safari
   bei Feldern unter 16 px Schrift (unsere Betragsfelder: 15), wenn man

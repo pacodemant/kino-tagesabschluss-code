@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kino_bar_app/pages/tagesabschluss_schritt2/sections/schritt2_ec_beleg_sub_kacheln.dart';
 import 'package:kino_bar_app/pages/tagesabschluss_schritt2/sections/schritt2_ec_belege_kachel_section.dart';
@@ -15,6 +16,7 @@ Widget _kachel({
   List<bool>? gescannt,
   List<int>? betraegeCent,
   bool hatEcBelege = false,
+  int? kinokasseIndex,
 }) {
   final int n = labels.length;
   final List<bool> scan = gescannt ?? List<bool>.filled(n, false);
@@ -54,6 +56,7 @@ Widget _kachel({
                       List<FocusNode>.generate(n, (_) => FocusNode()),
                   labels: labels,
                   nochLeer: (int i) => !scan[i] && cent[i] == 0,
+                  istKinokasse: (int i) => i == kinokasseIndex,
                   betraegeCent: cent,
                   tidUnleserlich: (_) => false,
                   scanLaeuft: false,
@@ -156,5 +159,53 @@ void main() {
     expect(find.text('Beleg 2'), findsNothing);
     expect(find.text('Beleg 3'), findsOneWidget);
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
+  });
+
+  testWidgets('Run 547a: "(KK)" nur beim erfassten KK-Terminal',
+      (WidgetTester tester) async {
+    Widget kachel(int kk) => _kachel(
+          labels: <String>['11111111', '22222222', '33333333'],
+          aufgeklappt: <bool>[false, false, false],
+          gescannt: <bool>[true, true, false],
+          betraegeCent: <int>[500, 12345, 0],
+          kinokasseIndex: kk,
+        );
+
+    await tester.pumpWidget(kachel(0));
+    expect(find.text('TID 11111111 (KK)'), findsOneWidget);
+    expect(find.text('TID 22222222'), findsOneWidget);
+
+    // Noch kein Beleg: Titel bleibt "Beleg 3" ohne Zusatz.
+    await tester.pumpWidget(kachel(2));
+    expect(find.text('Beleg 3'), findsOneWidget);
+    expect(find.textContaining('(KK)'), findsNothing);
+  });
+
+  testWidgets('Run 547a: schmales Handy, "(KK)" wird nicht abgeschnitten',
+      (WidgetTester tester) async {
+    // Testschrift ist fast doppelt so breit wie Roboto: 495 entspricht
+    // hier einem schmalen Handy, der Titel passt nicht in voller Größe.
+    tester.view.physicalSize = const Size(495, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_kachel(
+      labels: <String>['11111111', '22222222'],
+      aufgeklappt: <bool>[false, false],
+      gescannt: <bool>[true, true],
+      betraegeCent: <int>[123456, 12345],
+      hatEcBelege: true,
+      kinokasseIndex: 0,
+    ));
+
+    final Finder titel = find.text('TID 11111111 (KK)');
+    final RenderParagraph absatz = tester.renderObject<RenderParagraph>(
+      find.descendant(of: titel, matching: find.byType(RichText)),
+    );
+    expect(absatz.didExceedMaxLines, isFalse);
+    expect(tester.getRect(titel).width, lessThan(absatz.size.width));
+    expect(
+      tester.getRect(titel).right,
+      lessThanOrEqualTo(tester.getRect(find.text('1.234,56 €')).left),
+    );
   });
 }

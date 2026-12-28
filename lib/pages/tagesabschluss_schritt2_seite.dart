@@ -420,6 +420,14 @@ class _TagesabschlussSchritt2SeiteState
     return null;
   }
 
+  /// Ob TID [label] das Terminal an der Kinokasse ist (KK-Haken).
+  bool _istKinokassenTid(String label) {
+    final String tid = TidEingabe.bereinige(label);
+    return _terminals.any(
+      (TerminalEintrag t) => t.kinokasse && t.tid == tid,
+    );
+  }
+
   /// Siehe [Schritt2TerminalFelder.istLeererTerminalPlatz] (Run 490).
   bool _istLeererTerminalPlatz(int j) =>
       Schritt2TerminalFelder.istLeererTerminalPlatz(
@@ -3110,6 +3118,7 @@ class _TagesabschlussSchritt2SeiteState
             labels: _ecBelegLabels,
             nochLeer: (int j) =>
                 _istLeererTerminalPlatz(j) && !_keinBelegMoeglichAktiv(j),
+            istKinokasse: (int j) => _istKinokassenTid(_ecBelegLabels[j]),
             keineUmsaetzeAktiv: _keineUmsaetzeAktiv,
             keinBelegMoeglich: _keinBelegMoeglichAktiv,
             onKeinBelegAufheben: _keinBelegAufheben,

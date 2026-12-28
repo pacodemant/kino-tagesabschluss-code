@@ -9,6 +9,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 547a: Umsätze-Seite: Bei mehreren EC-Belegen steht im
+  Kacheltitel des Terminals mit KK-Haken jetzt "(KK)" hinter der TID.
+
 - Run 547: iPhone: Die Ansicht soll sich beim Tippen in ein Zahlenfeld
   nicht mehr von selbst vergrößern (Flutter-Fehler #196959 ab 3.47).
   web/index.html setzt dort die frühere Zoom-Grenze wieder. Android und
